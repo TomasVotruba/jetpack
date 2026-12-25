@@ -237,8 +237,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	/**
 	 * Hook the controller's routes onto rest_api_init, and register its cache prefix with the
 	 * stats package's transient cleanup cron.
-	 *
-	 * @return void
 	 */
 	public static function register(): void {
 		$controller = new self();
@@ -268,8 +266,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 
 	/**
 	 * Reads per `proxy/batch` request, or 0 where the server cannot fetch a batch in parallel.
-	 *
-	 * @return int
 	 */
 	private static function batch_size(): int {
 		// An older Connection package loaded by another plugin has no parallel client.
@@ -320,8 +316,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 
 	/**
 	 * Register the agnostic data proxy route.
-	 *
-	 * @return void
 	 */
 	public function register_routes(): void {
 		// proxy/v<version>/<prefix>/<subpath> — the `proxy/` segment marks a transparent WPCOM
@@ -377,8 +371,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * Serve a batch of proxy reads: cache hits and errors locally, the misses through one parallel fan-out to WPCOM.
 	 *
 	 * @param WP_REST_Request $request Request object.
-	 *
-	 * @return WP_REST_Response
 	 */
 	public function handle_batch_request( WP_REST_Request $request ): WP_REST_Response {
 		$force_refresh = null !== $request->get_param( 'force_refresh' );
@@ -564,8 +556,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * Regex alternation of the allowed endpoints, used to anchor the data route: each
 	 * {@see PREFIX_CONFIG} key followed by its `pattern`-constrained sub-path when set, or any
 	 * sub-path otherwise.
-	 *
-	 * @return string
 	 */
 	private function allowed_endpoint_pattern(): string {
 		$alternatives = array();
@@ -597,8 +587,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * admin-only). The capability comes from {@see PREFIX_CONFIG}.
 	 *
 	 * @param WP_REST_Request $request Request object.
-	 *
-	 * @return bool
 	 */
 	public function check_data_permission( WP_REST_Request $request ): bool {
 		$config = $this->config_for( (string) $request->get_param( 'endpoint' ) );
@@ -624,8 +612,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * `get_param()` value the handler forwards, so it closes the hole whichever source wins.
 	 *
 	 * @param mixed $value Raw endpoint param.
-	 *
-	 * @return bool
 	 */
 	public function validate_data_endpoint( $value ): bool {
 		$value = (string) $value;
@@ -668,8 +654,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * A WPCOM API version is one or two dot-separated numbers (e.g. `2`, `1.1`).
 	 *
 	 * @param mixed $value Raw version param.
-	 *
-	 * @return bool
 	 */
 	public function validate_version( $value ): bool {
 		return (bool) preg_match( '#^[0-9]+(\.[0-9]+)?$#', (string) $value );
@@ -741,8 +725,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 *
 	 * @param WP_REST_Request                     $request    Request object.
 	 * @param array<string, array<string, mixed>> $redactions From `redactions_for()`.
-	 *
-	 * @return WP_Error|null
 	 */
 	private function refuse_blocked_params( WP_REST_Request $request, array $redactions ): ?WP_Error {
 		foreach ( $redactions as $redaction ) {
@@ -849,8 +831,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 *
 	 * @param string $endpoint The validated sub-path.
 	 * @param array  $query    The request's query params.
-	 *
-	 * @return bool
 	 */
 	private function can_open_stats_post( string $endpoint, array $query ): bool {
 		// Another plugin can load an older jetpack-stats without the shared check; only editors read every post.
@@ -887,8 +867,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 
 	/**
 	 * What WPCOM answers for a post it does not know, which a post the user may not open gets too.
-	 *
-	 * @return WP_Error
 	 */
 	private function unknown_post_error(): WP_Error {
 		return new WP_Error(
@@ -926,8 +904,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * @param WP_REST_Request      $request    Request object.
 	 * @param string               $wpcom_path WPCOM path without the forwarded query string.
 	 * @param array<string, mixed> $opts       From `forward_opts()`, plus any cache override.
-	 *
-	 * @return string|null
 	 */
 	private function read_cache_key( WP_REST_Request $request, string $wpcom_path, array $opts ): ?string {
 		$cacheable = 'GET' === strtoupper( $request->get_method() )
@@ -943,8 +919,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * The cached answer under a key, if there is one.
 	 *
 	 * @param string|null $cache_key Transient key, or null when the read is not cached.
-	 *
-	 * @return WP_REST_Response|null
 	 */
 	private function cached_response( ?string $cache_key ): ?WP_REST_Response {
 		$cached = null !== $cache_key ? get_transient( $cache_key ) : false;
@@ -954,8 +928,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 
 	/**
 	 * The error a signed read answers with while the site has no connection, or null when it has one.
-	 *
-	 * @return WP_Error|null
 	 */
 	private function connection_error(): ?WP_Error {
 		return ( new Manager( self::SLUG ) )->is_connected()
@@ -968,8 +940,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * the major component so dotted forms (e.g. `2.0`) map correctly.
 	 *
 	 * @param string $version WPCOM API version.
-	 *
-	 * @return string
 	 */
 	private function base_for_version( string $version ): string {
 		return 2 === (int) $version ? 'wpcom' : 'rest';
@@ -979,8 +949,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * Build the WPCOM path for a data endpoint.
 	 *
 	 * @param string $endpoint The validated, allowed sub-path.
-	 *
-	 * @return string
 	 */
 	private function build_data_path( string $endpoint ): string {
 		$site_id = (int) Jetpack_Options::get_option( 'id' );
@@ -999,8 +967,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * A `writes` entry ending in `/` matches that sub-path prefix; otherwise it matches exactly.
 	 *
 	 * @param string $endpoint The validated sub-path.
-	 *
-	 * @return bool
 	 */
 	private function is_write_allowed( string $endpoint ): bool {
 		$endpoint = strtolower( $endpoint );
@@ -1030,8 +996,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 *
 	 * @param string               $body The request body to forward.
 	 * @param array<string, mixed> $opts The matched prefix config.
-	 *
-	 * @return string
 	 */
 	private function inject_user_email( string $body, array $opts ): string {
 		if ( empty( $opts['inject_user_email'] ) ) {
@@ -1062,8 +1026,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * Whether a successful write to this endpoint should invalidate the matching read cache.
 	 *
 	 * @param string $endpoint The validated sub-path.
-	 *
-	 * @return bool
 	 */
 	private function busts_cache( string $endpoint ): bool {
 		$config = $this->config_for( $endpoint );
@@ -1075,8 +1037,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * The `invalidates` entry of the endpoint's group that covers this endpoint, if any.
 	 *
 	 * @param string $endpoint The validated sub-path.
-	 *
-	 * @return string|null
 	 */
 	private function cache_scope_for( string $endpoint ): ?string {
 		$endpoint = strtolower( $endpoint );
@@ -1096,8 +1056,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * Make every cached read stale, as when a purchase changes what WPCOM returns.
 	 *
 	 * @since 0.13.0
-	 *
-	 * @return void
 	 */
 	public static function invalidate_cache(): void {
 		self::bump_cache_generation( self::ALL_SCOPES );
@@ -1118,8 +1076,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * The cache-key suffix: the all-scopes generation once bumped, then the read's scope generation, or '' when neither applies.
 	 *
 	 * @param string|null $scope The `invalidates` entry covering the read.
-	 *
-	 * @return string
 	 */
 	private function cache_generation( ?string $scope ): string {
 		$generations = self::cache_generations();
@@ -1140,8 +1096,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * Move a cache scope to a new generation, so every read cached under the old one is skipped.
 	 *
 	 * @param string $scope The `invalidates` entry to advance.
-	 *
-	 * @return void
 	 */
 	private static function bump_cache_generation( string $scope ): void {
 		$scope       = strtolower( $scope );
@@ -1291,8 +1245,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * @param string               $wpcom_path    WPCOM path without the forwarded query string.
 	 * @param string               $version       WPCOM API version.
 	 * @param string               $base          WPCOM API base.
-	 *
-	 * @return void
 	 */
 	private function maybe_bust_read_cache( array $http_response, bool $is_write, array $opts, string $wpcom_path, string $version, string $base ): void {
 		if ( ! $is_write || 200 !== (int) wp_remote_retrieve_response_code( $http_response ) ) {
@@ -1346,8 +1298,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * Rebuild a WP_REST_Response from a cached or freshly fetched payload.
 	 *
 	 * @param array $payload Stored payload with data, status, and headers.
-	 *
-	 * @return WP_REST_Response
 	 */
 	private function build_response( array $payload ): WP_REST_Response {
 		$response = new WP_REST_Response( $payload['data'], (int) $payload['status'] );
@@ -1385,8 +1335,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 *
 	 * @param WP_REST_Request $request    Request object.
 	 * @param string          $wpcom_path WPCOM path that may already carry a query string.
-	 *
-	 * @return string
 	 */
 	private function append_forwarded_params( WP_REST_Request $request, string $wpcom_path ): string {
 		$params = $this->get_forwarded_params( $request, $wpcom_path );
@@ -1410,8 +1358,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 *
 	 * @param WP_REST_Request $request    Request object.
 	 * @param string          $wpcom_path WPCOM path that may already carry a query string.
-	 *
-	 * @return array
 	 */
 	private function get_forwarded_params( WP_REST_Request $request, string $wpcom_path ): array {
 		$params = $request->get_query_params();
@@ -1435,8 +1381,6 @@ class Api_Proxy_Controller extends WP_REST_Controller {
 	 * @param string      $base       WPCOM API base.
 	 * @param array       $params     Forwarded query params.
 	 * @param string|null $scope      The `invalidates` entry covering the read, if any.
-	 *
-	 * @return string
 	 */
 	private function cache_key_for( string $wpcom_path, string $version, string $base, array $params, ?string $scope = null ): string {
 		ksort( $params );
