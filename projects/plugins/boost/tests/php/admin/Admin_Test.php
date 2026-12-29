@@ -135,7 +135,7 @@ class Admin_Test extends Base_TestCase {
 		$messages = array();
 		\Patchwork\redefine(
 			Debug::class . '::log',
-			function ( $message ) use ( &$messages ) {
+			function ( $message ) use ( &$messages ): void {
 				$messages[] = $message;
 			}
 		);
@@ -160,7 +160,7 @@ class Admin_Test extends Base_TestCase {
 		);
 		\Patchwork\redefine(
 			WP_Build_Polyfills::class . '::register',
-			function ( $consumer, $polyfills ) use ( &$events ) {
+			function ( $consumer, $polyfills ) use ( &$events ): void {
 				$events[] = 'polyfills';
 				$this->assertSame( 'jetpack-boost', $consumer );
 				$this->assertSame( array_merge( WP_Build_Polyfills::SCRIPT_HANDLES, WP_Build_Polyfills::MODULE_IDS ), $polyfills );
@@ -168,7 +168,7 @@ class Admin_Test extends Base_TestCase {
 		);
 		$admin = new Admin();
 		Functions\expect( 'jetpack_boost_register_script_modules' )->once()->andReturnUsing(
-			function () use ( &$events ) {
+			function () use ( &$events ): void {
 				$events[] = 'modules';
 			}
 		);
@@ -187,7 +187,7 @@ class Admin_Test extends Base_TestCase {
 	#[PreserveGlobalState( false )]
 	public function test_generated_enqueue_check_sees_aliased_screen_id() {
 		$this->run_modern_admin_enqueue_scripts(
-			function ( $admin, $callbacks ) {
+			function ( $admin, $callbacks ): void {
 				$this->assertSame(
 					array(
 						array( $admin, 'alias_screen_id_for_wp_build' ),
@@ -211,7 +211,7 @@ class Admin_Test extends Base_TestCase {
 	#[PreserveGlobalState( false )]
 	public function test_screen_id_is_restored_after_admin_enqueue_scripts() {
 		$this->run_modern_admin_enqueue_scripts(
-			function () {
+			function (): void {
 				$this->assertSame( self::SCREEN_ID, get_current_screen()->id );
 			}
 		);
@@ -225,10 +225,10 @@ class Admin_Test extends Base_TestCase {
 	#[PreserveGlobalState( false )]
 	public function test_jitm_message_path_uses_real_screen_id() {
 		$this->run_modern_admin_enqueue_scripts(
-			function () {
+			function (): void {
 				$path = null;
 				\Brain\Monkey\Actions\expectDone( 'admin_notices' )->once()->whenHappen(
-					function () use ( &$path ) {
+					function () use ( &$path ): void {
 						$path = ( new JITM() )->get_message_path();
 					}
 				);
@@ -336,7 +336,7 @@ class Admin_Test extends Base_TestCase {
 		$messages = array();
 		\Patchwork\redefine(
 			Debug::class . '::log',
-			function ( $message ) use ( &$messages ) {
+			function ( $message ) use ( &$messages ): void {
 				$messages[] = $message;
 			}
 		);
@@ -388,13 +388,13 @@ class Admin_Test extends Base_TestCase {
 		$enqueued   = array();
 		\Patchwork\redefine(
 			Assets::class . '::register_script',
-			function ( ...$args ) use ( &$registered ) {
+			function ( ...$args ) use ( &$registered ): void {
 				$registered = $args;
 			}
 		);
 		\Patchwork\redefine(
 			Assets::class . '::enqueue_script',
-			function ( $handle ) use ( &$enqueued ) {
+			function ( $handle ) use ( &$enqueued ): void {
 				$enqueued[] = $handle;
 			}
 		);
@@ -461,7 +461,7 @@ class Admin_Test extends Base_TestCase {
 		Functions\expect( 'wp_localize_script' )->once()
 			->with( 'jetpack-boost-admin', JETPACK_BOOST_DATASYNC_NAMESPACE, \Mockery::type( 'array' ) )
 			->andReturnUsing(
-				function ( $handle, $namespace, $value ) use ( &$data ) {
+				function ( $handle, $namespace, $value ) use ( &$data ): void {
 					$data = $value;
 				}
 			);
@@ -573,7 +573,7 @@ class Admin_Test extends Base_TestCase {
 			Functions\when( 'get_current_screen' )->justReturn( (object) array( 'id' => self::SCREEN_ID ) );
 			$registered = array();
 			\Brain\Monkey\Actions\expectAdded( 'admin_enqueue_scripts' )->zeroOrMoreTimes()->whenHappen(
-				function ( $callback ) use ( &$registered ) {
+				function ( $callback ) use ( &$registered ): void {
 					$registered[] = $callback;
 				}
 			);
@@ -615,7 +615,7 @@ class Admin_Test extends Base_TestCase {
 		Functions\when( 'rest_url' )->justReturn( 'https://example.org/wp-json/' );
 		Functions\when( 'wp_create_nonce' )->returnArg();
 		Functions\when( 'wp_localize_script' )->alias(
-			function ( $handle, $name, $data ) {
+			function ( $handle, $name, $data ): void {
 				$this->enqueue_events[]              = $name;
 				$this->localized[ $handle ][ $name ] = $data;
 			}
@@ -627,7 +627,7 @@ class Admin_Test extends Base_TestCase {
 			}
 		);
 		Functions\when( 'wp_enqueue_script' )->alias(
-			function ( $handle ) {
+			function ( $handle ): void {
 				$this->enqueue_events[] = $handle;
 				$this->enqueued[]       = $handle;
 			}
@@ -640,13 +640,13 @@ class Admin_Test extends Base_TestCase {
 		);
 		\Patchwork\redefine(
 			Assets::class . '::register_script',
-			function ( $handle ) {
+			function ( $handle ): void {
 				$this->enqueue_events[] = array( 'register', $handle );
 			}
 		);
 		\Patchwork\redefine(
 			Assets::class . '::enqueue_script',
-			function ( $handle ) {
+			function ( $handle ): void {
 				$this->enqueue_events[] = array( 'enqueue', $handle );
 			}
 		);

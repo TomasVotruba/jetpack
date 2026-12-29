@@ -314,7 +314,7 @@ class Blaze_Test extends BaseTestCase {
 
 		add_filter(
 			'pre_http_request',
-			function () {
+			function (): void {
 				$this->fail( 'The remote active campaigns request should not run when active status is cached.' );
 			}
 		);

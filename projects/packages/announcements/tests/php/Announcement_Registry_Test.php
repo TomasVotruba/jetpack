@@ -41,7 +41,7 @@ class Announcement_Registry_Test extends BaseTestCase {
 		add_filter( 'doing_it_wrong_trigger_error', '__return_false' );
 		add_action(
 			'doing_it_wrong_run',
-			function ( $function_name ) {
+			function ( $function_name ): void {
 				$this->doing_it_wrong[] = $function_name;
 			}
 		);
@@ -201,7 +201,7 @@ class Announcement_Registry_Test extends BaseTestCase {
 		$runs = 0;
 		add_action(
 			Announcement_Registry::REGISTER_ACTION,
-			static function () use ( &$runs ) {
+			static function () use ( &$runs ): void {
 				++$runs;
 				register_announcement( 'a/b', self::VALID_ARGS );
 			}
@@ -234,7 +234,7 @@ class Announcement_Registry_Test extends BaseTestCase {
 		}
 		add_action(
 			Announcement_Registry::REGISTER_ACTION,
-			static function ( $registry ) {
+			static function ( $registry ): void {
 				$registry->register( 'a/b', self::VALID_ARGS );
 			}
 		);

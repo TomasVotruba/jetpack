@@ -694,7 +694,7 @@ class Assets {
 		if ( function_exists( 'add_filter' ) ) {
 			$add_filter = 'add_filter';
 		} else {
-			$add_filter = function ( $hook_name, $callback, $priority = 10, $accepted_args = 1 ) {
+			$add_filter = function ( $hook_name, $callback, $priority = 10, $accepted_args = 1 ): void {
 				global $wp_filter;
 				// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 				$wp_filter[ $hook_name ][ $priority ][] = array(

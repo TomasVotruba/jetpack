@@ -1157,7 +1157,7 @@ class The_Neverending_Home_Page {
 				continue;
 			}
 
-			$capture = static function () use ( $callback, &$svgs ) {
+			$capture = static function () use ( $callback, &$svgs ): void {
 				ob_start();
 				call_user_func( $callback );
 				$svgs .= ob_get_clean();

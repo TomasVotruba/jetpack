@@ -96,7 +96,7 @@ class Premium_Features_Test extends Base_TestCase {
 			}
 		);
 		Functions\when( 'delete_option' )->alias(
-			function ( $name ) {
+			function ( $name ): void {
 				unset( $this->options[ $name ] );
 			}
 		);
@@ -298,13 +298,13 @@ class Premium_Features_Test extends Base_TestCase {
 		$requested = 0;
 		\Patchwork\redefine(
 			Regenerate::class . '::start',
-			function () use ( &$requested ) {
+			function () use ( &$requested ): void {
 				++$requested;
 			}
 		);
 		\Patchwork\redefine( Analytics::class . '::record_user_event', \Patchwork\always( null ) );
 		Actions\expectDone( 'jetpack_boost_module_status_updated' )->once()->with( 'cloud_css', true )->whenHappen(
-			function ( $slug, $active ) use ( $modules ) {
+			function ( $slug, $active ) use ( $modules ): void {
 				$modules->on_module_status_update( $slug, $active );
 			}
 		);

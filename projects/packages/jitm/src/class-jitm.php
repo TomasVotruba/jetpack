@@ -70,7 +70,7 @@ class JITM {
 
 		add_action(
 			'current_screen',
-			static function ( $screen ) {
+			static function ( $screen ): void {
 				self::get_configured_instance()->prepare_jitms( $screen );
 			}
 		);

@@ -281,7 +281,7 @@ class WPCOM_JSON_API_List_Comments_Endpoint_Test extends WP_UnitTestCase {
 		$count_queries = 0;
 		add_action(
 			'pre_get_comments',
-			static function ( $comment_query ) use ( &$count_queries ) {
+			static function ( $comment_query ) use ( &$count_queries ): void {
 				// Only the endpoint's own queries exclude types; core's get_comment_count() also runs counts.
 				if ( $comment_query->query_vars['count'] && $comment_query->query_vars['type__not_in'] ) {
 					++$count_queries;

@@ -311,7 +311,7 @@ class Main_Features_Rest_Test extends TestCase {
 		};
 		add_filter( 'jetpack_get_available_standalone_modules', $available, 10, 1 );
 		$activation_attempts = array();
-		$record_activation   = function ( $slug ) use ( &$activation_attempts ) {
+		$record_activation   = function ( $slug ) use ( &$activation_attempts ): void {
 			$activation_attempts[] = $slug;
 		};
 		add_action( 'jetpack_pre_activate_module', $record_activation );

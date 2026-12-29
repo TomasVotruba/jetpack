@@ -396,7 +396,7 @@ class Dashboard {
 			return false;
 		}
 
-		$load_wp_build = static function () use ( $build_index ) {
+		$load_wp_build = static function () use ( $build_index ): void {
 			require_once $build_index;
 		};
 

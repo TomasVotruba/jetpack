@@ -34,7 +34,7 @@ class LCP_State_Test extends TestCase {
 		Functions\when( 'jetpack_boost_ds_get' )->justReturn( array() );
 		// Capture what save() persists.
 		Functions\when( 'jetpack_boost_ds_set' )->alias(
-			function ( $_key, $value ) {
+			function ( $_key, $value ): void {
 				$this->stored = $value;
 			}
 		);

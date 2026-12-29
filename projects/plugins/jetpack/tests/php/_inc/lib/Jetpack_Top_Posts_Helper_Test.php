@@ -126,7 +126,7 @@ class Jetpack_Top_Posts_Helper_Test extends WP_UnitTestCase {
 		// testing the fallback. This filter only runs on a cache miss.
 		add_filter(
 			'jetpack_fetch_stats_cache_expiration',
-			function () {
+			function (): void {
 				$this->fail( 'The primed Stats transient was missed; the cache key is stale.' );
 			}
 		);

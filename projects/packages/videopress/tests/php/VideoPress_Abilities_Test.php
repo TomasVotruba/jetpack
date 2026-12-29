@@ -99,7 +99,7 @@ class VideoPress_Abilities_Test extends BaseTestCase {
 
 		$this->waits = array();
 		$this->set_wait(
-			function ( $seconds ) {
+			function ( $seconds ): void {
 				$this->waits[] = $seconds;
 			}
 		);
@@ -676,7 +676,7 @@ class VideoPress_Abilities_Test extends BaseTestCase {
 	public function test_get_videos_lists_page_embeds_when_the_site_limits_queries_to_posts(): void {
 		$id          = $this->add_video();
 		$page        = $this->add_post( '[videopress ' . self::GUID . ']', 'publish', 'page' );
-		$limit_types = static function ( $query ) {
+		$limit_types = static function ( $query ): void {
 			if ( 'attachment' !== $query->get( 'post_type' ) ) {
 				$query->set( 'post_type', 'post' );
 			}

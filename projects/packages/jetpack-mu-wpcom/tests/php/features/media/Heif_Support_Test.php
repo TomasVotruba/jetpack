@@ -45,7 +45,7 @@ class Heif_Support_Test extends \WorDBless\BaseTestCase {
 		add_filter( 'jetpack_wpcom_ai_marker_tool_path', '__return_empty_string' );
 		add_action(
 			'jetpack_bump_stats_extras',
-			function ( $name, $value ) {
+			function ( $name, $value ): void {
 				if ( 'heif2jpg_ai_marker' === $name ) {
 					$this->stats[] = $value;
 				}
@@ -80,7 +80,7 @@ class Heif_Support_Test extends \WorDBless\BaseTestCase {
 		$read_before_write = null;
 		add_action(
 			'jetpack_test_photon_opencv_before_write',
-			function () use ( &$read_before_write ) {
+			function () use ( &$read_before_write ): void {
 				$read_before_write = $this->read_paths();
 			}
 		);

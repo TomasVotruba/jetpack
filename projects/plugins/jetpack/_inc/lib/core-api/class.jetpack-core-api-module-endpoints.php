@@ -1159,7 +1159,7 @@ class Jetpack_Core_API_Data extends Jetpack_Core_API_XMLRPC_Consumer_Endpoint {
 
 					array_walk_recursive(
 						$filtered_value,
-						function ( &$value ) {
+						function ( &$value ): void {
 							$value = wp_kses(
 								$value,
 								array(

@@ -37,7 +37,7 @@ if ( defined( 'JETPACK_MU_WPCOM_LOAD_VIA_BETA_PLUGIN' ) && JETPACK_MU_WPCOM_LOAD
 
 		add_action(
 			'admin_notices',
-			function () {
+			function (): void {
 				if ( get_current_screen()->id !== 'plugins' ) {
 					return;
 				}

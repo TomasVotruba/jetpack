@@ -153,7 +153,7 @@ class Jetpack_Security_Menu_Matrix_Test extends WP_UnitTestCase {
 
 		add_action(
 			'_admin_menu',
-			static function () {
+			static function (): void {
 				Admin_Menu::add_menu(
 					'Jetpack Protect',
 					'Protect',

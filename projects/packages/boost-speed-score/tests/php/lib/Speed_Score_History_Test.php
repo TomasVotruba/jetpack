@@ -32,7 +32,7 @@ class Speed_Score_History_Test extends Base_TestCase {
 		);
 
 		Functions\when( 'update_option' )->alias(
-			function ( $option_name, $data ) {
+			function ( $option_name, $data ): void {
 				if ( Speed_Score_History::OPTION_PREFIX . md5( 'http://example.com' ) === $option_name ) {
 					$this->data = $data;
 				}
@@ -95,7 +95,7 @@ class Speed_Score_History_Test extends Base_TestCase {
 			}
 		);
 		Functions\when( 'update_option' )->alias(
-			function ( $name, $value ) use ( &$options ) {
+			function ( $name, $value ) use ( &$options ): void {
 				$options[ $name ] = $value;
 			}
 		);

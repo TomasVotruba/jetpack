@@ -547,13 +547,13 @@ class ImagesTest extends BaseTestCase {
 		return array(
 			'ungated'            => array( '__return_null', true ),
 			'subscribers access' => array(
-				static function ( $post_id ) {
+				static function ( $post_id ): void {
 					update_post_meta( $post_id, '_jetpack_newsletter_access', 'subscribers' );
 				},
 				false,
 			),
 			'paywall block'      => array(
-				static function ( $post_id ) {
+				static function ( $post_id ): void {
 					$post = get_post( $post_id );
 					wp_update_post(
 						array(

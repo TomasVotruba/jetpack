@@ -703,7 +703,7 @@ class WPCOM_REST_API_V2_Endpoint_Email_Editor_Bootstrap_Test extends Jetpack_RES
 
 		$this->add_temporary_filter(
 			'jetpack_email_editor_error',
-			static function ( $e ) use ( &$seen ) {
+			static function ( $e ) use ( &$seen ): void {
 				$seen = $e;
 			}
 		);

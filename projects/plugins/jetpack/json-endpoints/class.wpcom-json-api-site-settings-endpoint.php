@@ -1065,7 +1065,7 @@ class WPCOM_JSON_API_Site_Settings_Endpoint extends WPCOM_JSON_API_Endpoint {
 
 					array_walk_recursive(
 						$filtered_value,
-						function ( &$value ) {
+						function ( &$value ): void {
 							$value = wp_kses(
 								$value,
 								array(
@@ -1166,7 +1166,7 @@ class WPCOM_JSON_API_Site_Settings_Endpoint extends WPCOM_JSON_API_Endpoint {
 					$sanitized_value = (array) $value;
 					array_walk_recursive(
 						$sanitized_value,
-						function ( &$value ) {
+						function ( &$value ): void {
 							if ( ! is_bool( $value ) ) {
 								$value = sanitize_text_field( $value );
 							}

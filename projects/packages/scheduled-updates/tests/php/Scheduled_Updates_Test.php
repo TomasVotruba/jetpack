@@ -135,7 +135,7 @@ class Scheduled_Updates_Test extends \WorDBless\BaseTestCase {
 		$plugin_file = "$plugin_name/$plugin_name.php";
 		$is_deleted  = false;
 
-		$delete_hook = function ( $plugin_file, $deleted ) use ( &$is_deleted ) {
+		$delete_hook = function ( $plugin_file, $deleted ) use ( &$is_deleted ): void {
 			$is_deleted = $deleted;
 		};
 

@@ -38,11 +38,11 @@ class Load_Wpcom_Endpoints_Test extends WP_UnitTestCase {
 		// Priority 5: mimic the loader by registering a callback at the default priority 10.
 		add_action(
 			$action,
-			function () use ( $action, &$fired ) {
+			function () use ( $action, &$fired ): void {
 				$fired[] = 'loader';
 				add_action(
 					$action,
-					function () use ( &$fired ) {
+					function () use ( &$fired ): void {
 						$fired[] = 'register_routes';
 					},
 					10

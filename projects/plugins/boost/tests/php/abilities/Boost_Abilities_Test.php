@@ -655,7 +655,7 @@ class Boost_Abilities_Test extends BaseTestCase {
 		add_filter( "pre_update_option_{$option_name}", $short_circuit, 10, 2 );
 
 		$action_calls = 0;
-		$counter      = function () use ( &$action_calls ) {
+		$counter      = function () use ( &$action_calls ): void {
 			++$action_calls;
 		};
 		add_action( 'jetpack_boost_module_status_updated', $counter );
@@ -684,7 +684,7 @@ class Boost_Abilities_Test extends BaseTestCase {
 		$captured_slug   = null;
 		$captured_active = null;
 		$call_count      = 0;
-		$callback        = function ( $module_slug, $is_active ) use ( &$captured_slug, &$captured_active, &$call_count ) {
+		$callback        = function ( $module_slug, $is_active ) use ( &$captured_slug, &$captured_active, &$call_count ): void {
 			$captured_slug   = $module_slug;
 			$captured_active = $is_active;
 			++$call_count;

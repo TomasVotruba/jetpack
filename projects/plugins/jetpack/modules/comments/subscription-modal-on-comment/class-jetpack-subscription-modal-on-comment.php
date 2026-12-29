@@ -218,7 +218,7 @@ Jetpack_Subscription_Modal_On_Comment::init();
 
 add_action(
 	'rest_api_switched_to_blog',
-	function () {
+	function (): void {
 		Jetpack_Subscription_Modal_On_Comment::init();
 	}
 );

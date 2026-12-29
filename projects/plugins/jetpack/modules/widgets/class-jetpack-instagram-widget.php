@@ -695,7 +695,7 @@ class Jetpack_Instagram_Widget extends WP_Widget {
 
 add_action(
 	'widgets_init',
-	function () {
+	function (): void {
 		if ( Jetpack::is_connection_ready() ) {
 			register_widget( 'Jetpack_Instagram_Widget' );
 		}

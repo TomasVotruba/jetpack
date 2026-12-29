@@ -31,7 +31,7 @@ add_action( 'init', array( 'Gutenberg_Knowledge_Post_Type', 'register' ) );
  */
 add_action(
 	'rest_api_init',
-	static function () {
+	static function (): void {
 		if ( ! post_type_exists( Gutenberg_Knowledge_Post_Type::POST_TYPE ) ) {
 			Gutenberg_Knowledge_Post_Type::register();
 		}
@@ -48,7 +48,7 @@ add_action(
  */
 add_action(
 	'rest_api_init',
-	static function () {
+	static function (): void {
 		$scopes_controller = new Gutenberg_Guideline_Scopes_REST_Controller();
 		$scopes_controller->register_routes();
 	}

@@ -485,7 +485,7 @@ class Post_Handler_Test extends BaseTestCase {
 		$fired = 0;
 		add_action(
 			'jetpack_pre_deactivate_module',
-			function () use ( &$fired ) {
+			function () use ( &$fired ): void {
 				++$fired;
 			}
 		);
@@ -555,7 +555,7 @@ class Post_Handler_Test extends BaseTestCase {
 		$fired = 0;
 		add_action(
 			'sharing_admin_update',
-			function () use ( &$fired ) {
+			function () use ( &$fired ): void {
 				++$fired;
 			}
 		);

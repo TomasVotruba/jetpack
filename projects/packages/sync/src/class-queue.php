@@ -687,7 +687,7 @@ class Queue {
 	private function unserialize_values( $items ) {
 		array_walk(
 			$items,
-			function ( $item ) {
+			function ( $item ): void {
 				// @codingStandardsIgnoreStart
 				$item->value = @unserialize( $item->value );
 				// @codingStandardsIgnoreEnd

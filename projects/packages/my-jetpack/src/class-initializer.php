@@ -1281,7 +1281,7 @@ class Initializer {
 			WP_Build_Screen_Id::load_with_alias(
 				array( __CLASS__, 'alias_screen_id_for_wp_build' ),
 				array( __CLASS__, 'restore_screen_id_after_wp_build' ),
-				function () use ( $build_index ) {
+				function () use ( $build_index ): void {
 					require_once $build_index;
 				}
 			);

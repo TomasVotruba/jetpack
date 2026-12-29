@@ -44,7 +44,7 @@ if ( ! function_exists( 'jetpack_custom_post_types_loaded' ) ) {
 		// @todo: Can remove this if check after the subsequent release.
 		add_action(
 			'jetpack_modules_loaded',
-			function () {
+			function (): void {
 				Jetpack::enable_module_configurable( __FILE__ );
 			}
 		);
@@ -69,11 +69,11 @@ if ( ! function_exists( 'jetpack_cpt_settings_api_init' ) ) {
 		// @todo: Can remove this if check after the subsequent release.
 		add_action(
 			'admin_init',
-			function () {
+			function (): void {
 				add_settings_section(
 					'jetpack_cpt_section',
 					'<span id="cpt-options">' . __( 'Your Custom Content Types', 'jetpack' ) . '</span>',
-					function () {
+					function (): void {
 						?>
 						<p>
 							<?php esc_html_e( 'Use these settings to display different types of content on your site.', 'jetpack' ); ?>

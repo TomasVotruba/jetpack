@@ -134,7 +134,7 @@ class Jetpack_Premium_Analytics_Test extends WP_UnitTestCase {
 		update_option( 'jetpack_premium_analytics_enabled', 1 );
 		Jetpack_Options::update_option( 'active_modules', array() );
 
-		$not_consulted = function () {
+		$not_consulted = function (): void {
 			$this->fail( 'The flag must not be consulted while the Stats module is inactive.' );
 		};
 		add_filter( 'jetpack_premium_analytics_enabled', $not_consulted );

@@ -225,7 +225,7 @@ class WooCommerce_Analytics_Module_Test extends BaseTestCase {
 			$data['filtered'] = true;
 			return $data;
 		};
-		$action       = static function ( $data ) use ( &$payloads ) {
+		$action       = static function ( $data ) use ( &$payloads ): void {
 			$payloads[] = $data;
 		};
 

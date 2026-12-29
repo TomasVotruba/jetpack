@@ -1930,7 +1930,7 @@ class Identity_Crisis_Test extends BaseTestCase {
 		Jetpack_Options::update_option( 'sync_error_idc', $left_unreversed ? Identity_Crisis::reverse_wpcom_urls_for_idc( $sync_error ) : $sync_error );
 
 		$writes       = array();
-		$capture      = function ( $name, $value ) use ( &$writes ) {
+		$capture      = function ( $name, $value ) use ( &$writes ): void {
 			$writes[] = array( $value['wpcom_home'], $value['wpcom_siteurl'], $value['reversed_url'] );
 		};
 		$fail_request = function () {

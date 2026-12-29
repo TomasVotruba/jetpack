@@ -395,7 +395,7 @@ class Settings_Test extends BaseTestCase {
 		update_option( 'podcasting_category_id', $cat_id );
 
 		$purged       = array();
-		$purge_action = static function ( $urls ) use ( &$purged ) {
+		$purge_action = static function ( $urls ) use ( &$purged ): void {
 			$purged[] = $urls;
 		};
 		$feed_filter  = static function () {

@@ -47,7 +47,7 @@ class Utils {
 		);
 		$func = $options['mustRun'] ? 'mustRun' : 'run';
 		$process->$func(
-			function ( $type, $buffer ) use ( $output, $formatter, $process ) {
+			function ( $type, $buffer ) use ( $output, $formatter, $process ): void {
 				$output->writeln(
 					$formatter->progress( (string) spl_object_id( $process ), $buffer, Process::ERR === $type ),
 					OutputInterface::VERBOSITY_DEBUG

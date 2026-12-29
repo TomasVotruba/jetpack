@@ -314,7 +314,7 @@ class Admin_Menu_Test extends TestCase {
 	 */
 	public function test_print_hide_core_admin_notices_style_enqueues_and_is_deprecated() {
 		$deprecated = array();
-		$capture    = static function ( $function ) use ( &$deprecated ) {
+		$capture    = static function ( $function ) use ( &$deprecated ): void {
 			$deprecated[] = $function;
 		};
 
@@ -454,7 +454,7 @@ class Admin_Menu_Test extends TestCase {
 		// The Jetpack plugin fires jetpack_admin_menu at 998, before Admin_Menu registers at 1000.
 		add_action(
 			'admin_menu',
-			function () {
+			function (): void {
 				do_action( 'jetpack_admin_menu' );
 			},
 			998
@@ -469,7 +469,7 @@ class Admin_Menu_Test extends TestCase {
 		if ( 'legacy-jetpack' === $order ) {
 			add_action(
 				'admin_menu',
-				function () {
+				function (): void {
 					remove_action( 'admin_menu', array( 'Akismet_Admin', 'admin_menu' ), 5 );
 				},
 				4
@@ -1798,7 +1798,7 @@ class Admin_Menu_Test extends TestCase {
 		$this->reset_menu_state();
 		wp_set_current_user( self::$admin_user_id );
 
-		$register = static function () use ( $items ) {
+		$register = static function () use ( $items ): void {
 			foreach ( $items as $item ) {
 				Admin_Menu::add_menu( $item[0], $item[0], 'manage_options', $item[1], '__return_null', $item[2] ?? null );
 			}

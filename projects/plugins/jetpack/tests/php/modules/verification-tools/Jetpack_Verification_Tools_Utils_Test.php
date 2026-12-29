@@ -90,7 +90,7 @@ class Jetpack_Verification_Tools_Utils_Test extends WP_UnitTestCase {
 	 */
 	public function test_validation_action_receives_canonical_code() {
 		$action_code = null;
-		$callback    = static function ( $service, $code ) use ( &$action_code ) {
+		$callback    = static function ( $service, $code ) use ( &$action_code ): void {
 			$action_code = $code;
 		};
 		add_action( 'jetpack_site_verification_validate', $callback, 10, 2 );

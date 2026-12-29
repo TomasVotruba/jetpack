@@ -194,7 +194,7 @@ class RecentCommentsWidgetTest extends WP_UnitTestCase {
 
 		\Closure::bind(
 			/** @phan-closure-scope WPCOM_Widget_Recent_Comments */
-			function () {
+			function (): void {
 				self::$allowed_post_types = null;
 			},
 			null,

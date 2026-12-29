@@ -247,7 +247,7 @@ class Connection_Abilities_Test extends TestCase {
 
 		$this->with_simulated_action(
 			'wp_abilities_api_init',
-			function () use ( $capture ) {
+			function () use ( $capture ): void {
 				// Stub the registration function so we can observe what would be registered.
 				if ( ! function_exists( 'wp_register_ability' ) ) {
 					$this->markTestSkipped( 'wp_register_ability not available in this WordPress build.' );
@@ -291,14 +291,14 @@ class Connection_Abilities_Test extends TestCase {
 
 		$this->with_simulated_action(
 			'wp_abilities_api_categories_init',
-			function () {
+			function (): void {
 				Connection_Abilities::register_category();
 			}
 		);
 
 		$this->with_simulated_action(
 			'wp_abilities_api_init',
-			function () {
+			function (): void {
 				Connection_Abilities::register_abilities();
 			}
 		);

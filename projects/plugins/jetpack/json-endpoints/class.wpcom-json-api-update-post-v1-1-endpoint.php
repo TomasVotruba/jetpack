@@ -928,7 +928,7 @@ class WPCOM_JSON_API_Update_Post_v1_1_Endpoint extends WPCOM_JSON_API_Post_v1_1_
 			return null;
 		}
 
-		$callback = function ( $saved_post_id, $saved_post, $update ) use ( $post_id, $post_type, $publicize, &$written_post_id, &$callback ) {
+		$callback = function ( $saved_post_id, $saved_post, $update ) use ( $post_id, $post_type, $publicize, &$written_post_id, &$callback ): void {
 			// Other posts can be inserted during the save, such as a page's auto-added menu item.
 			$is_saved_post = $post_id ? $post_id === $saved_post_id : ! $update && $post_type === $saved_post->post_type;
 			if ( ! $is_saved_post || wp_is_post_revision( $saved_post ) ) {

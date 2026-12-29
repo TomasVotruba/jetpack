@@ -202,7 +202,7 @@ class Settings_Page_Test extends BaseTestCase {
 	public function test_fires_the_hook_third_parties_extend_the_screen_from(): void {
 		add_action(
 			'pre_admin_screen_sharing',
-			static function () {
+			static function (): void {
 				echo '<p id="third-party-notice"></p>';
 			}
 		);
@@ -303,7 +303,7 @@ class Settings_Page_Test extends BaseTestCase {
 	private function given_extra_field(): void {
 		add_action(
 			'sharing_global_options',
-			static function () {
+			static function (): void {
 				echo '<tr id="third-party-field"></tr>';
 			}
 		);

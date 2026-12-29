@@ -235,7 +235,7 @@ class AI_Launchpad_Tracks_Props_Test extends \WorDBless\BaseTestCase {
 		$this->seed_envelope( 'ai', null, array( 'goal' => 'write' ) );
 		add_action(
 			'wpcom_ai_launchpad_tracks_event',
-			function ( $name, $props ) {
+			function ( $name, $props ): void {
 				$this->recorded[] = $props;
 			},
 			10,

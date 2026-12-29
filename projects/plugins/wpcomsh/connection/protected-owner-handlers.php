@@ -14,7 +14,7 @@ require_once __DIR__ . '/class-protected-owner-error-handler.php';
 // Initialize the Protected Owner error handler
 add_action(
 	'plugins_loaded',
-	function () {
+	function (): void {
 		// Initialize the Protected Owner Error Handler singleton
 		\Automattic\WPComSH\Connection\Protected_Owner_Error_Handler::get_instance();
 	},

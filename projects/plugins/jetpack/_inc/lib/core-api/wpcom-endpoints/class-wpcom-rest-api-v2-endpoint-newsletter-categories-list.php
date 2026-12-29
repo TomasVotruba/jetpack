@@ -74,7 +74,7 @@ class WPCOM_REST_API_V2_Endpoint_Newsletter_Categories_List extends WP_REST_Cont
 			$subscription_counts_per_category = \Newsletter_Categories\get_blog_subscription_counts_per_category();
 			array_walk(
 				$newsletter_categories,
-				function ( &$category ) use ( $subscription_counts_per_category ) {
+				function ( &$category ) use ( $subscription_counts_per_category ): void {
 					$category['subscription_count'] = $subscription_counts_per_category[ $category['id'] ] ? $subscription_counts_per_category[ $category['id'] ] : 0;
 				}
 			);

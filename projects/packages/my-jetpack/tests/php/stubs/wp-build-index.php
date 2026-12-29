@@ -10,7 +10,7 @@
 
 add_action(
 	'admin_enqueue_scripts',
-	static function () {
+	static function (): void {
 		$GLOBALS['my_jetpack_test_wp_build_check_screen_id'] = get_current_screen()->id;
 	}
 );

@@ -48,7 +48,7 @@ class Spam_Verdict_Test extends BaseTestCase {
 		$this->logged = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( ...$args ) {
+			function ( ...$args ): void {
 				$this->logged[] = $args;
 			},
 			10,

@@ -77,7 +77,7 @@ class Jetpack_WPCOM_Image_Editor_GD_Test extends \WorDBless\BaseTestCase {
 		);
 		add_action(
 			'jetpack_bump_stats_extras',
-			function ( $name, $value ) {
+			function ( $name, $value ): void {
 				if ( 'image_editor_ai_marker' === $name ) {
 					$this->stats[] = $value;
 				}
@@ -754,7 +754,7 @@ class Jetpack_WPCOM_Image_Editor_GD_Test extends \WorDBless\BaseTestCase {
 		$editor = wp_get_image_editor( $this->jpeg() );
 		(
 			/** @phan-closure-scope \WP_Image_Editor */
-			function () {
+			function (): void {
 				$this->file = 'https://example.files.wordpress.com/2026/10/ai.jpeg';
 			}
 		)->call( $editor );

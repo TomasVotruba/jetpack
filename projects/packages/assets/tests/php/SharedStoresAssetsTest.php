@@ -44,7 +44,7 @@ class SharedStoresAssetsTest extends TestCase {
 		$actions = array();
 
 		Functions\when( 'add_action' )->alias(
-			function ( ...$args ) use ( &$actions ) {
+			function ( ...$args ) use ( &$actions ): void {
 				$actions[] = $args;
 			}
 		);
@@ -110,7 +110,7 @@ class SharedStoresAssetsTest extends TestCase {
 
 		Functions\when( 'is_admin' )->justReturn( true );
 		Functions\when( 'add_action' )->alias(
-			function ( ...$args ) use ( &$actions ) {
+			function ( ...$args ) use ( &$actions ): void {
 				$actions[] = $args;
 			}
 		);
@@ -136,7 +136,7 @@ class SharedStoresAssetsTest extends TestCase {
 		$actions = array();
 
 		Functions\when( 'add_action' )->alias(
-			function ( ...$args ) use ( &$actions ) {
+			function ( ...$args ) use ( &$actions ): void {
 				$actions[] = $args;
 			}
 		);

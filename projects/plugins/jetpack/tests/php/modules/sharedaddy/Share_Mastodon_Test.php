@@ -52,7 +52,7 @@ class Share_Mastodon_Test extends WP_UnitTestCase {
 
 		add_action(
 			'sharing_bump_stats',
-			function () {
+			function (): void {
 				++$this->stats_bumps;
 			}
 		);

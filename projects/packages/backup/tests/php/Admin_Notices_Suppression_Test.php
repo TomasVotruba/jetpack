@@ -36,7 +36,7 @@ class Admin_Notices_Suppression_Test extends TestCase {
 	public function setUp(): void {
 		parent::setUp();
 
-		$this->foreign_notice = static function () {
+		$this->foreign_notice = static function (): void {
 			echo 'third-party upsell';
 		};
 

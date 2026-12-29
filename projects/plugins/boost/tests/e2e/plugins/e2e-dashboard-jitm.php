@@ -46,7 +46,7 @@ add_filter(
 
 register_deactivation_hook(
 	__FILE__,
-	function () {
+	function (): void {
 		delete_option( 'e2e_boost_dashboard_jitm' );
 
 		// A dismissal persists, so clear it or later runs and retries never see the message.

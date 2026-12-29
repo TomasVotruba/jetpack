@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // Set the videopress/video block availability, depending on the site plan.
 add_action(
 	'jetpack_register_gutenberg_extensions',
-	function () {
+	function (): void {
 		\Jetpack_Gutenberg::set_availability_for_plan( 'videopress/video' );
 	}
 );
@@ -91,7 +91,7 @@ if ( method_exists( 'Automattic\Jetpack\VideoPress\Transcript_Index', 'init' ) )
 // Register the `v6-video-frame-poster` extension.
 add_action(
 	'jetpack_register_gutenberg_extensions',
-	function () {
+	function (): void {
 		\Jetpack_Gutenberg::set_extension_available( 'v6-video-frame-poster' );
 	}
 );

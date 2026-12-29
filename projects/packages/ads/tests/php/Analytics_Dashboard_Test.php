@@ -106,7 +106,7 @@ class Analytics_Dashboard_Test extends BaseTestCase {
 	public function test_skips_the_section_when_the_ads_slug_is_taken() {
 		add_action(
 			Analytics_Dashboard::REGISTER_SECTIONS_ACTION,
-			static function () {
+			static function (): void {
 				register_dashboard_section( DASHBOARD_NAME, 'other/ads', array( 'label' => 'Other Ads' ) );
 			},
 			15

@@ -25,7 +25,7 @@ SSO::get_instance();
 
 add_action(
 	'jetpack_modules_loaded',
-	function () {
+	function (): void {
 		Jetpack::enable_module_configurable( __FILE__ );
 	}
 );

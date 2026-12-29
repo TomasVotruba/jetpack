@@ -108,7 +108,7 @@ class Jetpack_Protect {
 		// Init Jetpack packages
 		add_action(
 			'plugins_loaded',
-			function () {
+			function (): void {
 				$config = new Automattic\Jetpack\Config();
 				// Connection package.
 				$config->ensure(

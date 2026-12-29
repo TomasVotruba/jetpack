@@ -306,7 +306,7 @@ class Hooks {
 		$plugins = Plugin::get_all_plugins();
 		add_action(
 			'shutdown',
-			static function () use ( $plugins ) {
+			static function () use ( $plugins ): void {
 				foreach ( $plugins as $plugin ) {
 					$plugin->select_active( 'stable' );
 				}
@@ -315,7 +315,7 @@ class Hooks {
 		);
 		add_action(
 			'shutdown',
-			static function () use ( $plugins ) {
+			static function () use ( $plugins ): void {
 				self::remove_dev_plugins( $plugins );
 			},
 			20

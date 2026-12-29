@@ -330,21 +330,21 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 
 		add_action(
 			'wp_loaded',
-			function () use ( &$wp_loaded_triggered ) {
+			function () use ( &$wp_loaded_triggered ): void {
 				$wp_loaded_triggered = true;
 			}
 		);
 
 		add_action(
 			'enqueue_block_assets',
-			function () use ( &$block_assets_triggered ) {
+			function () use ( &$block_assets_triggered ): void {
 				$block_assets_triggered = true;
 			}
 		);
 
 		add_action(
 			'enqueue_block_editor_assets',
-			function () use ( &$block_editor_assets_triggered ) {
+			function () use ( &$block_editor_assets_triggered ): void {
 				$block_editor_assets_triggered = true;
 			}
 		);
@@ -603,7 +603,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 		// Register assets with relative URLs
 		add_action(
 			'enqueue_block_editor_assets',
-			function () {
+			function (): void {
 				wp_register_script( 'jetpack-relative-test', '/wp-content/plugins/test/script.js', array(), '1.0', true );
 				wp_register_style( 'jetpack-relative-style', '/wp-content/plugins/test/style.css', array(), '1.0' );
 
@@ -706,7 +706,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 
 		$screen_captured = null;
 
-		$action = function () use ( &$screen_captured ) {
+		$action = function () use ( &$screen_captured ): void {
 			$screen_captured = get_current_screen();
 		};
 
@@ -730,7 +730,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 
 		$screen_captured = null;
 
-		$action = function () use ( &$screen_captured ) {
+		$action = function () use ( &$screen_captured ): void {
 			$screen_captured = get_current_screen();
 		};
 
@@ -759,7 +759,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 
 		$screen_captured = null;
 
-		$action = function () use ( &$screen_captured ) {
+		$action = function () use ( &$screen_captured ): void {
 			$screen_captured = get_current_screen();
 		};
 
@@ -791,7 +791,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 
 		$screen_captured = null;
 
-		$action = function () use ( &$screen_captured ) {
+		$action = function () use ( &$screen_captured ): void {
 			$screen_captured = get_current_screen();
 		};
 
@@ -822,7 +822,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 
 		$screen_captured = null;
 
-		$action = function () use ( &$screen_captured ) {
+		$action = function () use ( &$screen_captured ): void {
 			$screen_captured = get_current_screen();
 		};
 
@@ -855,7 +855,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 		$callback_executed = false;
 
 		// Simulate a plugin/theme that calls get_current_screen() during enqueue
-		$action = function () use ( &$callback_executed ) {
+		$action = function () use ( &$callback_executed ): void {
 			// This is what plugins do that was causing fatal errors
 			$screen = get_current_screen();
 
@@ -918,7 +918,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 		// Add mock Gutenberg assets
 		add_action(
 			'enqueue_block_editor_assets',
-			function () {
+			function (): void {
 				wp_register_script( 'gutenberg-test-script', 'http://example.org/plugins/gutenberg/script.js', array(), '1.0', true );
 				wp_register_style( 'gutenberg-test-style', 'http://example.org/plugins/gutenberg/style.css', array(), '1.0' );
 				wp_enqueue_script( 'gutenberg-test-script' );
@@ -945,7 +945,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 		// Add mock CDN-served Gutenberg assets with jetpack- prefix so they survive unregister_disallowed_plugin_assets
 		add_action(
 			'enqueue_block_editor_assets',
-			function () {
+			function (): void {
 				wp_register_script( 'jetpack-cdn-gutenberg-script', 'https://cdn.example.com/wp-content/plugins/gutenberg/script.js', array(), '1.0', true );
 				wp_register_style( 'jetpack-cdn-gutenberg-style', 'https://cdn.example.com/wp-content/plugins/gutenberg/style.css', array(), '1.0' );
 				wp_enqueue_script( 'jetpack-cdn-gutenberg-script' );
@@ -1003,7 +1003,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 		// Add mock plugin assets with specific prefix
 		add_action(
 			'enqueue_block_editor_assets',
-			function () {
+			function (): void {
 				wp_register_script( 'contact-form-7-script', 'http://example.org/contact-form.js', array(), '1.0', true );
 				wp_register_style( 'contact-form-7-style', 'http://example.org/contact-form.css', array(), '1.0' );
 				wp_enqueue_script( 'contact-form-7-script' );
@@ -1051,7 +1051,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 		// Add mock plugin assets
 		add_action(
 			'enqueue_block_editor_assets',
-			function () {
+			function (): void {
 				wp_register_script( 'jetpack-test-exclude', 'http://example.org/jetpack-test.js', array(), '1.0', true );
 				wp_register_style( 'jetpack-test-exclude-style', 'http://example.org/jetpack-test.css', array(), '1.0' );
 				wp_enqueue_script( 'jetpack-test-exclude' );
@@ -1082,7 +1082,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 		// Add Jetpack-style assets with inline styles (common pattern)
 		add_action(
 			'enqueue_block_editor_assets',
-			function () {
+			function (): void {
 				wp_register_style( 'jetpack-blocks-editor', 'http://example.org/jetpack-blocks.css', array(), '1.0' );
 				wp_enqueue_style( 'jetpack-blocks-editor' );
 				wp_add_inline_style( 'jetpack-blocks-editor', '.jetpack-block { color: blue; }' );
@@ -1108,7 +1108,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 		// Add multiple plugin assets
 		add_action(
 			'enqueue_block_editor_assets',
-			function () {
+			function (): void {
 				wp_register_script( 'contact-form-7-script', 'http://example.org/cf7.js', array(), '1.0', true );
 				wp_register_script( 'woocommerce-script', 'http://example.org/woo.js', array(), '1.0', true );
 				wp_register_script( 'jetpack-test-script', 'http://example.org/jetpack.js', array(), '1.0', true );
@@ -1181,7 +1181,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 
 		add_action(
 			'enqueue_block_editor_assets',
-			function () {
+			function (): void {
 				$gutenberg_url = plugins_url( 'gutenberg' );
 				wp_register_script( 'gutenberg-ie-test', $gutenberg_url . '/ie-compat.js', array(), '1.0', true );
 				wp_enqueue_script( 'gutenberg-ie-test' );
@@ -1226,7 +1226,7 @@ class WPCOM_REST_API_V2_Endpoint_Block_Editor_Assets_Test extends Jetpack_REST_T
 
 		add_action(
 			'enqueue_block_editor_assets',
-			function () {
+			function (): void {
 				wp_register_script( 'jetpack-ie-compat', 'http://example.org/jetpack-ie.js', array(), '1.0', true );
 				wp_enqueue_script( 'jetpack-ie-compat' );
 			}

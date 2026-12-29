@@ -195,7 +195,7 @@ class Publicize_Test extends WP_UnitTestCase {
 		// @phan-suppress-next-line PhanPluginDuplicateAdjacentStatement -- Duplicate rows are the fixture.
 		add_post_meta( $this->post->ID, '_wpas_mess', 'Message' );
 		$after_insert_runs  = 0;
-		$count_after_insert = function ( $post_id ) use ( &$after_insert_runs ) {
+		$count_after_insert = function ( $post_id ) use ( &$after_insert_runs ): void {
 			$after_insert_runs += (int) ( $this->post->ID === $post_id );
 		};
 		add_action( 'wp_after_insert_post', $count_after_insert );

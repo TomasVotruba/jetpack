@@ -160,7 +160,7 @@ class New_Episode_Prefill_Test extends BaseTestCase {
 
 		// WorDBless lacks the term-relationships table; spy on set_object_terms.
 		$spy    = array();
-		$record = function ( $object_id, $terms, $tt_ids, $taxonomy ) use ( &$spy ) {
+		$record = function ( $object_id, $terms, $tt_ids, $taxonomy ) use ( &$spy ): void {
 			$spy[] = array(
 				'object_id' => (int) $object_id,
 				'taxonomy'  => $taxonomy,
@@ -217,7 +217,7 @@ class New_Episode_Prefill_Test extends BaseTestCase {
 		);
 
 		$spy    = array();
-		$record = function ( $object_id, $terms, $tt_ids, $taxonomy ) use ( &$spy, $post_id ) {
+		$record = function ( $object_id, $terms, $tt_ids, $taxonomy ) use ( &$spy, $post_id ): void {
 			if ( (int) $object_id === (int) $post_id && 'category' === $taxonomy ) {
 				$spy[] = array_map( 'intval', (array) $terms );
 			}

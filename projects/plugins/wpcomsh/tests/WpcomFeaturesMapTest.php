@@ -449,7 +449,7 @@ class WpcomFeaturesMapTest extends WP_UnitTestCase {
 
 			array_walk_recursive(
 				$definition,
-				function ( $value, $key ) use ( &$mentions_key ) {
+				function ( $value, $key ) use ( &$mentions_key ): void {
 					if ( 'before_feature_gating_2026' === $key ) {
 						$mentions_key = true;
 					}

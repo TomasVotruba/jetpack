@@ -101,7 +101,7 @@ class Json_Api_Update_Post_Endpoints_Test extends WP_UnitTestCase {
 		};
 
 		$should_publicize = array();
-		$record           = static function ( $new_status, $old_status, $post ) use ( &$should_publicize ) {
+		$record           = static function ( $new_status, $old_status, $post ) use ( &$should_publicize ): void {
 			if ( 'publish' === $new_status ) {
 				$should_publicize[ $post->post_title ] = apply_filters( 'publicize_should_publicize_published_post', true, $post );
 			}
@@ -207,7 +207,7 @@ class Json_Api_Update_Post_Endpoints_Test extends WP_UnitTestCase {
 
 		// Like a page's auto-added menu item, this post is inserted during the endpoint's save.
 		$nested_id = 0;
-		$nest      = static function ( $new_status, $old_status, $post ) use ( &$nested_id ) {
+		$nest      = static function ( $new_status, $old_status, $post ) use ( &$nested_id ): void {
 			if ( 'listed' === $post->post_title && 'publish' === $new_status ) {
 				$nested_id = wp_insert_post( array( 'post_type' => 'nav_menu_item' ) );
 			}

@@ -56,7 +56,7 @@ if ( is_readable( $jetpack_autoloader ) ) {
 
 	add_action(
 		'admin_notices',
-		function () {
+		function (): void {
 			$message = sprintf(
 				wp_kses(
 					/* translators: Placeholder is a link to a support document. */

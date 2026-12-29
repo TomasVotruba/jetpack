@@ -83,7 +83,7 @@ if ( ! $disable_blog_posts_block ) {
 
 	add_action(
 		'newspack_blocks_render_homepage_articles',
-		function () {
+		function (): void {
 			if ( ! is_admin() ) {
 				\jetpack_mu_wpcom_enqueue_assets( 'newspack-blocks-blog-posts-view', array( 'js', 'css' ) );
 			}
@@ -92,7 +92,7 @@ if ( ! $disable_blog_posts_block ) {
 
 	add_action(
 		'enqueue_block_editor_assets',
-		function () {
+		function (): void {
 			$handle = \jetpack_mu_wpcom_enqueue_assets( 'newspack-blocks-blog-posts-editor', array( 'js', 'css' ) );
 			enqueue_newspack_blocks_data( $handle );
 			wp_set_script_translations( $handle, 'jetpack-mu-wpcom' );
@@ -109,7 +109,7 @@ if ( ! $disable_posts_carousel_block ) {
 
 	add_action(
 		'newspack_blocks_render_post_carousel',
-		function () {
+		function (): void {
 			if ( ! is_admin() ) {
 				\jetpack_mu_wpcom_enqueue_assets( 'newspack-blocks-carousel-view', array( 'js', 'css' ) );
 			}
@@ -118,7 +118,7 @@ if ( ! $disable_posts_carousel_block ) {
 
 	add_action(
 		'enqueue_block_editor_assets',
-		function () {
+		function (): void {
 			$handle = \jetpack_mu_wpcom_enqueue_assets( 'newspack-blocks-carousel-editor', array( 'js', 'css' ) );
 			enqueue_newspack_blocks_data( $handle );
 			wp_set_script_translations( $handle, 'jetpack-mu-wpcom' );

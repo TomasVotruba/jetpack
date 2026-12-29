@@ -468,7 +468,7 @@ class WPCOM_REST_API_V2_Endpoint_Admin_Menu_Test extends Jetpack_REST_TestCase {
 		global $menu;
 
 		add_menu_page( '', 'Foo', 'read', 'foo' );
-		$fnc = function () { }; /// needed for the slug to register as a page.
+		$fnc = function (): void { }; /// needed for the slug to register as a page.
 		add_submenu_page( 'foo', 'title', 'title', 'read', 'sharing', $fnc, 0 );
 
 		$foo_item = array();

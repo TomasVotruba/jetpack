@@ -878,7 +878,7 @@ class Jetpack_Sync_Functions_Test extends Jetpack_Sync_TestBase {
 	}
 
 	public function test_register_post_types_callback_error() {
-		register_post_type( 'testing', array( 'register_meta_box_cb' => function () {} ) );
+		register_post_type( 'testing', array( 'register_meta_box_cb' => function (): void {} ) );
 		$this->sender->do_sync();
 
 		$post_types = $this->server_replica_storage->get_callable( 'post_types' );

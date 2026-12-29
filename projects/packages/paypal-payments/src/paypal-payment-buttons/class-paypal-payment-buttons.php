@@ -2039,7 +2039,7 @@ class PayPal_Payment_Buttons {
 	public static function init_admin() {
 		add_action(
 			'init',
-			static function () {
+			static function (): void {
 				// Read the flag before naming the classes, so neither is autoloaded while it is off.
 				if ( ! self::is_api_managed_enabled() ) {
 					return;

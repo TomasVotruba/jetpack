@@ -68,7 +68,7 @@ class Sync_Status_Tracker_Test extends TestCase {
 		$fired_with = null;
 		add_action(
 			Sync_Status_Tracker::MILESTONE_ACTION,
-			function ( $status ) use ( &$fired_with ) {
+			function ( $status ) use ( &$fired_with ): void {
 				$fired_with = $status;
 			}
 		);
@@ -380,7 +380,7 @@ class Sync_Status_Tracker_Test extends TestCase {
 		$fired = 0;
 		add_action(
 			Sync_Status_Tracker::MILESTONE_ACTION,
-			function () use ( &$fired ) {
+			function () use ( &$fired ): void {
 				++$fired;
 			}
 		);

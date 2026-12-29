@@ -323,7 +323,7 @@ class Jetpack_AI_Sidebar_Test extends WP_UnitTestCase {
 	private function reset_plan_cache() {
 		$reset_plan_cache = Closure::bind(
 			/** @phan-closure-scope \Automattic\Jetpack\Current_Plan */
-			static function () {
+			static function (): void {
 				// An empty array is a cache miss for Current_Plan::get().
 				self::$active_plan_cache = array();
 			},

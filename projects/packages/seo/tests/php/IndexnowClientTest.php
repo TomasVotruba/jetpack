@@ -96,7 +96,7 @@ class IndexnowClientTest extends SeoTestCase {
 	public function test_ordinary_paths_do_not_read_notification_options() {
 		$uri    = $_SERVER['REQUEST_URI'] ?? null;
 		$filter = 'pre_option_' . Indexnow_Client::ENABLED_OPTION;
-		$fail   = function () {
+		$fail   = function (): void {
 			$this->fail( 'Ordinary paths must not read IndexNow options.' );
 		};
 		add_filter( $filter, $fail );

@@ -211,7 +211,7 @@ class WPCOM_Feature_Definitions_Test extends TestCase {
 		// Stands in for My Jetpack's translations, which this package's strings may not have yet.
 		array_walk_recursive(
 			$wpcom,
-			static function ( &$value, $key ) {
+			static function ( &$value, $key ): void {
 				if ( 'paid_feature' !== $key ) {
 					$value = 'fr: ' . $value;
 				}

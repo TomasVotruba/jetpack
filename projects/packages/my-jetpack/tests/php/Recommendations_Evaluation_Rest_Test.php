@@ -69,7 +69,7 @@ class Recommendations_Evaluation_Rest_Test extends BaseTestCase {
 
 		add_action(
 			'rest_api_init',
-			function () {
+			function (): void {
 				new REST_Recommendations_Evaluation();
 			}
 		);

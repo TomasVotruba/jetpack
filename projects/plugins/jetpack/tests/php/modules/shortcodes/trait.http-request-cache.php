@@ -153,7 +153,7 @@ trait HttpRequestCacheTrait {
 		} else {
 			add_action(
 				'http_api_debug',
-				function ( $response, $context, $class, $parsed_args, $url ) use ( $request_args ) {
+				function ( $response, $context, $class, $parsed_args, $url ) use ( $request_args ): void {
 					$args = array_intersect_key( $parsed_args, $request_args );
 					ksort( $args );
 

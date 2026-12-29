@@ -40,7 +40,7 @@ function wpcomsh_mimic_admin_page_load() {
 
 		add_action(
 			'wp_loaded',
-			function () {
+			function (): void {
 				require_once ABSPATH . 'wp-admin/includes/admin.php';
 			}
 		);
@@ -236,7 +236,7 @@ function wpcomsh_unsync_color_schemes_on_save() {
 	// Delete the synced color scheme.
 	add_filter(
 		'update_user_metadata',
-		function ( $check, $user_id, $meta_key ) {
+		function ( $check, $user_id, $meta_key ): void {
 			if ( $meta_key === 'admin_color' ) {
 				delete_user_option( $user_id, 'admin_color' );
 			}

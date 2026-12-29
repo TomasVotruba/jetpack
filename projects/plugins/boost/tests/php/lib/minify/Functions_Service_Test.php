@@ -70,7 +70,7 @@ class Functions_Service_Test extends Base_TestCase {
 			touch( $marker, time() - 100 );
 		}
 		Functions\when( 'wp_delete_file' )->alias(
-			function ( $file ) use ( $marker_deletable ) {
+			function ( $file ) use ( $marker_deletable ): void {
 				if ( $marker_deletable && file_exists( $file ) ) {
 					unlink( $file );
 				}
@@ -86,7 +86,7 @@ class Functions_Service_Test extends Base_TestCase {
 			->once()
 			->with( 'http://example.com/wp-content/boost-cache/static/testing_404.js' )
 			->andReturnUsing(
-				function () use ( $marker, $request_writes_marker ) {
+				function () use ( $marker, $request_writes_marker ): void {
 					if ( $request_writes_marker ) {
 						file_put_contents( $marker, '1' );
 					}
@@ -668,7 +668,7 @@ class Functions_Service_Test extends Base_TestCase {
 			}
 		);
 		Functions\when( 'update_site_option' )->alias(
-			function ( $option, $value ) use ( &$options ) {
+			function ( $option, $value ) use ( &$options ): void {
 				// Options read back as strings.
 				$options[ $option ] = (string) $value;
 			}
@@ -769,7 +769,7 @@ class Functions_Service_Test extends Base_TestCase {
 	private function store_list( $paths ) {
 		$options = array();
 		Functions\when( 'update_option' )->alias(
-			function ( $option, $value ) use ( &$options ) {
+			function ( $option, $value ) use ( &$options ): void {
 				$options[ $option ] = $value;
 			}
 		);

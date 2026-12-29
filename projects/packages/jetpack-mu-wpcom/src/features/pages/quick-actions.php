@@ -138,7 +138,7 @@ function wpcom_set_homepage() {
 
 	add_action(
 		'admin_notices',
-		function () {
+		function (): void {
 			wp_admin_notice(
 				__( 'Homepage changed successfully.', 'jetpack-mu-wpcom' ),
 				array(
@@ -164,7 +164,7 @@ function wpcom_set_posts_page() {
 
 	add_action(
 		'admin_notices',
-		function () {
+		function (): void {
 			wp_admin_notice(
 				__( 'Posts page changed successfully.', 'jetpack-mu-wpcom' ),
 				array(

@@ -97,7 +97,7 @@ class WoaProtectKeyTest extends WP_UnitTestCase {
 		$logs   = array();
 		$logger = $this->createStub( WPCOMSH_Log::class );
 		$logger->method( 'log' )->willReturnCallback(
-			static function ( $message, $extra ) use ( &$logs ) {
+			static function ( $message, $extra ) use ( &$logs ): void {
 				$logs[] = array( $message, $extra );
 			}
 		);

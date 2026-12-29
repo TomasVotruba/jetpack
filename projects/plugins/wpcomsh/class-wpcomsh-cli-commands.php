@@ -61,7 +61,7 @@ define( 'WPCOMSH_CLI_DEACTIVATED_PLUGIN_RECORD_CLEANUP_JOB', 'wpcomsh_cli_cleanu
  */
 WP_CLI::add_hook(
 	'before_run_command',
-	function () {
+	function (): void {
 		$runner            = WP_CLI::get_runner();
 		$disabled_commands = array(
 			array( 'core', 'multisite-install' ),
@@ -2336,7 +2336,7 @@ WP_CLI::add_command( 'wpcomsh user rename-login', 'wpcomsh_cli_user_rename_login
 
 add_action(
 	'plugins_loaded',
-	function () {
+	function (): void {
 		if ( class_exists( 'Atomic_Platform_Managed_Software_Commands' ) ) {
 			WP_CLI::add_command(
 				'wpcomsh plugin use-managed',

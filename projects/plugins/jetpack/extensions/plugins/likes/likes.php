@@ -50,7 +50,7 @@ add_action( 'jetpack_register_gutenberg_extensions', __NAMESPACE__ . '\register_
  */
 add_action(
 	'rest_api_init',
-	function () {
+	function (): void {
 		if ( ! ( new Modules() )->is_active( 'likes' ) ) {
 			$post_types = get_post_types( array( 'public' => true ) );
 			foreach ( $post_types as $post_type ) {

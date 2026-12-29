@@ -532,7 +532,7 @@ class Jetpack_WPCOM_Block_Editor {
 		if ( ! empty( $this->set_cookie_args ) && $send_cookies ) {
 			array_walk(
 				$this->set_cookie_args,
-				function ( $cookie ) {
+				function ( $cookie ): void {
 					call_user_func_array( 'setcookie', $cookie );
 				}
 			);

@@ -466,7 +466,7 @@ class Initializer_Test extends BaseTestCase {
 			foreach ( array( '/my-jetpack/v1/site', '/my-jetpack/v1/site/products', '/my-jetpack/v1/site/purchases', '/my-jetpack/v1/site/jetpack-modules', '/my-jetpack/v1/site/notifications', $route . '/banner/dismiss' ) as $absent ) {
 				$this->assertArrayNotHasKey( $absent, $server->get_routes() );
 			}
-			$register_modules = function () {
+			$register_modules = function (): void {
 				register_rest_route(
 					'jetpack/v4',
 					'module/all',
@@ -1107,7 +1107,7 @@ class Initializer_Test extends BaseTestCase {
 		// Where Jetpack's own handler asks for its defaults.
 		add_action(
 			'jetpack_authorize_ending_authorized',
-			function () use ( &$modules, $offered ) {
+			function () use ( &$modules, $offered ): void {
 				$modules = Initializer::limit_onboarding_default_modules( $offered );
 			}
 		);
@@ -1139,7 +1139,7 @@ class Initializer_Test extends BaseTestCase {
 		Initializer::forget_onboarding_module_limit();
 		add_action(
 			'jetpack_authorize_ending_authorized',
-			function () {
+			function (): void {
 				apply_filters( 'jetpack_get_default_modules', array( 'ai', 'subscriptions' ) );
 			}
 		);
@@ -1224,7 +1224,7 @@ class Initializer_Test extends BaseTestCase {
 		// Stats refuses: it is gone by the time activate() checks it.
 		add_action(
 			'jetpack_pre_activate_module',
-			function ( $module ) use ( &$available ) {
+			function ( $module ) use ( &$available ): void {
 				$available = 'stats' === $module ? array( 'subscriptions' ) : $available;
 			}
 		);
@@ -1258,7 +1258,7 @@ class Initializer_Test extends BaseTestCase {
 		// After Initializer's own listener, as a request that exits mid-activation would leave it.
 		add_action(
 			'jetpack_pre_activate_module',
-			function () use ( &$seen ) {
+			function () use ( &$seen ): void {
 				$seen[] = get_option( Initializer::ONBOARDING_HELD_MODULES_OPTION );
 			}
 		);
@@ -1325,7 +1325,7 @@ class Initializer_Test extends BaseTestCase {
 		$attempted = array();
 		add_action(
 			'jetpack_pre_activate_module',
-			function ( $module ) use ( &$attempted ) {
+			function ( $module ) use ( &$attempted ): void {
 				$attempted[] = $module;
 			}
 		);

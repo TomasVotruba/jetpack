@@ -81,7 +81,7 @@ class Site_Health_Test extends TestCase {
 	private function register_third_party_test( $name, array $result ) {
 		add_action(
 			'jetpack_connection_tests_loaded',
-			function ( $tests ) use ( $name, $result ) {
+			function ( $tests ) use ( $name, $result ): void {
 				$tests->add_test(
 					function () use ( $result ) {
 						return $result;

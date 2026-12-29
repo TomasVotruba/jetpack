@@ -1220,7 +1220,7 @@ class Jetpack_Connector_Test extends TestCase {
 			}
 		}
 
-		return static function () use ( $originals, $created_dirs ) {
+		return static function () use ( $originals, $created_dirs ): void {
 			foreach ( $originals as $file => $original ) {
 				if ( null !== $original ) {
 					file_put_contents( $file, $original ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents

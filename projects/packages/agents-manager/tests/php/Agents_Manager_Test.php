@@ -197,7 +197,7 @@ class Agents_Manager_Test extends \WorDBless\BaseTestCase {
 		$fired = 0;
 		add_action(
 			'jetpack_agents_manager_initialized',
-			static function () use ( &$fired ) {
+			static function () use ( &$fired ): void {
 				++$fired;
 			}
 		);

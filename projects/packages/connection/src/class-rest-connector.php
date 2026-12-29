@@ -622,7 +622,7 @@ class REST_Connector {
 
 		array_walk(
 			$plugins,
-			function ( &$data, $slug ) {
+			function ( &$data, $slug ): void {
 				$data['slug'] = $slug;
 			}
 		);

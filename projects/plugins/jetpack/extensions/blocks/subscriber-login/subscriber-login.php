@@ -60,7 +60,7 @@ function register_block() {
 	if ( ( new Host() )->is_wpcom_simple() && ! Request::is_frontend() ) {
 		add_action(
 			'restapi_theme_init',
-			function () {
+			function (): void {
 				Jetpack_Subscription_Site::init()->handle_subscriber_login_block_placements();
 			}
 		);

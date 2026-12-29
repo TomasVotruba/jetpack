@@ -75,13 +75,13 @@ class Webhooks_Test extends TestCase {
 		$webhooks = new Webhooks( new Manager() );
 
 		$error_result  = null;
-		$error_handler = function ( $error ) use ( &$error_result ) {
+		$error_handler = function ( $error ) use ( &$error_result ): void {
 			$error_result = $error;
 		};
 		add_action( 'jetpack_client_authorize_error', $error_handler );
 
 		$processing_started = false;
-		$processing_handler = function () use ( &$processing_started ) {
+		$processing_handler = function () use ( &$processing_started ): void {
 			$processing_started = true;
 		};
 		add_action( 'jetpack_client_authorize_processing', $processing_handler );
@@ -109,7 +109,7 @@ class Webhooks_Test extends TestCase {
 		$webhooks = new Webhooks( $manager );
 
 		$success_handler_called = false;
-		$success_handler        = function () use ( &$success_handler_called ) {
+		$success_handler        = function () use ( &$success_handler_called ): void {
 			$success_handler_called = true;
 		};
 		add_action( 'jetpack_client_authorized', $success_handler );

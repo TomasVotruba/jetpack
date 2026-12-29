@@ -58,7 +58,7 @@ function wpcom_launchpad_get_task_definitions() {
 				return __( 'Edit site design', 'jetpack-mu-wpcom' );
 			},
 			'id_map'                => 'site_edited',
-			'add_listener_callback' => function () {
+			'add_listener_callback' => function (): void {
 				add_action( 'load-site-editor.php', 'wpcom_launchpad_track_edit_site_task' );
 			},
 			'get_calypso_path'      => function () {
@@ -128,7 +128,7 @@ function wpcom_launchpad_get_task_definitions() {
 						? __( 'Write your first post', 'jetpack-mu-wpcom' )
 						: __( 'Continue to write your first post', 'jetpack-mu-wpcom' );
 			},
-			'add_listener_callback' => function () {
+			'add_listener_callback' => function (): void {
 				add_action( 'publish_post', 'wpcom_launchpad_track_publish_first_post_task' );
 			},
 			'get_calypso_path'      => function () {
@@ -202,7 +202,7 @@ function wpcom_launchpad_get_task_definitions() {
 			'get_title'             => function () {
 				return __( 'Start writing', 'jetpack-mu-wpcom' );
 			},
-			'add_listener_callback' => function () {
+			'add_listener_callback' => function (): void {
 				add_action( 'publish_post', 'wpcom_launchpad_track_publish_first_post_task' );
 			},
 			'get_calypso_path'      => function () {
@@ -261,7 +261,7 @@ function wpcom_launchpad_get_task_definitions() {
 			},
 			'is_complete_callback'  => 'wpcom_launchpad_is_task_option_completed',
 			'is_visible_callback'   => 'wpcom_launchpad_has_goal_import_subscribers',
-			'add_listener_callback' => function () {
+			'add_listener_callback' => function (): void {
 				add_action( 'save_post', 'wpcom_launchpad_track_migrate_content_task' );
 			},
 			'get_calypso_path'      => function ( $task, $default, $data ) {
@@ -297,7 +297,7 @@ function wpcom_launchpad_get_task_definitions() {
 				return __( 'Add links', 'jetpack-mu-wpcom' );
 			},
 			'id_map'                => 'links_edited',
-			'add_listener_callback' => function () {
+			'add_listener_callback' => function (): void {
 				add_action( 'load-site-editor.php', 'wpcom_launchpad_track_edit_site_task' );
 			},
 			'get_calypso_path'      => function () {
@@ -326,7 +326,7 @@ function wpcom_launchpad_get_task_definitions() {
 				return __( 'Upload your first video', 'jetpack-mu-wpcom' );
 			},
 			'is_disabled_callback'  => 'wpcom_launchpad_is_videopress_upload_disabled',
-			'add_listener_callback' => function () {
+			'add_listener_callback' => function (): void {
 				add_action( 'add_attachment', 'wpcom_launchpad_track_video_uploaded_task' );
 			},
 			'get_calypso_path'      => function () {
@@ -795,7 +795,7 @@ function wpcom_launchpad_get_task_definitions() {
 			},
 			'is_complete_callback'  => 'wpcom_launchpad_is_task_option_completed',
 			'is_visible_callback'   => '__return_true',
-			'add_listener_callback' => function () {
+			'add_listener_callback' => function (): void {
 				add_action( 'pre_current_active_plugins', 'wpcom_launchpad_mark_review_plugins_complete' );
 			},
 			'get_calypso_path'      => function () {

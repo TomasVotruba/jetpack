@@ -515,7 +515,7 @@ class Jetpack_Premium_Content_Test extends WP_UnitTestCase {
 		$update_count = 0;
 		add_action(
 			'updated_user_meta',
-			static function ( $meta_id, $user_id, $meta_key ) use ( &$update_count ) {
+			static function ( $meta_id, $user_id, $meta_key ) use ( &$update_count ): void {
 				if ( 'wpcom_user_id' === $meta_key ) {
 					++$update_count;
 				}

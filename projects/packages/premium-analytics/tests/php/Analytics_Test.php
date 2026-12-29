@@ -830,7 +830,7 @@ class Analytics_Test extends TestCase {
 		// The neighbours WordPress.com gives it, at the positions jetpack-mu-wpcom registers them.
 		add_action(
 			'admin_menu',
-			function () {
+			function (): void {
 				$GLOBALS['menu'][2] = array( 'Dashboard', 'read', 'index.php' );
 				add_menu_page( 'My Home', 'My Home', 'read', 'my-home', '__return_null', '', 2.01 );
 				add_menu_page( 'Hosting', 'Hosting', 'read', 'hosting', '__return_null', '', 2.98 );
@@ -1228,7 +1228,7 @@ class Analytics_Test extends TestCase {
 		add_filter( 'doing_it_wrong_trigger_error', '__return_false' );
 		add_action(
 			'doing_it_wrong_run',
-			function ( $function_name, $message ) {
+			function ( $function_name, $message ): void {
 				$this->doing_it_wrong[]          = $function_name;
 				$this->doing_it_wrong_messages[] = $message;
 			},

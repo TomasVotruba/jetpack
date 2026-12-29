@@ -57,7 +57,7 @@ class Copy_Post_Test extends WP_UnitTestCase {
 		$copied = array();
 		add_action(
 			'jetpack_copy_post',
-			static function ( $source_post, $target_post_id ) use ( &$copied ) {
+			static function ( $source_post, $target_post_id ) use ( &$copied ): void {
 				$copied = array( $source_post->ID, $target_post_id );
 			},
 			10,

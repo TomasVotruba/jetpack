@@ -427,7 +427,7 @@ class Search_Product_Test extends TestCase {
 	 * @return callable The registered autoloader, for spl_autoload_unregister().
 	 */
 	private function block_search_plan_autoload(): callable {
-		$tripwire = static function ( $class ) {
+		$tripwire = static function ( $class ): void {
 			if ( 'Automattic\\Jetpack\\Search\\Plan' === $class ) {
 				throw new \RuntimeException(
 					'Standalone-bundle contract broken: My Jetpack pricing code attempted to load '

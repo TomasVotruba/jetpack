@@ -81,7 +81,7 @@ function register_patterns_on_api_request( $register_patterns_func ) {
 add_filter(
 	'rest_dispatch_request',
 	register_patterns_on_api_request(
-		function () {
+		function (): void {
 			require_once __DIR__ . '/class-wpcom-block-patterns-from-api.php';
 			( new Wpcom_Block_Patterns_From_Api() )->register_patterns();
 		}

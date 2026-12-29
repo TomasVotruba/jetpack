@@ -1508,7 +1508,7 @@ That was a cool video.';
 		if ( PHP_VERSION_ID < 80100 ) {
 			$property_ref->setAccessible( true );
 		}
-		$property_ref->setValue( $test_instance, function () {} );
+		$property_ref->setValue( $test_instance, function (): void {} );
 
 		$test_instance->daily_akismet_meta_cleanup_before( $ids );
 	}
@@ -1536,7 +1536,7 @@ That was a cool video.';
 		if ( PHP_VERSION_ID < 80100 ) {
 			$property_ref->setAccessible( true );
 		}
-		$property_ref->setValue( $test_instance, function () {} );
+		$property_ref->setValue( $test_instance, function (): void {} );
 
 		$test_instance->daily_akismet_meta_cleanup_before( $ids );
 	}
@@ -1564,7 +1564,7 @@ That was a cool video.';
 		if ( PHP_VERSION_ID < 80100 ) {
 			$property_ref->setAccessible( true );
 		}
-		$property_ref->setValue( $test_instance, function () {} );
+		$property_ref->setValue( $test_instance, function (): void {} );
 
 		$test_instance->daily_akismet_meta_cleanup_before( $ids );
 	}

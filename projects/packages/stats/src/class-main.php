@@ -89,7 +89,7 @@ class Main {
 		 */
 		add_action(
 			'rest_api_init',
-			static function () {
+			static function (): void {
 				REST_Provider::init();
 			},
 			0

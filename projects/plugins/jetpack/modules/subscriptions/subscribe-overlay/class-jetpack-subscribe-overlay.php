@@ -273,7 +273,7 @@ Jetpack_Subscribe_Overlay::init();
 
 add_action(
 	'rest_api_switched_to_blog',
-	function () {
+	function (): void {
 		Jetpack_Subscribe_Overlay::init();
 	}
 );

@@ -166,7 +166,7 @@ class Rest_Api_Endpoints_Test extends TestCase {
 
 		$permission_callback = null;
 		Functions\when( 'register_rest_route' )->alias(
-			static function ( $route_namespace, $route, $args ) use ( &$permission_callback ) {
+			static function ( $route_namespace, $route, $args ) use ( &$permission_callback ): void {
 				if ( 'GET' === $args['methods'] ) {
 					$permission_callback = $args['permission_callback'];
 				}

@@ -84,7 +84,7 @@ class Jetpack_Stats_Plugin_Test extends BaseTestCase {
 	private function record_module_activations( array &$activated ) {
 		add_action(
 			'jetpack_pre_activate_module',
-			function ( $module ) use ( &$activated ) {
+			function ( $module ) use ( &$activated ): void {
 				$activated[] = $module;
 			}
 		);

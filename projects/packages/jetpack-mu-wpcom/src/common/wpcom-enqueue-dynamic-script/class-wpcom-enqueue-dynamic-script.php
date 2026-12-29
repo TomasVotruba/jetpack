@@ -118,7 +118,7 @@ class WPCOM_Enqueue_Dynamic_Script {
 
 		// Handle a script and all its dependencies.
 		// This closure calls itself recursively.
-		$get_sub_deps = function ( $handle ) use ( &$list, &$wp_scripts, &$get_sub_deps ) {
+		$get_sub_deps = function ( $handle ) use ( &$list, &$wp_scripts, &$get_sub_deps ): void {
 			$script = $wp_scripts->query( $handle, 'registered' );
 
 			if ( empty( $script ) ) {

@@ -76,13 +76,13 @@ class Top_Posts_Test extends \WP_UnitTestCase {
 	public function test_render_hooks_wrap_each_item() {
 		add_action(
 			'jetpack_top_posts_block_before_post',
-			function ( $post_id ) {
+			function ( $post_id ): void {
 				echo '<span class="before">' . (int) $post_id . '</span>';
 			}
 		);
 		add_action(
 			'jetpack_top_posts_block_after_post',
-			function ( $post_id ) {
+			function ( $post_id ): void {
 				echo '<span class="after">' . (int) $post_id . '</span>';
 			}
 		);

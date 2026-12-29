@@ -218,7 +218,7 @@ Jetpack_Subscribe_Floating_Button::init();
 
 add_action(
 	'rest_api_switched_to_blog',
-	function () {
+	function (): void {
 		Jetpack_Subscribe_Floating_Button::init();
 	}
 );

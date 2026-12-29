@@ -334,7 +334,7 @@ class Feature_Policy_Test extends TestCase {
 	public function test_forced_on_slug_without_a_module_warns() {
 		$warnings = array();
 		Functions\when( '_doing_it_wrong' )->alias(
-			function ( $function_name, $message ) use ( &$warnings ) {
+			function ( $function_name, $message ) use ( &$warnings ): void {
 				$warnings[] = $function_name . ': ' . $message;
 			}
 		);
@@ -362,7 +362,7 @@ class Feature_Policy_Test extends TestCase {
 	public function test_forced_on_slug_without_a_module_warns_once() {
 		$warnings = 0;
 		Functions\when( '_doing_it_wrong' )->alias(
-			function () use ( &$warnings ) {
+			function () use ( &$warnings ): void {
 				++$warnings;
 			}
 		);

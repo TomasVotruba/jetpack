@@ -2183,7 +2183,7 @@ class WPCOM_Features {
 		}
 
 		$found = array();
-		$walk  = static function ( $node ) use ( &$walk, &$found ) {
+		$walk  = static function ( $node ) use ( &$walk, &$found ): void {
 			foreach ( $node as $key => $value ) {
 				if ( 'required_sticker' === $key || 'sticker_not_present' === $key ) {
 					foreach ( (array) $value as $slug ) {

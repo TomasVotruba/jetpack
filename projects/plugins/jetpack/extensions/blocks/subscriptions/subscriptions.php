@@ -176,7 +176,7 @@ function register_block() {
 	add_filter( 'get_comment', __NAMESPACE__ . '\maybe_gate_existing_comments' );
 	add_action(
 		'xmlrpc_call',
-		static function ( $method ) {
+		static function ( $method ): void {
 			if ( 'wp.getComments' === $method ) {
 				add_action( 'metadata_lazyloader_queued_objects', __NAMESPACE__ . '\prime_xmlrpc_comment_posts', 10, 2 );
 			} else {
@@ -217,7 +217,7 @@ function register_block() {
 	if ( ( new Host() )->is_wpcom_simple() && ! Request::is_frontend() ) {
 		add_action(
 			'restapi_theme_init',
-			function () {
+			function (): void {
 				Jetpack_Subscription_Site::init()->handle_subscribe_block_placements();
 			}
 		);

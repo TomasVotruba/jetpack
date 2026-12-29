@@ -2207,7 +2207,7 @@ class Jetpack_Subscriptions_Test extends WP_UnitTestCase {
 	public static function silent_subscriber_check_skip_provider() {
 		return array(
 			'plain http site'                        => array(
-				function () {
+				function (): void {
 					add_filter(
 						'home_url',
 						function ( $url ) {
@@ -2218,37 +2218,37 @@ class Jetpack_Subscriptions_Test extends WP_UnitTestCase {
 				},
 			),
 			'development site'                       => array(
-				function () {
+				function (): void {
 					add_filter( 'jetpack_is_development_site', '__return_true', 100 );
 				},
 			),
 			'offline site'                           => array(
-				function () {
+				function (): void {
 					add_filter( 'jetpack_offline_mode', '__return_true', 100 );
 				},
 			),
 			'safe mode'                              => array(
-				function () {
+				function (): void {
 					add_filter( 'jetpack_is_in_safe_mode', '__return_true', 100 );
 				},
 			),
 			'unconnected site'                       => array(
-				function () {
+				function (): void {
 					Jetpack_Options::delete_option( 'id' );
 				},
 			),
 			'filter off'                             => array(
-				function () {
+				function (): void {
 					add_filter( 'jetpack_subscriptions_silent_subscriber_check', '__return_false' );
 				},
 			),
 			'return from a check'                    => array(
-				function () {
+				function (): void {
 					$_GET['jp_sub_check'] = '1';
 				},
 			),
 			'Simple site on a wordpress.com address' => array(
-				function () {
+				function (): void {
 					Constants::set_constant( 'IS_WPCOM', true );
 					add_filter(
 						'home_url',

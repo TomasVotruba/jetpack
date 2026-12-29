@@ -574,7 +574,7 @@ class PCG_Load_Tester {
 		$hooks = new \WpOrg\Requests\Hooks();
 		$hooks->register(
 			'requests.before_redirect',
-			static function ( &$location, &$req_headers, &$req_data, &$options, $return_value ) use ( $original_host, $original_scheme ) {
+			static function ( &$location, &$req_headers, &$req_data, &$options, $return_value ) use ( $original_host, $original_scheme ): void {
 				unset( $req_data, $options, $return_value );
 				if ( ! is_array( $req_headers ) ) {
 					return;

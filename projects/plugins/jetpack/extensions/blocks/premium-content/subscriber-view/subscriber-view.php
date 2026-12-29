@@ -147,7 +147,7 @@ function get_footnote_ids( $blocks ) {
 		$sources = array( (string) $block['innerHTML'] );
 		array_walk_recursive(
 			$block['attrs'],
-			function ( $value ) use ( &$sources ) {
+			function ( $value ) use ( &$sources ): void {
 				if ( is_string( $value ) ) {
 					$sources[] = $value;
 				}

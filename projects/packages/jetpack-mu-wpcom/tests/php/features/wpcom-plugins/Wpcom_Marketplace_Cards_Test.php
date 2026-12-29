@@ -543,7 +543,7 @@ class Wpcom_Marketplace_Cards_Test extends \WorDBless\BaseTestCase {
 		remove_all_actions( 'install_plugins_pre_plugin-information' );
 		add_action(
 			'install_plugins_pre_plugin-information',
-			function () use ( &$in_modal ) {
+			function () use ( &$in_modal ): void {
 				$in_modal = wpcom_marketplace_cached_dependency( false, 'plugin_information', (object) array( 'slug' => 'woocommerce' ) );
 			}
 		);

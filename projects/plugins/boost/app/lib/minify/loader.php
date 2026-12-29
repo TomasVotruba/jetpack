@@ -19,7 +19,7 @@ jetpack_boost_minify_load_library();
 
 add_action(
 	'template_redirect',
-	function () {
+	function (): void {
 		// Only intercept 404 requests.
 		if ( ! is_404() ) {
 			return;

@@ -330,7 +330,7 @@ class Menu_Visibility_Test extends TestCase {
 			)
 		);
 		$attempted = array();
-		$record    = static function ( $module ) use ( &$attempted ) {
+		$record    = static function ( $module ) use ( &$attempted ): void {
 			$attempted[] = $module;
 		};
 		add_action( 'jetpack_pre_activate_module', $record );

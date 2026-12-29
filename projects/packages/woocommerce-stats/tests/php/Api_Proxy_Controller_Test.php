@@ -458,7 +458,7 @@ class Api_Proxy_Controller_Test extends BaseTestCase {
 		};
 		add_action(
 			Report_Registry::REGISTER_ACTION,
-			static function ( Report_Registry $registry ) use ( $handler ) {
+			static function ( Report_Registry $registry ) use ( $handler ): void {
 				$registry->register_report( new Report_Definition( 'owner.report', 0, array( 'owner/report' ) ) );
 				$registry->register_handler( 'owner.report', 'wpcom', $handler );
 				$registry->register_handler( 'orders.by_date', 'wpcom', $handler );
@@ -866,7 +866,7 @@ class Api_Proxy_Controller_Test extends BaseTestCase {
 	private function register_partial_local_handler( $as_object = false ) {
 		add_action(
 			Report_Registry::REGISTER_ACTION,
-			function ( Report_Registry $registry ) use ( $as_object ) {
+			function ( Report_Registry $registry ) use ( $as_object ): void {
 				$registry->register_provider(
 					'local',
 					// @phan-suppress-next-line PhanAccessClassInternal -- The test stands in for step 3's local provider.

@@ -299,14 +299,14 @@ class The_Neverending_Home_Page_Test extends WP_UnitTestCase {
 		add_action( 'wp_head', 'wp_print_styles' );
 		add_action(
 			'wp_head',
-			static function () {
+			static function (): void {
 				echo '<meta property="og:title" content="Queried post title" />';
 			}
 		);
 		$callbacks = static function () {
 			return array(
 				'__return_null',
-				static function () {
+				static function (): void {
 					wp_enqueue_style( 'is-callback-style', 'https://example.org/is-callback.css', array(), '1.0' );
 					echo '<article>Loaded post</article>';
 				},

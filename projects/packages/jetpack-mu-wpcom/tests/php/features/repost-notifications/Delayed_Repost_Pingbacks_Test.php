@@ -44,7 +44,7 @@ class Delayed_Repost_Pingbacks_Test extends \WorDBless\BaseTestCase {
 		$this->assertNotFalse( wp_next_scheduled( 'wpcom_send_delayed_repost_pingbacks', array( $post_id ) ) );
 
 		$sent    = array();
-		$capture = function ( $post_links ) use ( &$sent ) {
+		$capture = function ( $post_links ) use ( &$sent ): void {
 			$sent = $post_links;
 		};
 		$offline = static fn() => new WP_Error( 'offline' );

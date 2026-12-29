@@ -1349,7 +1349,7 @@ class Jetpack_Mu_Wpcom {
 		if ( null === $queue ) {
 			$queue = array();
 			register_shutdown_function(
-				static function () use ( &$queue ) {
+				static function () use ( &$queue ): void {
 					foreach ( $queue as $entry ) {
 						try {
 							wp_remote_post(

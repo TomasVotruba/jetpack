@@ -12,7 +12,7 @@ function jetpack_monetize_jetpack_monetize_dashboard_wp_admin_render_page() {}
 
 add_action(
 	'admin_enqueue_scripts',
-	function () {
+	function (): void {
 		$GLOBALS['jetpack_monetize_test_enqueue_screen_id'] = get_current_screen()->id;
 	}
 );

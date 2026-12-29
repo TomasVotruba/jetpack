@@ -250,7 +250,7 @@ class Waf_Helper {
 
 add_action(
 	'init',
-	function () {
+	function (): void {
 		new Waf_Helper();
 	},
 	1000

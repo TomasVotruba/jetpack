@@ -47,7 +47,7 @@ class REST_Controller_Test extends BaseTestCase {
 
 		add_action(
 			Announcement_Registry::REGISTER_ACTION,
-			static function () {
+			static function (): void {
 				register_announcement(
 					'my-plugin/for-everyone',
 					array(

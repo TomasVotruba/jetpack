@@ -310,7 +310,7 @@ class IndexnowSettingsTest extends SeoTestCase {
 	public function test_settings_opt_out_rotates_the_queue_only_once_when_the_write_hook_is_loaded() {
 		$hooks     = $GLOBALS['wp_filter'];
 		$rotations = 0;
-		$count     = static function () use ( &$rotations ) {
+		$count     = static function () use ( &$rotations ): void {
 			++$rotations;
 		};
 		Indexnow_Queue::init();

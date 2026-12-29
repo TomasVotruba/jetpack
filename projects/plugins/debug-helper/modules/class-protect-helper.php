@@ -533,7 +533,7 @@ class Protect_Helper {
 
 add_action(
 	'plugins_loaded',
-	function () {
+	function (): void {
 		new Protect_Helper();
 	},
 	1000

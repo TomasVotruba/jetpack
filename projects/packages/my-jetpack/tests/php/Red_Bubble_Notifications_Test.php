@@ -554,7 +554,7 @@ class Red_Bubble_Notifications_Test extends TestCase {
 		add_filter( 'deprecated_argument_trigger_error', '__return_false' );
 		add_action(
 			'deprecated_argument_run',
-			function ( $function_name ) use ( $deprecated ) {
+			function ( $function_name ) use ( $deprecated ): void {
 				$deprecated[] = $function_name;
 			}
 		);

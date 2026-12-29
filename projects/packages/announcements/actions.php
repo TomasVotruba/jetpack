@@ -13,7 +13,7 @@ require_once __DIR__ . '/src/functions.php';
 if ( function_exists( 'add_action' ) ) {
 	$add_action = 'add_action';
 } else {
-	$add_action = function ( $name, $cb, $priority = 10, $accepted_args = 1 ) {
+	$add_action = function ( $name, $cb, $priority = 10, $accepted_args = 1 ): void {
 		global $wp_filter;
 		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 		$wp_filter[ $name ][ $priority ][] = array(

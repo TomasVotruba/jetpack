@@ -91,7 +91,7 @@ class Custom_Taxonomy_Slot_Mapping_Test extends TestCase {
 		add_filter( 'jetpack_search_custom_taxonomy_map', $callback );
 
 		$captured = array();
-		$listener = static function ( $object_id, $terms, $tt_ids, $taxonomy ) use ( &$captured ) {
+		$listener = static function ( $object_id, $terms, $tt_ids, $taxonomy ) use ( &$captured ): void {
 			$captured[] = $taxonomy;
 		};
 		add_action( 'set_object_terms', $listener, 5, 6 );
@@ -129,7 +129,7 @@ class Custom_Taxonomy_Slot_Mapping_Test extends TestCase {
 		register_taxonomy( 'mood', 'post', array( 'public' => true ) );
 
 		$captured = array();
-		$listener = static function ( $object_id, $terms, $tt_ids, $taxonomy ) use ( &$captured ) {
+		$listener = static function ( $object_id, $terms, $tt_ids, $taxonomy ) use ( &$captured ): void {
 			$captured[] = $taxonomy;
 		};
 		add_action( 'set_object_terms', $listener, 5, 6 );
@@ -175,7 +175,7 @@ class Custom_Taxonomy_Slot_Mapping_Test extends TestCase {
 		add_filter( 'jetpack_search_custom_taxonomy_map', $callback );
 
 		$captured = array();
-		$listener = static function ( $object_id, $terms, $tt_ids, $taxonomy ) use ( &$captured ) {
+		$listener = static function ( $object_id, $terms, $tt_ids, $taxonomy ) use ( &$captured ): void {
 			$captured[] = $taxonomy;
 		};
 		add_action( 'set_object_terms', $listener, 5, 6 );
@@ -223,7 +223,7 @@ class Custom_Taxonomy_Slot_Mapping_Test extends TestCase {
 		// taxonomy that hits this action and assert none of them are slot
 		// taxonomies.
 		$slot_deletions = array();
-		$listener       = static function ( $term_id, $tt_id, $taxonomy ) use ( &$slot_deletions ) {
+		$listener       = static function ( $term_id, $tt_id, $taxonomy ) use ( &$slot_deletions ): void {
 			if ( str_starts_with( (string) $taxonomy, 'jetpack-search-tag' ) ) {
 				$slot_deletions[] = $taxonomy;
 			}
@@ -261,7 +261,7 @@ class Custom_Taxonomy_Slot_Mapping_Test extends TestCase {
 		Custom_Taxonomy_Slot_Mapping::register_slot_taxonomies();
 
 		$slot_deletions = array();
-		$listener       = static function ( $term_id, $tt_id, $taxonomy ) use ( &$slot_deletions ) {
+		$listener       = static function ( $term_id, $tt_id, $taxonomy ) use ( &$slot_deletions ): void {
 			if ( str_starts_with( (string) $taxonomy, 'jetpack-search-tag' ) ) {
 				$slot_deletions[] = $taxonomy;
 			}
@@ -334,7 +334,7 @@ class Custom_Taxonomy_Slot_Mapping_Test extends TestCase {
 		Custom_Taxonomy_Slot_Mapping::register_slot_taxonomies();
 
 		$slot_enumerations = array();
-		$listener          = static function ( $query ) use ( &$slot_enumerations ) {
+		$listener          = static function ( $query ) use ( &$slot_enumerations ): void {
 			$taxes = (array) ( $query->query_vars['taxonomy'] ?? array() );
 			foreach ( $taxes as $tax ) {
 				if ( 'jetpack-search-tag1' === $tax ) {
@@ -370,7 +370,7 @@ class Custom_Taxonomy_Slot_Mapping_Test extends TestCase {
 		Custom_Taxonomy_Slot_Mapping::register_slot_taxonomies();
 
 		$slot_enumerations = array();
-		$listener          = static function ( $query ) use ( &$slot_enumerations ) {
+		$listener          = static function ( $query ) use ( &$slot_enumerations ): void {
 			$taxes = (array) ( $query->query_vars['taxonomy'] ?? array() );
 			foreach ( $taxes as $tax ) {
 				if ( 'jetpack-search-tag1' === $tax ) {

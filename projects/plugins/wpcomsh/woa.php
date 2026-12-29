@@ -37,7 +37,7 @@ add_action( 'wpcomsh_woa_post_reset', 'wpcomsh_woa_post_process_job_cache_flush'
  */
 function wpcomsh_woa_post_clone_woocommerce( $args, $assoc_args ) {
 	$plugins = array(
-		'woocommerce-payments' => function () {
+		'woocommerce-payments' => function (): void {
 			$account = \WC_Payments::get_account_service();
 			$account->clear_cache();
 		},

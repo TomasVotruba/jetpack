@@ -173,7 +173,7 @@ class Performance_History_Entry_Test extends TestCase {
 		$start   = 0;
 		$request = Mockery::mock( 'overload:' . Speed_Score_Graph_History_Request::class );
 		$request->shouldReceive( '__construct' )->andReturnUsing(
-			function ( $from, $to ) use ( &$ranges, &$start ) {
+			function ( $from, $to ) use ( &$ranges, &$start ): void {
 				$ranges[] = array( $from, $to );
 				$start    = $from;
 			}
@@ -290,7 +290,7 @@ class Performance_History_Entry_Test extends TestCase {
 		);
 		$request = Mockery::mock( 'overload:' . Speed_Score_Graph_History_Request::class );
 		$request->shouldReceive( '__construct' )->andReturnUsing(
-			function ( $from, $to ) use ( &$ranges ) {
+			function ( $from, $to ) use ( &$ranges ): void {
 				$ranges[] = array( $from, $to );
 			}
 		);

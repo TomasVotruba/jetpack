@@ -36,7 +36,7 @@ class Report_Data_Policy_Test extends BaseTestCase {
 		add_filter( 'doing_it_wrong_trigger_error', '__return_false' );
 		add_action(
 			'doing_it_wrong_run',
-			function ( $function_name, $message ) {
+			function ( $function_name, $message ): void {
 				$this->misuse[] = $message;
 			},
 			10,

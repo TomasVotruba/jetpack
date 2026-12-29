@@ -42,7 +42,7 @@ class HookManagerTest extends TestCase {
 	 * Tests that the hook manager can add actions.
 	 */
 	public function test_adds_action() {
-		$callable = function () {};
+		$callable = function (): void {};
 
 		$this->hook_manager->add_action( 'test', $callable, 11, 12 );
 
@@ -54,7 +54,7 @@ class HookManagerTest extends TestCase {
 	 * Tests that the hook manager can add filters.
 	 */
 	public function test_adds_filters() {
-		$callable = function () {};
+		$callable = function (): void {};
 
 		$this->hook_manager->add_filter( 'test', $callable, 11, 12 );
 
@@ -66,7 +66,7 @@ class HookManagerTest extends TestCase {
 	 * Tests that the hook manager removes hooks on reset.
 	 */
 	public function test_resets() {
-		$callable = function () {};
+		$callable = function (): void {};
 
 		$this->hook_manager->add_filter( 'test', $callable );
 

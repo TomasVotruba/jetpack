@@ -792,7 +792,7 @@ class WPCOM_REST_API_V2_Endpoint_VideoPress_Test extends BaseTestCase {
 			$request->set_param( 'source', $source );
 		}
 		$promotions = array();
-		$record     = static function ( ...$args ) use ( &$promotions ) {
+		$record     = static function ( ...$args ) use ( &$promotions ): void {
 			$promotions[] = $args;
 		};
 		add_action( 'jetpack_videopress_attachment_promoted', $record, 10, 3 );
@@ -1281,7 +1281,7 @@ class WPCOM_REST_API_V2_Endpoint_VideoPress_Test extends BaseTestCase {
 
 		add_filter(
 			'pre_http_request',
-			function () {
+			function (): void {
 				$this->fail( 'An unresolved attachment must not trigger an upstream poster request.' );
 			}
 		);

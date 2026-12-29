@@ -178,7 +178,7 @@ class ApplicationTest extends TestCase {
 		} while ( $prev !== $dir );
 
 		$tester = $this->runApplication(
-			function () {
+			function (): void {
 				$this->fail( 'Command should not be called' );
 			}
 		);
@@ -196,7 +196,7 @@ class ApplicationTest extends TestCase {
 		chdir( 'foo/bar' );
 
 		$tester = $this->runApplication(
-			function () {
+			function (): void {
 				$this->fail( 'Command should not be called' );
 			}
 		);
@@ -214,7 +214,7 @@ class ApplicationTest extends TestCase {
 		chdir( 'foo/bar' );
 
 		$tester = $this->runApplication(
-			function () {
+			function (): void {
 				$this->fail( 'Command should not be called' );
 			},
 			array( 'inputs' => array( 'N' ) )

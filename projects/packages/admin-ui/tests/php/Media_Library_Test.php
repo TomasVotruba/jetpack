@@ -56,7 +56,7 @@ class Media_Library_Test extends TestCase {
 	public function test_get_html_prints_the_scripts_before_the_templates() {
 		add_action(
 			'print_media_templates',
-			static function () {
+			static function (): void {
 				echo '<script id="media-library-test-after-templates">wp.media.view;</script>';
 			}
 		);
@@ -110,7 +110,7 @@ class Media_Library_Test extends TestCase {
 	public function test_get_html_leaves_out_output_from_wp_enqueue_media_callbacks() {
 		add_action(
 			'wp_enqueue_media',
-			static function () {
+			static function (): void {
 				echo 'Notice: something went wrong';
 			}
 		);

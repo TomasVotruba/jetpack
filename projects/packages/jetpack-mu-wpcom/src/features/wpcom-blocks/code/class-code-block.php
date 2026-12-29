@@ -270,7 +270,7 @@ abstract class Code_Block {
 			add_action( 'enqueue_block_editor_assets', array( __CLASS__, 'enqueue_editor_assets' ) );
 			add_action(
 				'wp_enqueue_scripts',
-				function () {
+				function (): void {
 					if ( wp_should_load_block_editor_scripts_and_styles() ) {
 						self::enqueue_editor_assets();
 					}
@@ -629,7 +629,7 @@ HTML;
 
 			add_action(
 				$hook,
-				function () {
+				function (): void {
 					wp_script_modules()->dequeue( self::MODULE_PREFIX . 'dummy' );
 				},
 				15
@@ -638,7 +638,7 @@ HTML;
 			add_action( $hook, array( wp_script_modules(), 'print_script_module_preloads' ), 20 );
 			add_action(
 				$hook,
-				function () {
+				function (): void {
 					wp_script_modules()->enqueue( self::MODULE_PREFIX . 'dummy' );
 				},
 				25

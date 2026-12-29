@@ -60,7 +60,7 @@ class Jetpack_Settings_Page extends Jetpack_Admin_Page {
 		}
 		add_action(
 			'admin_head',
-			static function () use ( $url ) {
+			static function () use ( $url ): void {
 				wp_print_inline_script_tag( 'window.location.replace(' . wp_json_encode( $url, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ');' );
 			}
 		);

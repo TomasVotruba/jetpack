@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 add_action(
 	'after_setup_theme',
-	function () {
+	function (): void {
 		if (
 			/**
 			 * Filters whether to skip loading the Jetpack Google Fonts module.

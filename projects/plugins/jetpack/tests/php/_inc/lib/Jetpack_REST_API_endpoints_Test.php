@@ -205,7 +205,7 @@ class Jetpack_REST_API_endpoints_Test extends WP_UnitTestCase {
 	public function test_validate_verification_service( $value, $expected ) {
 		$this->load_rest_endpoints_direct();
 		$validation_actions = 0;
-		$action_callback    = static function () use ( &$validation_actions ) {
+		$action_callback    = static function () use ( &$validation_actions ): void {
 			++$validation_actions;
 		};
 		add_action( 'jetpack_site_verification_validate', $action_callback );

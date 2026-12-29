@@ -1261,7 +1261,7 @@ class Feedback_Data_Integrity_Test extends BaseTestCase {
 		$strings = array();
 		array_walk_recursive(
 			$payload,
-			function ( $value ) use ( &$strings ) {
+			function ( $value ) use ( &$strings ): void {
 				if ( is_string( $value ) ) {
 					$strings[] = $value;
 				}

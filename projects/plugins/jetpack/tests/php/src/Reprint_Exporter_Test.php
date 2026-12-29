@@ -594,7 +594,7 @@ class Reprint_Exporter_Test extends WP_UnitTestCase {
 		$this->recorded_events = array();
 		add_action(
 			'jetpack_reprint_export_event',
-			function ( $event, $context ) {
+			function ( $event, $context ): void {
 				$this->recorded_events[] = array( $event, $context );
 			},
 			10,

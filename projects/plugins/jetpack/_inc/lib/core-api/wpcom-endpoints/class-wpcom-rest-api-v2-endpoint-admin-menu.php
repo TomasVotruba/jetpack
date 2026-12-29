@@ -236,7 +236,7 @@ class WPCOM_REST_API_V2_Endpoint_Admin_Menu extends WP_REST_Controller {
 		}
 
 		$index   = array();
-		$collect = function ( array $items ) use ( &$index, &$collect ) {
+		$collect = function ( array $items ) use ( &$index, &$collect ): void {
 			foreach ( $items as $position => $item ) {
 				if ( isset( $item['menuSlug'] ) && '' !== $item['menuSlug'] ) {
 					if ( ! isset( $item['default_weight'] ) && ! isset( $item['_weight'] ) ) {

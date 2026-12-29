@@ -192,7 +192,7 @@ class Widget_Authors_Grid extends WP_Widget {
 
 add_action(
 	'widgets_init',
-	function () {
+	function (): void {
 		// Don't load this Widget for users who don't have preferences for it
 		$widgets = get_option( 'widget_author_grid' );
 		if ( ! is_array( $widgets ) ) {

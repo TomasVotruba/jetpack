@@ -836,7 +836,7 @@ class Client {
 		$verifyname = $options['verifyname'] ?? true;
 		$hooks->register(
 			'curl.before_multi_add',
-			static function ( &$handle ) use ( $hooks, $verify, $verifyname ) {
+			static function ( &$handle ) use ( $hooks, $verify, $verifyname ): void {
 				if ( false === $verify ) {
 					curl_setopt( $handle, CURLOPT_SSL_VERIFYHOST, 0 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt
 					curl_setopt( $handle, CURLOPT_SSL_VERIFYPEER, 0 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt
@@ -854,7 +854,7 @@ class Client {
 		// finished transfers for that loop to collect. Only the last request's hooks see this event.
 		$hooks->register(
 			'curl.before_multi_exec',
-			static function ( &$multihandle ) {
+			static function ( &$multihandle ): void {
 				self::wait_for_multi_handle( $multihandle );
 			}
 		);

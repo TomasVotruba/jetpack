@@ -572,7 +572,7 @@ class Remote_Request_Test extends BaseTestCase {
 		list( $transport, $restore ) = $this->install_fake_transport();
 		add_action(
 			'requests-requests.before_request',
-			static function ( &$url ) {
+			static function ( &$url ): void {
 				$url = str_replace( home_url(), 'https://sandbox.example', $url );
 			}
 		);
@@ -811,7 +811,7 @@ class Remote_Request_Test extends BaseTestCase {
 
 		return array(
 			$transport,
-			static function () use ( $cache, $saved ) {
+			static function () use ( $cache, $saved ): void {
 				$cache->setValue( null, $saved );
 			},
 		);

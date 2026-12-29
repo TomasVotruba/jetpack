@@ -489,29 +489,29 @@ class Protected_Owner_Test extends TestCase {
 	public static function provide_reasons_not_to_offer_a_transfer() {
 		return array(
 			'no capability'             => array(
-				static function () {
+				static function (): void {
 					add_filter( 'jetpack_disconnect_cap', fn() => array( 'do_not_allow' ) );
 				},
 			),
 			'offline mode'              => array(
-				static function () {
+				static function (): void {
 					add_filter( 'jetpack_offline_mode', '__return_true' );
 				},
 			),
 			'WordPress.com on Atomic'   => array(
-				static function () {
+				static function (): void {
 					Constants::set_constant( 'ATOMIC_SITE_ID', 1 );
 					Constants::set_constant( 'ATOMIC_CLIENT_ID', 1 );
 					Constants::set_constant( 'WPCOMSH__PLUGIN_FILE', 'wpcomsh.php' );
 				},
 			),
 			'VIP'                       => array(
-				static function () {
+				static function (): void {
 					Constants::set_constant( 'WPCOM_IS_VIP_ENV', true );
 				},
 			),
 			'locked to another account' => array(
-				static function () {
+				static function (): void {
 					Protected_Owner::set( self::ANCHORED_WPCOM_ID, 1 );
 				},
 			),

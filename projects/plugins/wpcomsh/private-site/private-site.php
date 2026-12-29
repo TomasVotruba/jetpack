@@ -384,7 +384,7 @@ function get_read_access_cookies( $args ) {
 
 	add_action(
 		'set_logged_in_cookie',
-		function ( $_cookie, $_expires, $_expiration ) use ( &$logged_in_cookie, &$logged_in_cookie_expiration ) {
+		function ( $_cookie, $_expires, $_expiration ) use ( &$logged_in_cookie, &$logged_in_cookie_expiration ): void {
 			$logged_in_cookie            = $_cookie;
 			$logged_in_cookie_expiration = $_expiration;
 		},

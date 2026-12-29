@@ -330,38 +330,38 @@ class Generator_Test extends BaseTestCase {
 	public static function provide_non_front_end_contexts() {
 		return array(
 			'wp-admin'     => array(
-				function () {
+				function (): void {
 					set_current_screen( 'dashboard' );
 				},
 			),
 			'wp-login.php' => array(
-				function () {
+				function (): void {
 					$GLOBALS['pagenow'] = 'wp-login.php';
 				},
 			),
 			'admin-ajax'   => array(
-				function () {
+				function (): void {
 					add_filter( 'wp_doing_ajax', '__return_true' );
 				},
 			),
 			'cron'         => array(
-				function () {
+				function (): void {
 					add_filter( 'wp_doing_cron', '__return_true' );
 				},
 			),
 			'rest route'   => array(
-				function () {
+				function (): void {
 					$_SERVER['REQUEST_URI'] = self::rest_request_uri( '' );
 				},
 			),
 			'rest query'   => array(
-				function () {
+				function (): void {
 					$_GET['rest_route'] = '/jetpack-boost-ds/critical-css-state';
 				},
 			),
 			// WordPress in its own directory: REST URLs follow home, not siteurl.
 			'rest own dir' => array(
-				function () {
+				function (): void {
 					add_filter(
 						'option_siteurl',
 						function () {
@@ -378,13 +378,13 @@ class Generator_Test extends BaseTestCase {
 				},
 			),
 			'rest index'   => array(
-				function () {
+				function (): void {
 					$_SERVER['REQUEST_URI'] = self::rest_request_uri( '/index.php' );
 				},
 			),
 			// Resolving this away would hand the request back to generation, so the unresolved form counts too.
 			'rest dot out' => array(
-				function () {
+				function (): void {
 					$_SERVER['REQUEST_URI'] = '/' . rest_get_url_prefix() . '/../sample-page/?' . Generator::GENERATE_QUERY_ACTION . '=1700000000000';
 				},
 			),

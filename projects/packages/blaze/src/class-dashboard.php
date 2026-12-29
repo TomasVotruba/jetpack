@@ -360,7 +360,7 @@ class Dashboard {
 			),
 			'capability'   => 'manage_options',
 			'handles'      => array( self::DATA_SCRIPT_HANDLE, 'jp-tracks', 'wp-jp-i18n-loader' ),
-			'load'         => function () {
+			'load'         => function (): void {
 				self::load_wp_build();
 				add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_dashboard_data' ) );
 			},

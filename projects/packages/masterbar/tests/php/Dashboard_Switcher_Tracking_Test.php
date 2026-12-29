@@ -81,7 +81,7 @@ class Dashboard_Switcher_Tracking_Test extends TestCase {
 			);
 		}
 
-		$wpcom_tracks = function ( $properties ) use ( $event_properties ) {
+		$wpcom_tracks = function ( $properties ) use ( $event_properties ): void {
 			$this->assertEquals( $event_properties, $properties );
 		};
 
@@ -107,7 +107,7 @@ class Dashboard_Switcher_Tracking_Test extends TestCase {
 
 		$tracking = $this->createMock( Tracking::class );
 
-		$wpcom_tracks = function ( $properties ) use ( $event_properties ) {
+		$wpcom_tracks = function ( $properties ) use ( $event_properties ): void {
 			$this->assertEquals( $event_properties, $properties );
 		};
 

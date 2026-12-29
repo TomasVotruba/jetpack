@@ -2920,7 +2920,7 @@ class Contact_Form_Plugin {
 	 * @return array
 	 */
 	private static function run_for_feedback_notes_only( $callback, $email, $page ) {
-		$only_notes = static function ( $query ) {
+		$only_notes = static function ( $query ): void {
 			$query->query_vars['type'] = Feedback::NOTE_COMMENT_TYPE;
 		};
 

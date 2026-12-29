@@ -285,7 +285,7 @@ class AI_Launchpad_REST_Test extends \WorDBless\BaseTestCase {
 	private function capture_tracks_events() {
 		add_action(
 			'wpcom_ai_launchpad_tracks_event',
-			function ( $name, $props ) {
+			function ( $name, $props ): void {
 				$this->events[] = array( $name, $props );
 			},
 			10,

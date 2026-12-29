@@ -1212,7 +1212,7 @@ class Jetpack_Gutenberg_Test extends WP_UnitTestCase {
 		}
 
 		$captured = null;
-		$listener = function ( $function, $message, $version ) use ( &$captured ) {
+		$listener = function ( $function, $message, $version ) use ( &$captured ): void {
 			if ( 'Jetpack_Gutenberg::warn_about_deferred_block_registration_failure' === $function ) {
 				$captured = compact( 'message', 'version' );
 			}

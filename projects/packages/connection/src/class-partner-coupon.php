@@ -123,7 +123,7 @@ class Partner_Coupon {
 		// to both implement partner coupon logic.
 		add_action(
 			'admin_init',
-			function () use ( $plugin_slug, $redirect_location, $instance ) {
+			function () use ( $plugin_slug, $redirect_location, $instance ): void {
 				$instance->catch_coupon( $plugin_slug, $redirect_location );
 				$instance->maybe_purge_coupon( $plugin_slug );
 			}

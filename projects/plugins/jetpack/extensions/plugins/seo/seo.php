@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action(
 	'jetpack_register_gutenberg_extensions',
-	function () {
+	function (): void {
 		if ( is_seo_tools_disabled() ) {
 			return;
 		}
@@ -34,7 +34,7 @@ add_action(
  */
 add_action(
 	'after_setup_theme',
-	function () {
+	function (): void {
 		if (
 			! is_seo_tools_disabled()
 			/** This filter is documented in projects/packages/seo/src/class-seo-tools.php */

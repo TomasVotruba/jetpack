@@ -720,7 +720,7 @@ class Jetpack {
 
 		add_action(
 			'plugins_loaded',
-			function () {
+			function (): void {
 				if ( User_Agent_Info::is_mobile_app() ) {
 					add_filter( 'get_edit_post_link', '__return_empty_string' );
 				}
@@ -1094,7 +1094,7 @@ class Jetpack {
 		} else {
 			add_action(
 				'rest_api_init',
-				static function () {
+				static function (): void {
 					if ( class_exists( 'Automattic\Jetpack\Stats\Main' ) ) {
 						\Automattic\Jetpack\Stats\Main::init();
 					}
@@ -1235,7 +1235,7 @@ class Jetpack {
 		} else {
 			add_action(
 				'jetpack_register_gutenberg_extensions',
-				static function () {
+				static function (): void {
 					Jetpack_Gutenberg::set_extension_unavailable( 'podcast-episode', 'missing_module', array( 'module' => 'podcast' ) );
 				}
 			);
@@ -1249,7 +1249,7 @@ class Jetpack {
 		 * every request. Priority 0 ensures the object's own callbacks (added in
 		 * its constructor at the default priority) still run for the firing hook.
 		 */
-		$initialize_speed_score = static function () {
+		$initialize_speed_score = static function (): void {
 			static $initialized = false;
 			if ( $initialized ) {
 				return;

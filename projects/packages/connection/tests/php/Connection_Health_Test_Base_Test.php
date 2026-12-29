@@ -79,7 +79,7 @@ class Connection_Health_Test_Base_Test extends TestCase {
 	 */
 	public function test_add_test_legacy_arguments() {
 		// @phan-suppress-next-line PhanTypeMismatchArgumentProbablyReal -- Intentionally passing wrong type to test pre-7.3.0 compat guard.
-		$result = $this->base->add_test( function () {}, array( 'default' ) );
+		$result = $this->base->add_test( function (): void {}, array( 'default' ) );
 		$this->assertInstanceOf( \WP_Error::class, $result );
 		$this->assertEquals( 'invalid_arguments', $result->get_error_code() );
 	}
@@ -97,8 +97,8 @@ class Connection_Health_Test_Base_Test extends TestCase {
 	 * Test list_tests returns all tests by default.
 	 */
 	public function test_list_tests_all() {
-		$this->base->add_test( function () {}, 'test_a', 'direct' );
-		$this->base->add_test( function () {}, 'test_b', 'async' );
+		$this->base->add_test( function (): void {}, 'test_a', 'direct' );
+		$this->base->add_test( function (): void {}, 'test_b', 'async' );
 
 		$tests = $this->base->list_tests();
 		$this->assertCount( 2, $tests );
@@ -110,8 +110,8 @@ class Connection_Health_Test_Base_Test extends TestCase {
 	 * Test list_tests filters by type.
 	 */
 	public function test_list_tests_by_type() {
-		$this->base->add_test( function () {}, 'test_direct', 'direct' );
-		$this->base->add_test( function () {}, 'test_async', 'async' );
+		$this->base->add_test( function (): void {}, 'test_direct', 'direct' );
+		$this->base->add_test( function (): void {}, 'test_async', 'async' );
 
 		$direct = $this->base->list_tests( 'direct' );
 		$this->assertCount( 1, $direct );
@@ -126,8 +126,8 @@ class Connection_Health_Test_Base_Test extends TestCase {
 	 * Test list_tests filters by group.
 	 */
 	public function test_list_tests_by_group() {
-		$this->base->add_test( function () {}, 'test_default', 'direct' );
-		$this->base->add_test( function () {}, 'test_custom', 'direct', array( 'custom' ) );
+		$this->base->add_test( function (): void {}, 'test_default', 'direct' );
+		$this->base->add_test( function (): void {}, 'test_custom', 'direct', array( 'custom' ) );
 
 		$default = $this->base->list_tests( 'all', 'default' );
 		$this->assertCount( 1, $default );

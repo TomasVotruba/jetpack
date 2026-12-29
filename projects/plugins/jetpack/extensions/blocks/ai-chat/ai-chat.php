@@ -47,7 +47,7 @@ function register_block() {
 	if ( ! \Jetpack_AI_Settings::is_ai_enabled() ) {
 		add_action(
 			'jetpack_register_gutenberg_extensions',
-			static function () {
+			static function (): void {
 				Jetpack_Gutenberg::set_extension_unavailable( 'ai-chat', 'ai_disabled' );
 			},
 			20

@@ -28,7 +28,7 @@ add_filter(
 // Set the post-publish-qr-post-panel availability, depending on the site plan.
 add_action(
 	'jetpack_register_gutenberg_extensions',
-	function () {
+	function (): void {
 		\Jetpack_Gutenberg::set_extension_available( FEATURE_NAME );
 	}
 );

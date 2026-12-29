@@ -70,7 +70,7 @@ $jetpack_backup_meets_requirements = jetpack_backup_requirements_check();
 if ( is_wp_error( $jetpack_backup_meets_requirements ) ) {
 	add_action(
 		'admin_notices',
-		function () use ( $jetpack_backup_meets_requirements ) {
+		function () use ( $jetpack_backup_meets_requirements ): void {
 			?>
 		<div class="notice notice-error is-dismissible">
 			<p>
@@ -116,7 +116,7 @@ if ( is_readable( $jetpack_autoloader ) ) {
 
 	add_action(
 		'admin_notices',
-		function () {
+		function (): void {
 			if ( get_current_screen()->id !== 'plugins' ) {
 				return;
 			}

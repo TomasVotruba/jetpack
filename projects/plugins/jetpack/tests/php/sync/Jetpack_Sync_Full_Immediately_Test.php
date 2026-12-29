@@ -425,7 +425,7 @@ class Jetpack_Sync_Full_Immediately_Test extends Jetpack_Sync_TestBase {
 	public function test_full_sync_sends_users_hidden_from_user_queries() {
 		global $wpdb;
 		$user_id = self::factory()->user->create( array( 'role' => 'administrator' ) );
-		$hide    = static function ( $query ) use ( $wpdb, $user_id ) {
+		$hide    = static function ( $query ) use ( $wpdb, $user_id ): void {
 			$query->query_where .= $wpdb->prepare( " AND {$wpdb->users}.ID != %d", $user_id ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		};
 		add_action( 'pre_user_query', $hide );

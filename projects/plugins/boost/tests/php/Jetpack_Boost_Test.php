@@ -241,7 +241,7 @@ class Jetpack_Boost_Test extends BaseTestCase {
 		$synced = array();
 		add_action(
 			'jetpack_sync_callable',
-			function ( $name, $value ) use ( &$synced ) {
+			function ( $name, $value ) use ( &$synced ): void {
 				$synced[] = array( $name => $value );
 			},
 			10,
@@ -263,32 +263,32 @@ class Jetpack_Boost_Test extends BaseTestCase {
 	public static function provide_option_writes() {
 		return array(
 			'status add'        => array(
-				function () {
+				function (): void {
 					add_option( 'jetpack_boost_status_page-cache', true );
 				},
 				true,
 			),
 			'status update'     => array(
-				function () {
+				function (): void {
 					update_option( 'jetpack_boost_status_minify-js', true );
 				},
 				true,
 			),
 			'status delete'     => array(
-				function () {
+				function (): void {
 					delete_option( 'jetpack_boost_status_minify-js' );
 				},
 				true,
 			),
 			'two status writes' => array(
-				function () {
+				function (): void {
 					update_option( 'jetpack_boost_status_minify-js', true );
 					add_option( 'jetpack_boost_status_page-cache', true );
 				},
 				true,
 			),
 			'unrelated option'  => array(
-				function () {
+				function (): void {
 					update_option( 'blogname', 'Changed' );
 				},
 				false,

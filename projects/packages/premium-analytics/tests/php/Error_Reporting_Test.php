@@ -165,7 +165,7 @@ class Error_Reporting_Test extends BaseTestCase {
 		$this->reset_widget_registry();
 		add_action(
 			Widget_Type_Registry::REGISTER_ACTION,
-			static function () {
+			static function (): void {
 				add_filter(
 					'jetpack_premium_analytics_error_reporting_script_origins',
 					static function ( $origins ) {

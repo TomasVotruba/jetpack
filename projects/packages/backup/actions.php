@@ -11,7 +11,7 @@ if ( function_exists( 'add_filter' ) ) {
 	$add_filter = 'add_filter';
 	$add_action = 'add_action';
 } else {
-	$add_filter = function ( $name, $cb, $priority = 10, $accepted_args = 1 ) {
+	$add_filter = function ( $name, $cb, $priority = 10, $accepted_args = 1 ): void {
 		global $wp_filter;
 		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
 		$wp_filter[ $name ][ $priority ][] = array(
@@ -37,7 +37,7 @@ $add_filter( 'jetpack_package_versions', 'Automattic\\Jetpack\\Backup\\Package_V
 // `jetpack_wp_abilities_enabled` filter (default true) gates registration.
 $add_action(
 	'plugins_loaded',
-	static function () {
+	static function (): void {
 		/** This filter is documented in projects/packages/wp-abilities/src/class-registrar.php */
 		if ( ! apply_filters( 'jetpack_wp_abilities_enabled', true ) ) {
 			return;

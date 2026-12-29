@@ -16,7 +16,7 @@ declare(strict_types=1);
  * @return void
  */
 function wpcom_imports_register_imports() {
-	$page = function () { };
+	$page = function (): void { };
 
 	$squarespace_description = __( 'Import <strong>posts, comments, images and tags</strong> from a Squarespace export file.', 'jetpack-mu-wpcom' );
 	$medium_description      = __( 'Import <strong>posts</strong> from a Medium export file.', 'jetpack-mu-wpcom' );

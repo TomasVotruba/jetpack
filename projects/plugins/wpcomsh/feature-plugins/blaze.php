@@ -126,7 +126,7 @@ add_action(
  */
 add_action(
 	'jetpack_modules_loaded',
-	function () {
+	function (): void {
 		remove_filter( 'jetpack_blaze_post_row_actions_enable', 'jetpack_blaze_post_row_actions_disable' );
 	}
 );

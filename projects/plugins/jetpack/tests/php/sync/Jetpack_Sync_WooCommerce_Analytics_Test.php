@@ -279,7 +279,7 @@ class Jetpack_Sync_WooCommerce_Analytics_Test extends Jetpack_Sync_TestBase {
 		OrderStatsDataStore::sync_order( $refund->get_id() );
 
 		// Stands in for the WooCommerce Analytics plugin's OrderStatsFixer.
-		$fixer = static function ( $order_id ) use ( $wpdb ) {
+		$fixer = static function ( $order_id ) use ( $wpdb ): void {
 			$wpdb->update( "{$wpdb->prefix}wc_order_stats", array( 'status' => 'wc-on-hold' ), array( 'order_id' => $order_id ) );
 		};
 		add_action( 'woocommerce_analytics_incorrect_order_status_detected', $fixer );
@@ -376,7 +376,7 @@ class Jetpack_Sync_WooCommerce_Analytics_Test extends Jetpack_Sync_TestBase {
 		$refund = $this->refund( $order, 10 );
 
 		$synced_ids = $this->get_ids_synced_by(
-			static function () use ( $order ) {
+			static function () use ( $order ): void {
 				self::import_into_analytics( $order->get_id() );
 			}
 		);
@@ -395,7 +395,7 @@ class Jetpack_Sync_WooCommerce_Analytics_Test extends Jetpack_Sync_TestBase {
 		$refund = $this->refund( $order, 10 );
 
 		$synced_ids = $this->get_ids_synced_by(
-			static function () use ( $refund ) {
+			static function () use ( $refund ): void {
 				self::import_into_analytics( $refund->get_id() );
 			}
 		);
@@ -418,7 +418,7 @@ class Jetpack_Sync_WooCommerce_Analytics_Test extends Jetpack_Sync_TestBase {
 		$wpdb->delete( "{$wpdb->prefix}wc_order_stats", array( 'order_id' => $refund->get_id() ) );
 
 		$synced_ids = $this->get_ids_synced_by(
-			static function () use ( $order ) {
+			static function () use ( $order ): void {
 				do_action( 'woocommerce_order_scheduler_after_import_order', $order->get_id() );
 			}
 		);

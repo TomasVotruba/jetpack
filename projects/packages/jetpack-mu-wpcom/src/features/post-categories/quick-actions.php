@@ -74,7 +74,7 @@ function wpcom_set_default_category() {
 
 	add_action(
 		'admin_notices',
-		function () {
+		function (): void {
 			wp_admin_notice(
 				__( 'Default category changed successfully.', 'jetpack-mu-wpcom' ),
 				array(

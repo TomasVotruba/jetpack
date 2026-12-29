@@ -105,7 +105,7 @@ if ( $is_default ) {
 		 * @param string $html Rendered stray markup.
 		 * @return void
 		 */
-		$flush_strays = static function ( $html ) {
+		$flush_strays = static function ( $html ): void {
 			if ( '' === trim( $html ) ) {
 				return;
 			}

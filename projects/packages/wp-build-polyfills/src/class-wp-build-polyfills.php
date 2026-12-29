@@ -198,7 +198,7 @@ class WP_Build_Polyfills {
 
 		add_action(
 			'wp_default_scripts',
-			function ( $scripts ) use ( $build_dir, $base_file ) {
+			function ( $scripts ) use ( $build_dir, $base_file ): void {
 				self::register_scripts( $scripts, $build_dir, $base_file, self::$wp_version_threshold );
 				self::register_modules( $build_dir, $base_file );
 			},

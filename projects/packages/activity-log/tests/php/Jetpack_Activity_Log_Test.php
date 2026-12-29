@@ -209,7 +209,7 @@ class Jetpack_Activity_Log_Test extends TestCase {
 			return $options;
 		};
 		$writes      = 0;
-		$count_write = static function () use ( &$writes ) {
+		$count_write = static function () use ( &$writes ): void {
 			if ( ++$writes > 10 ) {
 				throw new \RuntimeException( 'activate_standalone_default() kept rewriting jetpack_options' );
 			}

@@ -453,7 +453,7 @@ class Widget_Metadata_Test extends BaseTestCase {
 	 */
 	public function test_sanitize_widget_actions_keeps_only_allowed_hrefs() {
 		$notices  = array();
-		$callback = static function ( $function_name ) use ( &$notices ) {
+		$callback = static function ( $function_name ) use ( &$notices ): void {
 			$notices[] = $function_name;
 		};
 		add_action( 'doing_it_wrong_run', $callback );

@@ -1220,7 +1220,7 @@ class Api_Proxy_Controller_Test extends BaseTestCase {
 			3
 		);
 
-		$read = function ( string $endpoint, array $params = array() ) {
+		$read = function ( string $endpoint, array $params = array() ): void {
 			$this->controller->handle_data_request( $this->build_data_request( 'GET', $endpoint, $params, '1.1' ) );
 		};
 
@@ -1319,7 +1319,7 @@ class Api_Proxy_Controller_Test extends BaseTestCase {
 			2
 		);
 
-		$read = function () {
+		$read = function (): void {
 			$this->controller->handle_data_request( $this->build_data_request( 'GET', 'jetpack-stats-dashboard/modules' ) );
 		};
 
@@ -1383,7 +1383,7 @@ class Api_Proxy_Controller_Test extends BaseTestCase {
 
 		$data = null;
 		$this->with_connected_site(
-			function () use ( $endpoint, $params, &$data ) {
+			function () use ( $endpoint, $params, &$data ): void {
 				$data = $this->read_stats( $endpoint, $params );
 			}
 		);
@@ -1439,7 +1439,7 @@ class Api_Proxy_Controller_Test extends BaseTestCase {
 
 		$actual = 0;
 		$calls  = $this->with_connected_site(
-			function () use ( &$actual ) {
+			function () use ( &$actual ): void {
 				$response = $this->controller->handle_data_request( $this->build_data_request( 'GET', 'stats/followers', array( 'search' => 'reader@example.com' ), '1.1' ) );
 				$actual   = is_wp_error( $response ) ? $response->get_error_data()['status'] : $response->get_status();
 			}
@@ -1464,7 +1464,7 @@ class Api_Proxy_Controller_Test extends BaseTestCase {
 		$items    = array( '/v1.1/stats/followers', '/v1.1/stats/comments', '/v1.1/stats/followers?search=reader@example.com' );
 		$batches  = array();
 		$calls    = $this->with_connected_site(
-			function () use ( $items, &$batches ) {
+			function () use ( $items, &$batches ): void {
 				foreach ( array( 'fetched', 'cached' ) as $pass ) {
 					$batches[ $pass ] = $this->dispatch_batch( $items );
 				}
@@ -1482,7 +1482,7 @@ class Api_Proxy_Controller_Test extends BaseTestCase {
 
 	public function test_redaction_leaves_the_cached_response_whole() {
 		$calls = $this->with_connected_site(
-			function () {
+			function (): void {
 				$this->sign_in_stats_reader( 'author' );
 				$this->assertSame( 'Email subscriber', $this->read_stats( 'stats/followers' )['subscribers'][0]['label'], 'redacted on the fresh read' );
 
@@ -1518,7 +1518,7 @@ class Api_Proxy_Controller_Test extends BaseTestCase {
 		$private  = $post_of( 'private' );
 		$ids      = new \stdClass();
 		$calls    = $this->with_connected_site(
-			function () use ( $ids, $admin_id, $private ) {
+			function () use ( $ids, $admin_id, $private ): void {
 				$this->sign_in_stats_reader( 'subscriber' );
 				$ids->single = array_column( $this->read_stats( 'stats/top-posts' )['summary']['postviews'], 'id' );
 				$ids->batch  = array_column( $this->dispatch_batch( array( '/v1.1/stats/top-posts' ) )[0]['body']['summary']['postviews'], 'id' );
@@ -1633,7 +1633,7 @@ class Api_Proxy_Controller_Test extends BaseTestCase {
 	 * @return void
 	 */
 	private function invoke_bust( string $endpoint, string $version, bool $is_write, bool $bust_on_write, int $status ): void {
-		$accessor = function ( string $e, string $v, bool $w, bool $b, int $s ) {
+		$accessor = function ( string $e, string $v, bool $w, bool $b, int $s ): void {
 			// @phan-suppress-next-line PhanUndeclaredMethod -- rebound to the controller via Closure::call().
 			$path = $this->build_data_path( $e );
 			// @phan-suppress-next-line PhanUndeclaredMethod -- rebound to the controller via Closure::call().

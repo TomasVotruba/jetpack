@@ -102,14 +102,14 @@ class Cleanup_Transients_Test extends Base_TestCase {
 			}
 		);
 		Functions\when( 'update_option' )->alias(
-			function ( $name, $value, $autoload ) {
+			function ( $name, $value, $autoload ): void {
 				$this->assertSame( 'jetpack_boost_general_cleanup_last_processed_option_id', $name );
 				$this->assertFalse( $autoload );
 				$this->cursor = $value;
 			}
 		);
 		Functions\when( 'delete_option' )->alias(
-			function ( $name ) {
+			function ( $name ): void {
 				if ( 'jetpack_boost_general_cleanup_last_processed_option_id' === $name ) {
 					$this->cursor = 0;
 				} else {
@@ -128,7 +128,7 @@ class Cleanup_Transients_Test extends Base_TestCase {
 			}
 		);
 		Functions\when( 'wp_schedule_single_event' )->alias(
-			function ( $timestamp, $hook ) {
+			function ( $timestamp, $hook ): void {
 				$this->assertSame( Cleanup_Transients::FOLLOWUP_HOOK, $hook );
 				$this->assertIsInt( $timestamp );
 				++$this->schedules;
@@ -211,7 +211,7 @@ class Cleanup_Transients_Test extends Base_TestCase {
 		$this->seed_row( 2, array( 'expire' => 1 ) );
 		$this->seed_row( 3, array( 'expire' => PHP_INT_MAX ) );
 		global $wpdb;
-		$wpdb->after_batch = function () {
+		$wpdb->after_batch = function (): void {
 			$this->seed_row( 2, array( 'expire' => PHP_INT_MAX ) );
 		};
 

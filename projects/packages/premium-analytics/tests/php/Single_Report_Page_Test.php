@@ -175,7 +175,7 @@ class Single_Report_Page_Test extends BaseTestCase {
 			$calls = 0;
 			$this->hook(
 				Single_Report_Page_Registry::REGISTER_ACTION,
-				static function () use ( &$calls ) {
+				static function () use ( &$calls ): void {
 					++$calls;
 				}
 			);
@@ -194,7 +194,7 @@ class Single_Report_Page_Test extends BaseTestCase {
 		$calls = array();
 		$this->hook(
 			Single_Report_Page_Registry::REGISTER_ACTION,
-			static function ( $registry ) use ( &$calls ) {
+			static function ( $registry ) use ( &$calls ): void {
 				$calls[] = $registry;
 				$registry->register( DASHBOARD_NAME, 'example/video', array( 'label' => 'Video' ) );
 			}
@@ -603,7 +603,7 @@ class Single_Report_Page_Test extends BaseTestCase {
 		add_filter( 'doing_it_wrong_trigger_error', '__return_false' );
 		add_action(
 			'doing_it_wrong_run',
-			function ( $function_name ) {
+			function ( $function_name ): void {
 				$this->doing_it_wrong[] = $function_name;
 			}
 		);

@@ -58,7 +58,7 @@ class Editor_Welcome_Guides_Test extends \WorDBless\BaseTestCase {
 		add_filter( 'wpcom_editor_welcome_guides_dismissed', fn() => $this->dismissed );
 		add_action(
 			'wpcom_editor_welcome_guides_dismiss',
-			function ( $user_id, $dismissed ) {
+			function ( $user_id, $dismissed ): void {
 				$this->recorded[] = array( $user_id, $dismissed );
 			},
 			10,

@@ -36,7 +36,7 @@ class Atomic_Admin_Menu extends Admin_Menu {
 
 		add_action(
 			'admin_menu',
-			function () {
+			function (): void {
 				remove_action( 'admin_menu', 'gutenberg_menu', 9 );
 			},
 			0

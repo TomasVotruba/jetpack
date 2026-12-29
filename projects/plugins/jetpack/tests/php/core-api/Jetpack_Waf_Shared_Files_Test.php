@@ -249,13 +249,13 @@ class Jetpack_Waf_Shared_Files_Test extends WP_UnitTestCase {
 		$manager = Waf_Rules_Manager::class;
 		return array(
 			'option change'      => array(
-				static function () {
+				static function (): void {
 					update_option( 'jetpack_waf_ip_block_list', '198.51.100.0/24' );
 				},
 			),
 			'cron'               => array( array( $manager, 'update_rules_cron' ) ),
 			'update check'       => array(
-				static function () {
+				static function (): void {
 					update_option( 'jetpack_waf_needs_update', true );
 					Waf_Initializer::check_for_updates();
 				},
@@ -269,13 +269,13 @@ class Jetpack_Waf_Shared_Files_Test extends WP_UnitTestCase {
 			'IP rules'           => array( array( $manager, 'generate_ip_rules' ) ),
 			'entrypoint'         => array( array( $manager, 'generate_rules' ) ),
 			'bootstrap'          => array(
-				static function () {
+				static function (): void {
 					( new Waf_Standalone_Bootstrap() )->generate();
 				},
 			),
 			'test token'         => array( array( Waf_Self_Check::class, 'create_token' ) ),
 			'module list change' => array(
-				static function () {
+				static function (): void {
 					( new Modules() )->update_active( array( 'stats' ) );
 					( new Modules() )->update_active( array( 'stats', 'waf' ) );
 				},

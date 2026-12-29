@@ -316,7 +316,7 @@ class Local_Report_Test extends BaseTestCase {
 		} elseif ( 'an older WooCommerce' === $site ) {
 			add_action(
 				Report_Registry::REGISTER_ACTION,
-				static function ( Report_Registry $registry ) {
+				static function ( Report_Registry $registry ): void {
 					$registry->register_handler(
 						'orders.by_date',
 						'local',

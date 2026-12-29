@@ -50,7 +50,7 @@ class Password_Detection_Verified_Login_Test extends BaseTestCase {
 		add_filter( 'send_auth_cookies', '__return_false' );
 		add_action(
 			'wp_login',
-			function ( $user_login ) {
+			function ( $user_login ): void {
 				$this->logins[] = $user_login;
 			}
 		);

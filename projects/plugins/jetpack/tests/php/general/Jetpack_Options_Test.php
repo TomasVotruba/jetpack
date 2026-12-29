@@ -19,7 +19,7 @@ class Jetpack_Options_Test extends WP_UnitTestCase {
 	 * `WP_UnitTestCase_Base::tear_down()`.
 	 */
 	private function setup_option_cache() {
-		$cache_option = function ( $name, $value = false ) {
+		$cache_option = function ( $name, $value = false ): void {
 			$this->option_cache = $value;
 		};
 		add_action( 'add_option_test_option', $cache_option, 10, 2 );

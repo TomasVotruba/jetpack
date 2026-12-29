@@ -474,7 +474,7 @@ class Util {
 		// Tracks fires a blocking pixel request, so keep it off the visitor's submission request.
 		add_action(
 			'shutdown',
-			static function () use ( $plugin, $event_props ) {
+			static function () use ( $plugin, $event_props ): void {
 				$plugin->record_tracks_event( 'jetpack_forms_message_sent', $event_props );
 			}
 		);

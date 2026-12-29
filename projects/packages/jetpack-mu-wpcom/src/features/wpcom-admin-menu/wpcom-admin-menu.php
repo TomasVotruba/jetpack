@@ -424,7 +424,7 @@ function wpcom_add_jetpack_submenu() {
 		// Redirect My Jetpack page to Stats for Atomic sites on Personal or Premium plans.
 		add_action(
 			'admin_init',
-			function () {
+			function (): void {
 				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- No action taken, just checking page.
 				if ( isset( $_GET['page'] ) && 'my-jetpack' === $_GET['page'] ) {
 					/** This filter is documented in projects/packages/stats-admin/src/class-admin-bar.php */

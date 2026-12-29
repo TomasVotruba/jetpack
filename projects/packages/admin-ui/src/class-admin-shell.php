@@ -946,7 +946,7 @@ class Admin_Shell {
 				}
 				$function                    = $callback['function'];
 				$wrapped[ $priority ][ $id ] = $function;
-				$wp_filter[ $hook ]->callbacks[ $priority ][ $id ]['function'] = static function ( ...$args ) use ( $function ) {
+				$wp_filter[ $hook ]->callbacks[ $priority ][ $id ]['function'] = static function ( ...$args ) use ( $function ): void {
 					$level = ob_get_level();
 					// WordPress.com enqueues jQuery here; printed again, it drops the host's plugins, like wpcom_proxy_request.
 					$queues = array( wp_scripts()->queue, wp_styles()->queue );

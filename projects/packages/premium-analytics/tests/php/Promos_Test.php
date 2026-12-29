@@ -266,7 +266,7 @@ class Promos_Test extends BaseTestCase {
 		add_filter( 'doing_it_wrong_trigger_error', '__return_false' );
 		add_action(
 			'doing_it_wrong_run',
-			static function ( $function_name ) use ( &$doing_it_wrong ) {
+			static function ( $function_name ) use ( &$doing_it_wrong ): void {
 				$doing_it_wrong[] = $function_name;
 			}
 		);

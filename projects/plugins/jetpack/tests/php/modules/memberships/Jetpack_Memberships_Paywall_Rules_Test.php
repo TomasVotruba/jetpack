@@ -581,7 +581,7 @@ class Jetpack_Memberships_Paywall_Rules_Test extends WP_UnitTestCase {
 		add_option( $option, array(), '', false );
 		add_action(
 			'update_option_' . $option,
-			static function ( $old, $new ) use ( $option ) {
+			static function ( $old, $new ) use ( $option ): void {
 				if ( $new ) {
 					update_option( $option, array(), false );
 					// The first request finishes its cache write after the second request commits.

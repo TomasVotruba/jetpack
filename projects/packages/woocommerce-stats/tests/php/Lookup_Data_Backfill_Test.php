@@ -137,14 +137,14 @@ class Lookup_Data_Backfill_Test extends TestCase {
 
 	public static function provide_trigger() {
 		$respond = static function ( string $route, int $status ) {
-			return static function ( Lookup_Data_Backfill $backfill ) use ( $route, $status ) {
+			return static function ( Lookup_Data_Backfill $backfill ) use ( $route, $status ): void {
 				$response = new \WP_REST_Response( array(), $status );
 				$result   = $backfill->on_sync_status_response( $response, null, new \WP_REST_Request( 'GET', $route ) );
 				\PHPUnit\Framework\Assert::assertSame( $response, $result );
 			};
 		};
 		$load    = static function ( string $page ) {
-			return static function ( Lookup_Data_Backfill $backfill ) use ( $page ) {
+			return static function ( Lookup_Data_Backfill $backfill ) use ( $page ): void {
 				set_current_screen( 'toplevel_page_' . $page );
 				$_GET['page'] = $page;
 				$backfill->on_dashboard_screen();

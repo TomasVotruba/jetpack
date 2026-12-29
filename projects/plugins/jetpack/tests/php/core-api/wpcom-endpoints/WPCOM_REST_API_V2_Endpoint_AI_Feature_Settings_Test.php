@@ -328,7 +328,7 @@ class WPCOM_REST_API_V2_Endpoint_AI_Feature_Settings_Test extends Jetpack_REST_T
 		wp_set_current_user( self::$admin_id );
 		$mock = \Patchwork\redefine(
 			Connection_Manager::class . '::get_connected_site_data',
-			function () {
+			function (): void {
 				$this->fail( 'Disconnected sites must not request site data.' );
 			}
 		);

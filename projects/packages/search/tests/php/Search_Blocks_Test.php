@@ -1403,7 +1403,7 @@ class Search_Blocks_Test extends TestCase {
 		$export   = var_export( $asset, true );
 		file_put_contents( $file, "<?php return $export;\n" );
 
-		return static function () use ( $file, $had_file, $original, $created_dirs ) {
+		return static function () use ( $file, $had_file, $original, $created_dirs ): void {
 			if ( $had_file ) {
 				file_put_contents( $file, $original );
 			} elseif ( file_exists( $file ) ) {
@@ -1590,7 +1590,7 @@ class Search_Blocks_Test extends TestCase {
 		$export   = var_export( $asset, true );
 		file_put_contents( $file, "<?php return $export;\n" );
 
-		return static function () use ( $file, $had_file, $original, $created_dirs ) {
+		return static function () use ( $file, $had_file, $original, $created_dirs ): void {
 			if ( $had_file ) {
 				file_put_contents( $file, $original );
 			} elseif ( file_exists( $file ) ) {
@@ -2772,7 +2772,7 @@ class Search_Blocks_Test extends TestCase {
 		$post->post_content = $post_content;
 		$GLOBALS['post']    = $post;
 
-		return static function () use ( $original_post, $post_id ) {
+		return static function () use ( $original_post, $post_id ): void {
 			$GLOBALS['post'] = $original_post;
 			wp_delete_post( $post_id, true );
 		};
@@ -3203,7 +3203,7 @@ class Search_Blocks_Test extends TestCase {
 			return null;
 		};
 		$captured = null;
-		$listener = function ( $function, $message, $version ) use ( &$captured ) {
+		$listener = function ( $function, $message, $version ) use ( &$captured ): void {
 			if ( 'jetpack_search_custom_taxonomy_map' === $function ) {
 				$captured = compact( 'message', 'version' );
 			}
@@ -3531,7 +3531,7 @@ class Search_Blocks_Test extends TestCase {
 		};
 		add_filter( 'pre_option_home', $home_cb );
 		add_filter( 'pre_option_siteurl', $site_cb );
-		return static function () use ( $home_cb, $site_cb ) {
+		return static function () use ( $home_cb, $site_cb ): void {
 			remove_filter( 'pre_option_home', $home_cb );
 			remove_filter( 'pre_option_siteurl', $site_cb );
 		};

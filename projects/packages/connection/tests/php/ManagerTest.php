@@ -146,7 +146,7 @@ class ManagerTest extends TestCase {
 	 */
 	public function test_is_ownership_transferable_deprecated_filter_still_locks() {
 		$deprecated = array();
-		$record     = function ( $hook ) use ( &$deprecated ) {
+		$record     = function ( $hook ) use ( &$deprecated ): void {
 			$deprecated[] = $hook;
 		};
 		add_action( 'deprecated_hook_run', $record );
@@ -1455,7 +1455,7 @@ class ManagerTest extends TestCase {
 		$error = null;
 		add_action(
 			'jetpack_verify_signature_error',
-			function ( $e ) use ( &$error ) {
+			function ( $e ) use ( &$error ): void {
 				$error = $e;
 			}
 		);
@@ -1491,7 +1491,7 @@ class ManagerTest extends TestCase {
 		$error = null;
 		add_action(
 			'jetpack_verify_signature_error',
-			function ( $e ) use ( &$error ) {
+			function ( $e ) use ( &$error ): void {
 				$error = $e;
 			}
 		);

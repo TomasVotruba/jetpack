@@ -628,7 +628,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -673,7 +673,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -722,7 +722,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -829,7 +829,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -886,7 +886,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -1060,7 +1060,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -1118,7 +1118,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -1176,7 +1176,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -1235,7 +1235,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -1293,7 +1293,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -1355,7 +1355,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -1414,7 +1414,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason ) use ( &$logged_events ) {
+			function ( $event, $reason ) use ( &$logged_events ): void {
 				$logged_events[] = array( $event, $reason );
 			},
 			10,
@@ -1610,7 +1610,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -1672,7 +1672,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -1774,7 +1774,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -1834,7 +1834,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -1895,7 +1895,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -1952,7 +1952,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -2014,7 +2014,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,
@@ -2074,7 +2074,7 @@ class Form_Webhooks_Test extends BaseTestCase {
 		$logged_events = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event, $reason, $data = null ) use ( &$logged_events ) {
+			function ( $event, $reason, $data = null ) use ( &$logged_events ): void {
 				$logged_events[] = array(
 					'event'  => $event,
 					'reason' => $reason,

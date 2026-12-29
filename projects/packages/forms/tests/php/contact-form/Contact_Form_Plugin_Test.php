@@ -2477,7 +2477,7 @@ class Contact_Form_Plugin_Test extends BaseTestCase {
 		$plugin     = Contact_Form_Plugin::init();
 		$registered = $plugin->$register( array() );
 		$types      = array();
-		$probe      = function ( $query ) use ( &$types ) {
+		$probe      = function ( $query ) use ( &$types ): void {
 			$types[] = $query->query_vars['type'];
 		};
 		add_action( 'pre_get_comments', $probe, 6 );
@@ -2700,7 +2700,7 @@ class Contact_Form_Plugin_Test extends BaseTestCase {
 
 		add_action(
 			'edge_cache_purge_domain',
-			function () use ( &$purged ) {
+			function () use ( &$purged ): void {
 				$purged = true;
 			}
 		);
@@ -2721,7 +2721,7 @@ class Contact_Form_Plugin_Test extends BaseTestCase {
 
 		add_action(
 			'edge_cache_purge_domain',
-			function () use ( &$purged ) {
+			function () use ( &$purged ): void {
 				$purged = true;
 			}
 		);
@@ -2862,7 +2862,7 @@ class Contact_Form_Plugin_Test extends BaseTestCase {
 			return $allcaps;
 		};
 		add_filter( 'user_has_cap', $grant );
-		$cleanup = function () use ( $grant ) {
+		$cleanup = function () use ( $grant ): void {
 			remove_filter( 'user_has_cap', $grant );
 		};
 		return array( $user_id, $cleanup );

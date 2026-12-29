@@ -10,7 +10,7 @@ use PHP_CodeSniffer\Autoload;
 use PHP_CodeSniffer\Util;
 
 call_user_func(
-	function () {
+	function (): void {
 		global $runner;
 
 		$config = $runner->config;

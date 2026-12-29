@@ -93,7 +93,7 @@ class Debug_Data_Test extends TestCase {
 	public function test_get_fields_lists_each_failing_test() {
 		add_action(
 			'jetpack_connection_tests_loaded',
-			static function ( $tests ) {
+			static function ( $tests ): void {
 				$tests->add_test( static fn() => Connection_Health_Test_Base::failing_test( array( 'short_description' => 'First.' ) ), 'test__first' );
 				$tests->add_test( static fn() => Connection_Health_Test_Base::failing_test( array( 'short_description' => 'Second.' ) ), 'test__second' );
 				$tests->add_test(

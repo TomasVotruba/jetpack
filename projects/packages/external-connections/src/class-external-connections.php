@@ -250,7 +250,7 @@ class External_Connections {
 				add_settings_field(
 					'jetpack_external_connections_field_' . $service['service'],
 					$service['title'],
-					function () use ( $service, $support_link ) {
+					function () use ( $service, $support_link ): void {
 						?>
 						<div class="jetpack-external-connection" data-service="<?php echo esc_attr( $service['service'] ); ?>"><em><?php esc_html_e( 'Loading…', 'jetpack-external-connections' ); ?></em></div>
 						<p class="description">

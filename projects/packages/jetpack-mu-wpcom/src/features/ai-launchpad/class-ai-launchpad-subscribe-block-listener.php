@@ -27,7 +27,7 @@ class AI_Launchpad_Subscribe_Block_Listener {
 		add_action( 'update_option_widget_block', array( __CLASS__, 'maybe_complete_from_widget' ), 10, 2 );
 		add_action(
 			'add_option_widget_block',
-			static function ( $option, $value ) {
+			static function ( $option, $value ): void {
 				self::maybe_complete_from_widget( null, $value );
 			},
 			10,

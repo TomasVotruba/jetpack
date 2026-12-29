@@ -44,7 +44,7 @@ function wpcomsh_register_ignore_outdated_gutenberg_plugin() {
 	add_filter( 'option_active_plugins', 'wpcomsh_ignore_outdated_gutenberg_plugin' );
 	add_action(
 		'plugins_loaded',
-		static function () {
+		static function (): void {
 			remove_filter( 'option_active_plugins', 'wpcomsh_ignore_outdated_gutenberg_plugin' );
 		},
 		0

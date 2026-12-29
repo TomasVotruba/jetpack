@@ -156,7 +156,7 @@ class Feedback_Random_Values_Test extends BaseTestCase {
 		$mail = null;
 		add_action(
 			'grunion_pre_message_sent',
-			function ( $post_id, $all_values, $extra_values ) use ( &$hook ) {
+			function ( $post_id, $all_values, $extra_values ) use ( &$hook ): void {
 				$hook = array( $all_values, $extra_values );
 			},
 			10,
@@ -272,7 +272,7 @@ class Feedback_Random_Values_Test extends BaseTestCase {
 		$strings = array();
 		array_walk_recursive(
 			$value,
-			function ( $item, $key ) use ( &$strings ) {
+			function ( $item, $key ) use ( &$strings ): void {
 				// Only ever read as an integer.
 				if ( is_string( $item ) && 'file_id' !== $key ) {
 					$strings[] = $item;

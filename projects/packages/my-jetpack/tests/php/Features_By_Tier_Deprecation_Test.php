@@ -44,7 +44,7 @@ class Features_By_Tier_Deprecation_Test extends TestCase {
 	#[DataProvider( 'provide_products' )]
 	public function test_get_features_by_tier_deprecation( $product_class, $declaring_class, $is_deprecated ) {
 		$deprecated = array();
-		$capture    = function ( $function_name ) use ( &$deprecated ) {
+		$capture    = function ( $function_name ) use ( &$deprecated ): void {
 			$deprecated[] = $function_name;
 		};
 

@@ -1169,7 +1169,7 @@ class Image_CDN_Test extends Image_CDN_Attachment_TestCase {
 	 * @return array[]
 	 */
 	public static function photon_attributes_when_filtered_data_provider() {
-		$assert_details = function ( $details ) {
+		$assert_details = function ( $details ): void {
 			self::assertIsArray( $details );
 			self::assertArrayHasKey( 'tag', $details );
 			self::assertArrayHasKey( 'src', $details );

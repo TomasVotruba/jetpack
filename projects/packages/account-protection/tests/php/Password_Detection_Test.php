@@ -657,7 +657,7 @@ class Password_Detection_Test extends BaseTestCase {
 		$sut->expects( $this->exactly( $lock_taken ? 1 : 0 ) )->method( 'release_attempt_lock' );
 		$redirects = array();
 		$sut->method( 'redirect_and_exit' )->willReturnCallback(
-			function ( $url ) use ( &$redirects ) {
+			function ( $url ) use ( &$redirects ): void {
 				$redirects[] = $url;
 			}
 		);

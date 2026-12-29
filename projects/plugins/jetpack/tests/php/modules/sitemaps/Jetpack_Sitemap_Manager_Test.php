@@ -137,7 +137,7 @@ class Jetpack_Sitemap_Manager_Test extends WP_UnitTestCase {
 		$GLOBALS['seo_test_purged_urls'] = array();
 		$this->register_pressable_cache_stub();
 		$purges = array();
-		$record = static function ( $urls ) use ( &$purges ) {
+		$record = static function ( $urls ) use ( &$purges ): void {
 			$purges[] = $urls;
 		};
 		add_action( 'edge_cache_purge_uris', $record );
@@ -161,7 +161,7 @@ class Jetpack_Sitemap_Manager_Test extends WP_UnitTestCase {
 	public function test_web_request_consumes_pending_recovery_once( $pending, $edge_purges ) {
 		update_option( 'jetpack_sitemap_pending_cache_purge', $pending, false );
 		$purges = array();
-		$record = static function ( $urls ) use ( &$purges ) {
+		$record = static function ( $urls ) use ( &$purges ): void {
 			$purges[] = $urls;
 		};
 		add_action( 'edge_cache_purge_uris', $record );
@@ -191,7 +191,7 @@ class Jetpack_Sitemap_Manager_Test extends WP_UnitTestCase {
 			return 'first-build';
 		};
 		$purges      = array();
-		$record      = static function ( $urls ) use ( &$purges ) {
+		$record      = static function ( $urls ) use ( &$purges ): void {
 			$purges[] = $urls;
 		};
 		add_filter( 'pre_option_jetpack_sitemap_pending_cache_purge', $stale_value );
@@ -240,7 +240,7 @@ class Jetpack_Sitemap_Manager_Test extends WP_UnitTestCase {
 
 	public function test_master_changes_notify_cache_adapters_with_only_discovery_urls() {
 		$changes = array();
-		$record  = static function ( $url, $urls ) use ( &$changes ) {
+		$record  = static function ( $url, $urls ) use ( &$changes ): void {
 			$changes[] = array( $url, $urls );
 		};
 		add_action( 'jetpack_sitemap_index_updated', $record, 10, 2 );
@@ -308,7 +308,7 @@ class Jetpack_Sitemap_Manager_Test extends WP_UnitTestCase {
 	#[DataProvider( 'initial_index_contents' )]
 	public function test_edge_purge_occurs_only_when_an_index_first_becomes_usable( $initial_contents ) {
 		$purges = array();
-		$record = static function ( $urls ) use ( &$purges ) {
+		$record = static function ( $urls ) use ( &$purges ): void {
 			$purges[] = $urls;
 		};
 		add_action( 'edge_cache_purge_uris', $record );

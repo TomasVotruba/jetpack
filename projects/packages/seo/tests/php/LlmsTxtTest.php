@@ -153,7 +153,7 @@ class LlmsTxtTest extends SeoTestCase {
 				$section,
 			),
 			'returns nothing'         => array(
-				static function () {},
+				static function (): void {},
 				'',
 			),
 			'returns an empty string' => array(
@@ -278,7 +278,7 @@ class LlmsTxtTest extends SeoTestCase {
 				);
 				add_filter(
 					'wp_redirect',
-					static function ( $url ) {
+					static function ( $url ): void {
 						throw new \UnexpectedValueException( 'Unexpected post redirect: ' . $url );
 					}
 				);
@@ -337,7 +337,7 @@ class LlmsTxtTest extends SeoTestCase {
 		$host            = static function ( $allowed ) use ( $state ) {
 			return 'host restriction' !== $state && $allowed;
 		};
-		$unexpected      = static function () {
+		$unexpected      = static function (): void {
 			throw new \UnexpectedValueException( 'Redirect protection read llms.txt settings.' );
 		};
 
@@ -879,7 +879,7 @@ class LlmsTxtTest extends SeoTestCase {
 		update_post_meta( $page->ID, Llms_Txt::META_ALWAYS_INCLUDE, '1' );
 
 		$this->with_write_hooks(
-			static function () use ( $page ) {
+			static function () use ( $page ): void {
 				update_post_meta( $page->ID, Content_Coverage::META_NOINDEX, '1' );
 			}
 		);
@@ -916,7 +916,7 @@ class LlmsTxtTest extends SeoTestCase {
 		$responses = array();
 		try {
 			$this->with_write_hooks(
-				static function () use ( $page, $saves, &$responses, $post_type, $include_first ) {
+				static function () use ( $page, $saves, &$responses, $post_type, $include_first ): void {
 					if ( ! $include_first ) {
 						unregister_meta_key( 'post', Llms_Txt::META_ALWAYS_INCLUDE );
 					}
@@ -1223,7 +1223,7 @@ class LlmsTxtTest extends SeoTestCase {
 		set_transient( Llms_Txt::CACHE_KEY, 'stored', HOUR_IN_SECONDS );
 
 		$this->with_write_hooks(
-			static function () use ( $change, $page ) {
+			static function () use ( $change, $page ): void {
 				$change( $page->ID );
 			}
 		);
@@ -1239,7 +1239,7 @@ class LlmsTxtTest extends SeoTestCase {
 	public static function provide_changes() {
 		return array(
 			'page edited'              => array(
-				static function ( $page_id ) {
+				static function ( $page_id ): void {
 					wp_update_post(
 						array(
 							'ID'         => $page_id,
@@ -1250,37 +1250,37 @@ class LlmsTxtTest extends SeoTestCase {
 				true,
 			),
 			'page deleted permanently' => array(
-				static function ( $page_id ) {
+				static function ( $page_id ): void {
 					wp_delete_post( $page_id, true );
 				},
 				true,
 			),
 			'page hidden from search'  => array(
-				static function ( $page_id ) {
+				static function ( $page_id ): void {
 					update_post_meta( $page_id, Content_Coverage::META_NOINDEX, '1' );
 				},
 				true,
 			),
 			'site title changed'       => array(
-				static function () {
+				static function (): void {
 					update_option( 'blogname', 'Renamed Site' );
 				},
 				true,
 			),
 			'llms.txt turned off'      => array(
-				static function () {
+				static function (): void {
 					update_option( Llms_Txt::OPTION, false );
 				},
 				true,
 			),
 			'classic menu saved'       => array(
-				static function () {
+				static function (): void {
 					wp_create_nav_menu( 'Main' );
 				},
 				true,
 			),
 			'oEmbed cache saved'       => array(
-				static function () {
+				static function (): void {
 					wp_insert_post(
 						array(
 							'post_type'   => 'oembed_cache',
@@ -1292,14 +1292,14 @@ class LlmsTxtTest extends SeoTestCase {
 				false,
 			),
 			'category renamed'         => array(
-				static function () {
+				static function (): void {
 					$term = wp_insert_term( 'Listed Category', 'category' );
 					wp_update_term( $term['term_id'], 'category', array( 'slug' => 'renamed-category' ) );
 				},
 				true,
 			),
 			'editor lock refreshed'    => array(
-				static function ( $page_id ) {
+				static function ( $page_id ): void {
 					update_post_meta( $page_id, '_edit_lock', time() . ':1' );
 				},
 				false,
@@ -1336,7 +1336,7 @@ class LlmsTxtTest extends SeoTestCase {
 		add_filter( 'stylesheet', $api_host_theme );
 		try {
 			$this->with_write_hooks(
-				static function () use ( $api_host_theme ) {
+				static function () use ( $api_host_theme ): void {
 					remove_filter( 'stylesheet', $api_host_theme );
 					set_theme_mod( 'llms_txt_test', 'changed' );
 				}
@@ -1356,7 +1356,7 @@ class LlmsTxtTest extends SeoTestCase {
 	public function test_turning_llms_txt_on_announces_with_nothing_stored() {
 		$before = did_action( 'jetpack_seo_llms_txt_cleared' );
 		$this->with_write_hooks(
-			static function () {
+			static function (): void {
 				update_option( Llms_Txt::OPTION, true );
 			}
 		);

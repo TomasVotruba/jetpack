@@ -56,7 +56,7 @@ if ( is_readable( $agents_manager_autoloader ) ) {
 
 	add_action(
 		'admin_notices',
-		function () {
+		function (): void {
 			if ( get_current_screen()->id !== 'plugins' ) {
 				return;
 			}
@@ -91,7 +91,7 @@ if ( is_readable( $agents_manager_autoloader ) ) {
 // Initialize the Agents Manager package.
 add_action(
 	'plugins_loaded',
-	function () {
+	function (): void {
 		if ( class_exists( Agents_Manager::class ) ) {
 			Agents_Manager::init();
 		}
@@ -101,7 +101,7 @@ add_action(
 // Warn when Jetpack is not active and connected, which Agents Manager requires.
 add_action(
 	'admin_notices',
-	function () {
+	function (): void {
 		$jetpack_active = class_exists( 'Jetpack' ) || defined( 'JETPACK__VERSION' );
 		$connected      = class_exists( Connection_Manager::class )
 			&& ( new Connection_Manager( 'agents-manager' ) )->is_connected();

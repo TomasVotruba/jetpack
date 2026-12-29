@@ -31,7 +31,7 @@ add_filter(
  */
 register_deactivation_hook(
 	__FILE__,
-	function () {
+	function (): void {
 		$state = new LCP_State();
 		$state->clear();
 	}

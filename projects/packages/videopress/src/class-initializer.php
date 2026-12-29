@@ -136,7 +136,7 @@ class Initializer {
 		 * so the routes remain available in every context they were before, and
 		 * guarded so the endpoints are instantiated only once per request.
 		 */
-		$register_rest_api_v2_endpoints = static function () {
+		$register_rest_api_v2_endpoints = static function (): void {
 			static $registered = false;
 			if ( $registered ) {
 				return;

@@ -629,7 +629,7 @@ class Jetpack_AI_Settings_Test extends \WP_UnitTestCase {
 		// Modules::activate() fires this action before any plan/connection gate, so
 		// it deterministically records the activation attempt in every environment.
 		$activated = array();
-		$spy       = static function ( $module ) use ( &$activated ) {
+		$spy       = static function ( $module ) use ( &$activated ): void {
 			$activated[] = $module;
 		};
 		add_action( 'jetpack_pre_activate_module', $spy );

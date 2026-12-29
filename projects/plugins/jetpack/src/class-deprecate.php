@@ -54,7 +54,7 @@ class Deprecate {
 			// We only want the notice to appear on the main WP Admin dashboard, which hooking into load-index.php will allow.
 			add_action(
 				'load-index.php',
-				function () {
+				function (): void {
 					add_action( 'admin_notices', array( $this, 'render_admin_notices' ) );
 				}
 			);

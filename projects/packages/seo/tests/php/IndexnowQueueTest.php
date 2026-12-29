@@ -666,7 +666,7 @@ class IndexnowQueueTest extends SeoTestCase {
 			'count' => 1,
 		);
 		update_option( Indexnow_Queue::ACCEPTED_OPTION, $receipt, false );
-		$reset = static function () {
+		$reset = static function (): void {
 			update_option( Indexnow_Client::ENABLED_OPTION, false );
 			Indexnow_Queue::clear();
 			delete_option( Indexnow_Queue::STATUS_OPTION );
@@ -923,11 +923,11 @@ class IndexnowQueueTest extends SeoTestCase {
 		$this->assertTrue( Indexnow_Queue::enqueue( 'https://example.com/old', 42, true ) );
 		$intercepted = false;
 		$fresh       = null;
-		$admit       = static function () use ( &$intercepted, &$fresh ) {
+		$admit       = static function () use ( &$intercepted, &$fresh ): void {
 			$intercepted = true;
 			$fresh       = Indexnow_Queue::enqueue( 'https://example.com/fresh', 43, true );
 		};
-		$rotate      = static function () use ( $phase, $admit ) {
+		$rotate      = static function () use ( $phase, $admit ): void {
 			if ( 'after rotation' === $phase ) {
 				$admit();
 			}

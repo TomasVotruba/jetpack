@@ -51,19 +51,19 @@ class WP_Build_Screen_Id_Test extends BaseTestCase {
 		$original_screen_id      = null;
 
 		WP_Build_Screen_Id::load_with_alias(
-			function () use ( &$original_screen_id ) {
+			function () use ( &$original_screen_id ): void {
 				$original_screen_id      = get_current_screen()->id;
 				get_current_screen()->id = self::TARGET_SCREEN_ID;
 			},
-			function () use ( &$original_screen_id ) {
+			function () use ( &$original_screen_id ): void {
 				get_current_screen()->id = $original_screen_id;
 			},
-			function () use ( &$seen_by_generated_check ) {
+			function () use ( &$seen_by_generated_check ): void {
 				// Stands in for wp-build's generated enqueue callback, hooked by
 				// requiring build.php between the alias and the restore.
 				add_action(
 					'admin_enqueue_scripts',
-					function () use ( &$seen_by_generated_check ) {
+					function () use ( &$seen_by_generated_check ): void {
 						$seen_by_generated_check = get_current_screen()->id;
 					}
 				);
@@ -72,7 +72,7 @@ class WP_Build_Screen_Id_Test extends BaseTestCase {
 
 		add_action(
 			'admin_enqueue_scripts',
-			function () use ( &$seen_after_restore ) {
+			function () use ( &$seen_after_restore ): void {
 				$seen_after_restore = get_current_screen()->id;
 			}
 		);

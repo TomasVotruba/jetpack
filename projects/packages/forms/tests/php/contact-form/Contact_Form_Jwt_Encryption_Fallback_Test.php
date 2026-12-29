@@ -94,7 +94,7 @@ class Contact_Form_Jwt_Encryption_Fallback_Test extends BaseTestCase {
 		$logged           = array();
 		add_action(
 			'jetpack_forms_log',
-			function ( $event ) use ( &$logged ) {
+			function ( $event ) use ( &$logged ): void {
 				$logged[] = $event;
 			}
 		);

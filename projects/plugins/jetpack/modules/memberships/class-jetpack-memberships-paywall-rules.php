@@ -80,7 +80,7 @@ class Jetpack_Memberships_Paywall_Rules {
 
 		add_action(
 			'clean_taxonomy_cache',
-			static function ( $taxonomy ) {
+			static function ( $taxonomy ): void {
 				if ( 'category' === $taxonomy && self::rules_may_apply( 'categories' ) ) {
 					self::flush();
 					self::purge();

@@ -380,7 +380,7 @@ class Dashboard_Test extends BaseTestCase {
 		add_filter( 'deprecated_hook_trigger_error', '__return_false' );
 		add_action(
 			'deprecated_hook_run',
-			function ( $hook ) {
+			function ( $hook ): void {
 				$this->deprecations[] = $hook;
 			}
 		);
@@ -482,7 +482,7 @@ class Dashboard_Test extends BaseTestCase {
 		add_filter( 'doing_it_wrong_trigger_error', '__return_false' );
 		add_action(
 			'doing_it_wrong_run',
-			function ( $function_name ) {
+			function ( $function_name ): void {
 				$this->doing_it_wrong[] = $function_name;
 			}
 		);

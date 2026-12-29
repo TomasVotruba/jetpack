@@ -149,7 +149,7 @@ class Podcast_Settings_Endpoint_Test extends BaseTestCase {
 		$fired = 0;
 		add_action(
 			'jetpack_podcast_settings_saved',
-			static function () use ( &$fired ) {
+			static function () use ( &$fired ): void {
 				++$fired;
 			}
 		);
@@ -165,7 +165,7 @@ class Podcast_Settings_Endpoint_Test extends BaseTestCase {
 		$fired = 0;
 		add_action(
 			'jetpack_podcast_settings_saved',
-			static function () use ( &$fired ) {
+			static function () use ( &$fired ): void {
 				++$fired;
 			}
 		);
@@ -180,7 +180,7 @@ class Podcast_Settings_Endpoint_Test extends BaseTestCase {
 		$fired = 0;
 		add_action(
 			'jetpack_podcast_settings_saved',
-			static function () use ( &$fired ) {
+			static function () use ( &$fired ): void {
 				++$fired;
 			}
 		);
@@ -228,7 +228,7 @@ class Podcast_Settings_Endpoint_Test extends BaseTestCase {
 			return $terms;
 		};
 		$purged       = array();
-		$purge_action = static function ( $urls ) use ( &$purged ) {
+		$purge_action = static function ( $urls ) use ( &$purged ): void {
 			$purged[] = $urls;
 		};
 		add_filter( 'terms_pre_query', $terms_filter, 10, 2 );

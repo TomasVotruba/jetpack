@@ -28,7 +28,7 @@ class Image_Guide_Test extends Base_TestCase {
 		\Patchwork\redefine( Analytics::class . '::get_tracking_data', \Patchwork\always( array() ) );
 		$enqueued = array();
 		Functions\when( 'wp_enqueue_script' )->alias(
-			function ( ...$args ) use ( &$enqueued ) {
+			function ( ...$args ) use ( &$enqueued ): void {
 				$enqueued[] = $args;
 			}
 		);

@@ -106,7 +106,7 @@ class WPCOM_Admin_Menu_Test extends \WorDBless\BaseTestCase {
 		remove_all_filters( 'jetpack_feature_flag_enabled_' . WPCOM_MY_JETPACK_ALL_ATOMIC_PLANS_FLAG );
 		$reset_plan_cache = Closure::bind(
 			/** @phan-closure-scope \Automattic\Jetpack\Current_Plan */
-			static function () {
+			static function (): void {
 				// An empty array is a cache miss for Current_Plan::get().
 				self::$active_plan_cache = array();
 			},

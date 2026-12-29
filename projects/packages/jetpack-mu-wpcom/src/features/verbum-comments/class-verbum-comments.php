@@ -53,7 +53,7 @@ class Verbum_Comments {
 
 		add_action(
 			'comment_form_before',
-			function () {
+			function (): void {
 				$this->should_enqueue_assets = true;
 			}
 		);

@@ -334,7 +334,7 @@ class LCP_Optimize_Img_Tag {
 
 				// Keyed by the box width, not the file's: the w descriptors must match `sizes`,
 				// or object-fit: cover draws the widened file at a lower density than the DPR.
-				$add = function ( $dpr ) use ( &$dimensions, $width, $file_width, $file_height ) {
+				$add = function ( $dpr ) use ( &$dimensions, $width, $file_width, $file_height ): void {
 					$dimensions[ (int) round( $width * $dpr ) ] = array( (int) round( $file_width * $dpr ), (int) round( $file_height * $dpr ) );
 				};
 

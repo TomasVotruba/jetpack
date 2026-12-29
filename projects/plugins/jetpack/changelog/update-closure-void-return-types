@@ -1,0 +1,5 @@
+Significance: patch
+Type: other
+Comment: Add void return types to closures that return nothing. No change to functionality.
+
+

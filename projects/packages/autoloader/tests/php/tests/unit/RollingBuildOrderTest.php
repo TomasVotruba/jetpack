@@ -91,7 +91,7 @@ class RollingBuildOrderTest extends TestCase {
 		$autoloader_handler->expects( $this->once() )
 			->method( 'activate_autoloader' )
 			->willReturnCallback(
-				function ( $plugins ) use ( &$activated ) {
+				function ( $plugins ) use ( &$activated ): void {
 					$activated = $plugins;
 				}
 			);

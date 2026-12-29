@@ -70,14 +70,14 @@ class Display_Critical_CSS_Test extends BaseTestCase {
 		$this->instance->register_hooks();
 		add_action(
 			'wp_head',
-			function () {
+			function (): void {
 				echo '<title>Preview</title>';
 			},
 			1
 		);
 		add_action(
 			'wp_head',
-			function () {
+			function (): void {
 				echo '<meta property="og:title" content="Preview">';
 			},
 			6
@@ -108,14 +108,14 @@ class Display_Critical_CSS_Test extends BaseTestCase {
 			add_action( 'wp_head', 'wp_print_styles', 8 );
 			add_action(
 				'wp_head',
-				function () {
+				function (): void {
 					echo '<title>Preview</title>';
 				},
 				1
 			);
 			add_action(
 				'wp_head',
-				function () {
+				function (): void {
 					echo '<meta property="og:title" content="Preview">';
 				},
 				10

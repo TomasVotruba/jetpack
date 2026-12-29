@@ -401,7 +401,7 @@ class TokensTest extends TestCase {
 	 */
 	public function test_update_user_token_fires_action() {
 		$fired = array();
-		$spy   = static function ( $user_id, $token ) use ( &$fired ) {
+		$spy   = static function ( $user_id, $token ) use ( &$fired ): void {
 			$fired[] = array( $user_id, $token );
 		};
 		add_action( 'jetpack_updated_user_token', $spy, 10, 2 );

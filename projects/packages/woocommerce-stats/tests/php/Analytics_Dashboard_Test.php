@@ -328,7 +328,7 @@ class Analytics_Dashboard_Test extends BaseTestCase {
 		$wp_rest_server = new \WP_REST_Server();
 		add_action(
 			'rest_api_init',
-			static function () use ( $import ) {
+			static function () use ( $import ): void {
 				register_rest_route(
 					'wc-analytics',
 					'/imports/status',

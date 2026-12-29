@@ -96,7 +96,7 @@ function wpcom_always_use_user_locale() {
 		switch_to_locale( $user_locale );
 		add_action(
 			'wp_after_admin_bar_render',
-			function () use ( $site_locale ) {
+			function () use ( $site_locale ): void {
 				switch_to_locale( $site_locale );
 			}
 		);
@@ -258,7 +258,7 @@ add_action( 'admin_bar_menu', 'wpcom_add_shopping_cart', 11 );
 // Add the reader icon to the admin bar before the help center icon.
 add_action(
 	'wp_loaded',
-	function () {
+	function (): void {
 		if ( class_exists( '\Automattic\Jetpack\Newsletter\Reader_Link' ) ) {
 			// @phan-suppress-next-line PhanUndeclaredClassMethod -- class_exists guarded above; provided by sibling autoloader.
 			\Automattic\Jetpack\Newsletter\Reader_Link::init();

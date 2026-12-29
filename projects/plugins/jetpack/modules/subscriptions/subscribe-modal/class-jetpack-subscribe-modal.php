@@ -302,7 +302,7 @@ Jetpack_Subscribe_Modal::init();
 
 add_action(
 	'rest_api_switched_to_blog',
-	function () {
+	function (): void {
 		Jetpack_Subscribe_Modal::init();
 	}
 );

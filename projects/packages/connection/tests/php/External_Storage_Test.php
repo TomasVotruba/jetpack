@@ -268,7 +268,7 @@ class External_Storage_Test extends TestCase {
 		$fired = 0;
 		add_action(
 			'jetpack_external_storage_init',
-			function () use ( &$fired ) {
+			function () use ( &$fired ): void {
 				++$fired;
 			}
 		);
@@ -301,7 +301,7 @@ class External_Storage_Test extends TestCase {
 
 		add_action(
 			'jetpack_external_storage_init',
-			function () use ( $provider ) {
+			function () use ( $provider ): void {
 				External_Storage::register_provider( $provider );
 			}
 		);
@@ -317,7 +317,7 @@ class External_Storage_Test extends TestCase {
 		$received_provider = null;
 		add_action(
 			'jetpack_external_storage_provider_registered',
-			function ( $provider ) use ( &$received_provider ) {
+			function ( $provider ) use ( &$received_provider ): void {
 				$received_provider = $provider;
 			}
 		);

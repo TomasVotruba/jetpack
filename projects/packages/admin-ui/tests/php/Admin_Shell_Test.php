@@ -411,9 +411,9 @@ class Admin_Shell_Test extends TestCase {
 	 * @return void
 	 */
 	public function test_setup_loads_guest_and_defers_its_hooks() {
-		$guest_enqueue = static function () {};
-		$init_enqueue  = static function () {};
-		$host_enqueue  = static function () {};
+		$guest_enqueue = static function (): void {};
+		$init_enqueue  = static function (): void {};
+		$host_enqueue  = static function (): void {};
 		$this->add_action( 'admin_enqueue_scripts', $host_enqueue );
 		add_filter(
 			'guest-page-wp-admin_boot_dependencies', // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- wp-build names this hook.
@@ -434,11 +434,11 @@ class Admin_Shell_Test extends TestCase {
 		};
 		add_filter( 'host-page-wp-admin_boot_dependencies', $host_deps ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores -- wp-build names this hook.
 		$this->start_host_page(
-			static function () use ( $guest_enqueue, $init_enqueue ) {
+			static function () use ( $guest_enqueue, $init_enqueue ): void {
 				add_action( 'admin_enqueue_scripts', $guest_enqueue );
 				add_action(
 					'guest-page-wp-admin_init',
-					static function () use ( $init_enqueue ) {
+					static function () use ( $init_enqueue ): void {
 						add_action( 'admin_enqueue_scripts', $init_enqueue );
 						wp_register_script_module( 'guest/bookings', 'https://example.test/bookings.js' );
 						wp_enqueue_script_module( 'guest/bookings' );
@@ -514,7 +514,7 @@ class Admin_Shell_Test extends TestCase {
 	 */
 	public function test_setup_sends_host_routes_registered_after_it() {
 		$this->start_host_page(
-			static function () {
+			static function (): void {
 				$GLOBALS['jetpack_shell_test_guest_page_routes_data'] = array( array( 'path' => '/' ) );
 			}
 		);
@@ -540,7 +540,7 @@ class Admin_Shell_Test extends TestCase {
 	public static function provide_page_init_listeners() {
 		return array(
 			'registers a route'                => array(
-				static function () {
+				static function (): void {
 					jetpack_shell_test_register_guest_page_wp_admin_route( '/extra', 'extra/content' );
 				},
 				array(
@@ -552,7 +552,7 @@ class Admin_Shell_Test extends TestCase {
 				),
 			),
 			'edits the routes before wp-build' => array(
-				static function () {
+				static function (): void {
 					$GLOBALS['jetpack_shell_test_guest_page_routes_data'] = array();
 				},
 				array(),
@@ -571,7 +571,7 @@ class Admin_Shell_Test extends TestCase {
 	#[DataProvider( 'provide_page_init_listeners' )]
 	public function test_setup_runs_guest_page_init( $listener, $expected ) {
 		$this->start_host_page(
-			static function () use ( $listener ) {
+			static function () use ( $listener ): void {
 				$GLOBALS['jetpack_shell_test_guest_page_routes_data'] = array( array( 'path' => '/' ) );
 				add_action( 'guest-page-wp-admin_init', $listener, 5 );
 			}
@@ -609,7 +609,7 @@ class Admin_Shell_Test extends TestCase {
 	#[DataProvider( 'provide_live_app_limits' )]
 	public function test_setup_passes_live_app_limit( $filtered, $expected ) {
 		$this->start_host_page(
-			static function () {
+			static function (): void {
 				$GLOBALS['jetpack_shell_test_guest_page_routes_data'] = array( array( 'path' => '/' ) );
 			}
 		);
@@ -650,7 +650,7 @@ class Admin_Shell_Test extends TestCase {
 	public function test_guest_without_built_routes_is_skipped( $build_page, $routes_data ) {
 		$this->unhook_emoji_styles = remove_action( 'wp_print_styles', 'print_emoji_styles' );
 		$this->start_host_page(
-			static function () use ( $build_page, $routes_data ) {
+			static function () use ( $build_page, $routes_data ): void {
 				if ( $routes_data ) {
 					$GLOBALS[ 'jetpack_shell_test_' . str_replace( '-', '_', $build_page ) . '_routes_data' ] = array( array( 'path' => '/' ) );
 				}
@@ -680,7 +680,7 @@ class Admin_Shell_Test extends TestCase {
 	 */
 	public function test_setup_skips_guest_without_capability() {
 		$this->start_host_page(
-			static function () {
+			static function (): void {
 				$GLOBALS['jetpack_shell_test_guest_page_routes_data'] = array( array( 'path' => '/' ) );
 			},
 			'jetpack_shell_test_no_one_has_this'
@@ -707,7 +707,7 @@ class Admin_Shell_Test extends TestCase {
 		Admin_Menu::set_visibility_resolver( '__return_false' );
 		Admin_Menu::set_feature_activator( '__return_true' );
 		$this->start_host_page(
-			static function () {
+			static function (): void {
 				$GLOBALS['jetpack_shell_test_guest_page_routes_data'] = array( array( 'path' => '/' ) );
 			}
 		);
@@ -736,7 +736,7 @@ class Admin_Shell_Test extends TestCase {
 	 */
 	public function test_setup_sends_the_turned_off_tab_title() {
 		$this->start_host_page(
-			static function () {
+			static function (): void {
 				$GLOBALS['jetpack_shell_test_guest_page_routes_data'] = array( array( 'path' => '/' ) );
 			}
 		);
@@ -899,29 +899,29 @@ class Admin_Shell_Test extends TestCase {
 		wp_register_script( 'shell-test-other', 'https://example.com/other.js', array(), '1', true );
 		$this->add_action(
 			'admin_enqueue_scripts',
-			static function () {
+			static function (): void {
 				wp_enqueue_script( 'shell-test-other' );
 			}
 		);
 		$this->add_action(
 			'admin_print_scripts',
-			static function () {
+			static function (): void {
 				wp_enqueue_script( 'shell-test-late', 'https://example.com/late.js', array(), '1', false );
 				wp_enqueue_style( 'shell-test-late', 'https://example.com/late.css', array(), '1' );
 			}
 		);
 		$this->start_host_page(
-			function () {
+			function (): void {
 				$GLOBALS['jetpack_shell_test_guest_page_routes_data'] = array( array( 'path' => '/' ) );
 				$this->add_action(
 					'admin_enqueue_scripts',
-					static function () {
+					static function (): void {
 						wp_enqueue_script( 'shell-test-guest' );
 					}
 				);
 				$this->add_action(
 					'guest-page-wp-admin_init',
-					static function () {
+					static function (): void {
 						wp_register_script( 'shell-test-init', 'https://example.com/init.js', array(), '1', true );
 					}
 				);
@@ -956,22 +956,22 @@ class Admin_Shell_Test extends TestCase {
 		$this->unhook_emoji_styles = remove_action( 'wp_print_styles', 'print_emoji_styles' );
 		$seen                      = array( '', null );
 		$plan_checked              = false;
-		$plan_check                = static function () use ( &$plan_checked ) {
+		$plan_check                = static function () use ( &$plan_checked ): void {
 			$plan_checked = true;
 		};
 		$this->add_action(
 			'admin_menu',
-			static function () use ( $plan_check ) {
+			static function () use ( $plan_check ): void {
 				add_menu_page( 'Guest', 'Guest', 'manage_options', 'guest-page', '__return_null' );
 				add_action( 'current_screen', $plan_check );
 				echo 'menu-output';
 			}
 		);
 		$this->start_host_page(
-			function () use ( &$seen ) {
+			function () use ( &$seen ): void {
 				$this->add_action(
 					'admin_enqueue_scripts',
-					static function ( $hook_suffix ) use ( &$seen ) {
+					static function ( $hook_suffix ) use ( &$seen ): void {
 						$seen = array( menu_page_url( 'guest-page', false ), $hook_suffix );
 					}
 				);
@@ -1013,22 +1013,22 @@ class Admin_Shell_Test extends TestCase {
 		$this->unhook_emoji_styles = remove_action( 'wp_print_styles', 'print_emoji_styles' );
 		$this->add_action(
 			'admin_print_footer_scripts',
-			static function () {
+			static function (): void {
 				echo '<script>window.otherPluginFooter = 1;</script>';
 			}
 		);
 		$this->add_action(
 			'admin_print_scripts',
-			static function () {
+			static function (): void {
 				echo '<script>window.otherPluginHead = 1;</script>';
 			}
 		);
 		$this->add_action(
 			'admin_enqueue_scripts',
-			function () {
+			function (): void {
 				$this->add_action(
 					'admin_print_footer_scripts',
-					static function () {
+					static function (): void {
 						echo '<script>window.otherPluginLate = 1;</script>';
 					}
 				);
@@ -1058,16 +1058,16 @@ class Admin_Shell_Test extends TestCase {
 		wp_add_inline_script( 'shell-test-guest', 'window.guestAfter = 1;', 'after' );
 		$this->add_action(
 			'admin_print_scripts',
-			static function () {
+			static function (): void {
 				wp_add_inline_script( 'shell-test-guest', 'window.attachedOnPrint = 1;', 'before' );
 			},
 			1
 		);
 		$this->start_host_page(
-			function () {
+			function (): void {
 				$this->add_action(
 					'admin_print_footer_scripts',
-					static function () {
+					static function (): void {
 						echo '<script>window.guestFooter = 1;</script>';
 					}
 				);
@@ -1135,7 +1135,7 @@ class Admin_Shell_Test extends TestCase {
 		$this->unhook_emoji_styles = remove_action( 'wp_print_styles', 'print_emoji_styles' );
 		// Script_Data renders once per request.
 		$reset = \Closure::bind(
-			static function () {
+			static function (): void {
 				// @phan-suppress-next-line PhanAccessPropertyPrivate -- Bound to Script_Data's scope.
 				Script_Data::$did_render_script_data = false;
 			},
@@ -1161,7 +1161,7 @@ class Admin_Shell_Test extends TestCase {
 	 */
 	public function test_guest_assets_leaves_out_what_the_host_printed() {
 		$this->unhook_emoji_styles = remove_action( 'wp_print_styles', 'print_emoji_styles' );
-		$register                  = static function () {
+		$register                  = static function (): void {
 			wp_register_script( 'shell-test-shared', 'https://example.com/shared.js', array(), '1', true );
 			wp_add_inline_script( 'shell-test-shared', 'var sharedState = 1;', 'before' );
 			wp_add_inline_script( 'shell-test-shared', 'sharedSetup();' );
@@ -1173,7 +1173,7 @@ class Admin_Shell_Test extends TestCase {
 			wp_add_inline_script( 'shell-test-guest', 'sharedSetup();' );
 		};
 		$this->start_host_page(
-			static function () {
+			static function (): void {
 				$GLOBALS['jetpack_shell_test_guest_page_routes_data'] = array( array( 'path' => '/' ) );
 			},
 			'manage_options',
@@ -1198,7 +1198,7 @@ class Admin_Shell_Test extends TestCase {
 		$register();
 		$this->add_action(
 			'admin_print_scripts',
-			static function () {
+			static function (): void {
 				$data = apply_filters(
 					Admin_Shell::SCRIPT_DATA_FILTER,
 					array(
@@ -1291,7 +1291,7 @@ class Admin_Shell_Test extends TestCase {
 	 */
 	public function test_guest_assets_leaves_out_the_media_library() {
 		$this->unhook_emoji_styles = remove_action( 'wp_print_styles', 'print_emoji_styles' );
-		$load                      = function () {
+		$load                      = function (): void {
 			$this->add_action( 'admin_enqueue_scripts', 'wp_enqueue_media' );
 		};
 		$this->start_host_page( $load, 'manage_options', array(), array( 'media' => true ) );
@@ -1349,7 +1349,7 @@ class Admin_Shell_Test extends TestCase {
 					'init_modules' => array( '@jetpack/guest-init' ),
 					'capability'   => $capability,
 					'handles'      => $handles,
-					'load'         => static function () use ( $load ) {
+					'load'         => static function () use ( $load ): void {
 						jetpack_shell_test_load_build();
 						$load();
 					},

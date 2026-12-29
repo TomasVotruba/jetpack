@@ -92,7 +92,7 @@ class Hybrid_Product_Deactivate_Test extends TestCase {
 		wp_set_current_user( $user_id );
 
 		$this->pre_deactivate_calls    = array();
-		$this->pre_deactivate_listener = function ( $module ) {
+		$this->pre_deactivate_listener = function ( $module ): void {
 			if ( ! isset( $this->pre_deactivate_calls[ $module ] ) ) {
 				$this->pre_deactivate_calls[ $module ] = 0;
 			}

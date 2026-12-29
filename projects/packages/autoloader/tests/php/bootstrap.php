@@ -44,7 +44,7 @@ define( 'TEST_PLUGIN_DIR', Test_Plugin_Factory::create_test_plugin( false, Test_
 // Since we're going to be testing the generated autoloader files we need to
 // register an autoloader that can load them.
 spl_autoload_register(
-	function ( $class ) {
+	function ( $class ): void {
 		$namespace = 'Automattic\\Jetpack\\Autoloader\\jpCurrent\\';
 
 		// We're only going to autoload the test autoloader files.

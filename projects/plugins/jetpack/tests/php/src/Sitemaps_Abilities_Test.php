@@ -129,7 +129,7 @@ class Sitemaps_Abilities_Test extends WP_UnitTestCase {
 		// categories-init action (where `wp_register_ability_category()` is
 		// permitted) and guarded so a re-fire — or a build where core already
 		// registered it — does not trigger an "already registered" notice.
-		$ensure_site_category = static function () {
+		$ensure_site_category = static function (): void {
 			if ( ! wp_has_ability_category( 'site' ) ) {
 				wp_register_ability_category(
 					'site',

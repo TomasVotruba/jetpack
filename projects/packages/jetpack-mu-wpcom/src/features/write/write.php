@@ -179,7 +179,7 @@ function wpcom_write_get_editor_strings() {
  */
 add_action(
 	'init',
-	function () {
+	function (): void {
 		wp_register_script_module(
 			'wpcom-write/undo-history',
 			wpcom_write_asset_url( 'undo-history.js' ),
@@ -250,7 +250,7 @@ add_filter(
  */
 add_action(
 	'admin_menu',
-	function () {
+	function (): void {
 		add_submenu_page(
 			'', // Hidden — no parent menu.
 			__( 'Write', 'jetpack-mu-wpcom' ),
@@ -357,7 +357,7 @@ add_action( 'admin_init', 'wpcom_write_divert_prompt_to_block_editor' ); // @cod
  */
 add_action(
 	'admin_enqueue_scripts',
-	function () {
+	function (): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only page routing.
 		if ( ! isset( $_GET['page'] ) || 'write' !== $_GET['page'] ) {
 			return;

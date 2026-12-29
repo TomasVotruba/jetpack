@@ -308,7 +308,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 		$payloads = array();
 		add_action(
 			'jetpack_site_data_fetched',
-			function ( $payload ) use ( &$payloads ) {
+			function ( $payload ) use ( &$payloads ): void {
 				$payloads[] = $payload;
 			}
 		);
@@ -334,7 +334,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 
 		add_action(
 			'jetpack_site_data_fetched',
-			function ( $record ) {
+			function ( $record ): void {
 				$record['name'] = 'Mutated';
 			}
 		);
@@ -352,7 +352,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 		$fired = false;
 		add_action(
 			'jetpack_site_data_fetched',
-			function () use ( &$fired ) {
+			function () use ( &$fired ): void {
 				$fired = true;
 			}
 		);
@@ -396,7 +396,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 		$this->fake_http_response( 200, '{"ID":1234,"name":"Test site"}' );
 
 		$requests = $this->count_http_requests(
-			function () {
+			function (): void {
 				$first  = $this->manager->get_connected_site_data();
 				$second = $this->manager->get_connected_site_data();
 
@@ -417,7 +417,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 		$payloads = array();
 		add_action(
 			'jetpack_site_data_fetched',
-			function ( $payload ) use ( &$payloads ) {
+			function ( $payload ) use ( &$payloads ): void {
 				$payloads[] = $payload;
 			}
 		);
@@ -439,7 +439,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 		$this->fake_http_response( 200, '{"ID":1234,"name":"Test site"}' );
 
 		$requests = $this->count_http_requests(
-			function () {
+			function (): void {
 				$this->manager->get_connected_site_data();
 
 				Manager::delete_cached_site_data();
@@ -458,7 +458,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 		$this->fake_http_response( 500, '{"error":"unavailable"}' );
 
 		$requests = $this->count_http_requests(
-			function () {
+			function (): void {
 				$first  = $this->manager->get_connected_site_data();
 				$second = $this->manager->get_connected_site_data();
 
@@ -479,7 +479,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 		$_COOKIE['store_sandbox'] = 'sandbox.example.com';
 
 		$requests = $this->count_http_requests(
-			function () {
+			function (): void {
 				$first  = $this->manager->get_connected_site_data();
 				$second = $this->manager->get_connected_site_data();
 
@@ -501,7 +501,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 		$_COOKIE['store_sandbox'] = array( 'sandbox.example.com' );
 
 		$requests = $this->count_http_requests(
-			function () {
+			function (): void {
 				$first  = $this->manager->get_connected_site_data();
 				$second = $this->manager->get_connected_site_data();
 
@@ -535,7 +535,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 		);
 
 		$requests = $this->count_http_requests(
-			function () {
+			function (): void {
 				$first  = $this->manager->get_connected_site_data();
 				$second = $this->manager->get_connected_site_data();
 
@@ -585,7 +585,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 		$this->sign_request_as_wpcom();
 
 		$requests = $this->count_http_requests(
-			function () {
+			function (): void {
 				$this->assertSame( 'After purchase', $this->manager->get_connected_site_data()->name );
 			}
 		);
@@ -629,7 +629,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 		$fired = false;
 		add_action(
 			'jetpack_site_data_fetched',
-			function () use ( &$fired ) {
+			function () use ( &$fired ): void {
 				$fired = true;
 			}
 		);
@@ -765,7 +765,7 @@ class Site_Data_Endpoint_Test extends BaseTestCase {
 		$payloads = array();
 		add_action(
 			'jetpack_site_data_fetched',
-			function ( $record ) use ( &$payloads ) {
+			function ( $record ) use ( &$payloads ): void {
 				$payloads[] = $record;
 			}
 		);

@@ -142,7 +142,7 @@ class Analytics_Dashboard_Test extends BaseTestCase {
 		add_filter( 'doing_it_wrong_trigger_error', '__return_false' );
 		add_action(
 			'doing_it_wrong_run',
-			function ( $function_name ) use ( &$notices ) {
+			function ( $function_name ) use ( &$notices ): void {
 				$notices[] = $function_name;
 			}
 		);

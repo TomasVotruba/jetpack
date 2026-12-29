@@ -164,20 +164,20 @@ class Sharing_Abilities_Test extends Jetpack_REST_TestCase {
 	public static function provide_settings_stored_in_another_form() {
 		return array(
 			'Likes saved as text'                => array(
-				function ( $test ) {
+				function ( $test ): void {
 					$test->connect_site( array( 'likes' ) );
 					update_option( 'disabled_likes', '0' );
 				},
 				array( 'likes_enabled' => true ),
 			),
 			'default label saved as text'        => array(
-				function () {
+				function (): void {
 					Sharing_Abilities::get_settings();
 				},
 				array( 'sharing_label' => 'Share this:' ),
 			),
 			'lists with gaps in their keys'      => array(
-				function () {
+				function (): void {
 					update_option(
 						'sharing-services',
 						array(
@@ -195,7 +195,7 @@ class Sharing_Abilities_Test extends Jetpack_REST_TestCase {
 				),
 			),
 			'placements with gaps in their keys' => array(
-				function () {
+				function (): void {
 					self::store_show(
 						array(
 							0 => 'post',
@@ -206,7 +206,7 @@ class Sharing_Abilities_Test extends Jetpack_REST_TestCase {
 				array( 'show' => array( 'post', 'page' ) ),
 			),
 			'placement saved as an old keyword'  => array(
-				function () {
+				function (): void {
 					self::store_show( 'posts' );
 				},
 				array( 'show' => array( 'post', 'page' ) ),

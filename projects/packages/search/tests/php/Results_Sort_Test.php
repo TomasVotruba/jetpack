@@ -80,7 +80,7 @@ class Results_Sort_Test extends TestCase {
 	 */
 	public function test_normalize_default_sort_accepts_product_key_when_woocommerce_active() {
 		$this->withWooCommerceActive(
-			function () {
+			function (): void {
 				foreach ( array( 'rating_desc', 'price_asc', 'price_desc' ) as $key ) {
 					$this->assertSame(
 						$key,
@@ -119,7 +119,7 @@ class Results_Sort_Test extends TestCase {
 	 */
 	public function test_get_all_option_keys_includes_product_keys_when_woocommerce_active() {
 		$this->withWooCommerceActive(
-			function () {
+			function (): void {
 				$this->assertSame(
 					array( 'relevance', 'newest', 'oldest', 'rating_desc', 'price_asc', 'price_desc' ),
 					Results_Sort::get_all_option_keys()
@@ -154,7 +154,7 @@ class Results_Sort_Test extends TestCase {
 	 */
 	public function test_resolve_available_options_keeps_product_keys_when_woocommerce_active() {
 		$this->withWooCommerceActive(
-			function () {
+			function (): void {
 				$this->assertSame(
 					array( 'relevance', 'newest', 'rating_desc', 'price_asc' ),
 					Results_Sort::resolve_available_options(

@@ -5,7 +5,7 @@
 
 add_action(
 	'widgets_init',
-	function () {
+	function (): void {
 		unregister_widget( 'WP_Widget_Recent_Comments' );
 
 		register_widget( 'WPCOM_Widget_Recent_Comments' );

@@ -350,7 +350,7 @@ class Holiday_Snow {
 			add_settings_field(
 				$option_name,
 				esc_attr( $option_config['label'] ),
-				function () use ( $option_name, $option_config ) {
+				function () use ( $option_name, $option_config ): void {
 					$value = get_option( $option_name, $option_config['default'] );
 					if ( 'boolean' === $option_config['type'] ) {
 						printf(

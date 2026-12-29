@@ -399,7 +399,7 @@ class Module_Control_Test extends Search_TestCase {
 		add_filter( 'jetpack_options', array( $this, 'return_active_modules_array_without_search' ), 10, 2 );
 
 		$fired = 0;
-		$cb    = function ( $name ) use ( &$fired ) {
+		$cb    = function ( $name ) use ( &$fired ): void {
 			if ( Module_Control::SEARCH_MODULE_EXPERIENCE_OPTION_KEY === $name ) {
 				++$fired;
 			}

@@ -42,7 +42,7 @@ class Cookie_Consent_Log_Versions_Test extends TestCase {
 		add_filter( 'doing_it_wrong_trigger_error', '__return_false' );
 		add_action(
 			'doing_it_wrong_run',
-			function ( $function_name ) {
+			function ( $function_name ): void {
 				$this->doing_it_wrong[] = $function_name;
 			}
 		);

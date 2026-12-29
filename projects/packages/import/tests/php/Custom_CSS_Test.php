@@ -30,7 +30,7 @@ class Custom_CSS_Test extends BaseTestCase {
 		$wp_rest_server = new \WP_REST_Server();
 		add_action(
 			'rest_api_init',
-			static function () {
+			static function (): void {
 				( new Custom_CSS() )->register_routes();
 			}
 		);

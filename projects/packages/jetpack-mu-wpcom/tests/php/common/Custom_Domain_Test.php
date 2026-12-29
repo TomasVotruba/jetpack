@@ -32,7 +32,7 @@ class Custom_Domain_Test extends \WorDBless\BaseTestCase {
 		parent::set_up();
 		add_filter(
 			'pre_http_request',
-			function ( $preempt, $args, $url ) {
+			function ( $preempt, $args, $url ): void {
 				$this->fail( "Unexpected HTTP request to $url" );
 			},
 			10,

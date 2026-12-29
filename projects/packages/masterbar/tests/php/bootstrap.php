@@ -20,11 +20,11 @@ if ( ! $jetpack_patchwork_cache ) {
 	$jetpack_patchwork_cache = realpath( $jetpack_patchwork_cache );
 	putenv( "JETPACK_MASTERBAR_PATCHWORK_CACHE=$jetpack_patchwork_cache" );
 	register_shutdown_function(
-		static function () use ( $jetpack_patchwork_cache ) {
+		static function () use ( $jetpack_patchwork_cache ): void {
 			// We may not be the last shutdown function, as PHP runs them in order and this was registered very early.
 			// To be more likely to run last, we can register another shutdown function from within the first.
 			register_shutdown_function(
-				static function () use ( $jetpack_patchwork_cache ) {
+				static function () use ( $jetpack_patchwork_cache ): void {
 					foreach ( glob( $jetpack_patchwork_cache . '/*' ) as $file ) {
 						unlink( $file );
 					}

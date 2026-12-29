@@ -39,7 +39,7 @@ class WPCOM_Proxy_Test extends BaseTestCase {
 		parent::set_up();
 		global $wp_rest_server;
 		$wp_rest_server = new WP_REST_Server();
-		$register       = static function () {
+		$register       = static function (): void {
 			WPCOM_Proxy::register_route( 'wpcom/v2', 'memberships/coupons', 'GET', array( 'type' => array( 'sanitize_callback' => 'sanitize_key' ) ) );
 			WPCOM_Proxy::register_route( 'wpcom/v2', 'memberships/coupon/(?P<id>\d+)', 'DELETE', array( 'cancel_subscriptions' => array( 'type' => 'boolean' ) ) );
 			WPCOM_Proxy::register_route( 'rest/v1.1', 'wordads/settings', 'POST', array( 'paypal' => array( 'sanitize_callback' => 'sanitize_email' ) ) );

@@ -163,7 +163,7 @@ class Post_Access_Test extends StatsBaseTestCase {
 		$post_id = $this->post_for( 'subscriber', 'private' );
 		array_walk_recursive(
 			$query,
-			static function ( &$value ) use ( $post_id ) {
+			static function ( &$value ) use ( $post_id ): void {
 				$value = sprintf( $value, $post_id );
 			}
 		);

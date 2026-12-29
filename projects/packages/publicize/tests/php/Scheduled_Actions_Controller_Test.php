@@ -190,7 +190,7 @@ class Scheduled_Actions_Controller_Test extends TestCase {
 
 		add_filter( 'pre_http_request', $callback );
 
-		return function () use ( $callback ) {
+		return function () use ( $callback ): void {
 			remove_filter( 'pre_http_request', $callback );
 		};
 	}

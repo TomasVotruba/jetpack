@@ -112,7 +112,7 @@ class Modules_Helper {
 
 add_action(
 	'plugins_loaded',
-	function () {
+	function (): void {
 		new Modules_Helper();
 	},
 	1000

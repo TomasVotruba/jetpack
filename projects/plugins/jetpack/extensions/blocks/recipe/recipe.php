@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action(
 	'init',
-	function () {
+	function (): void {
 		Blocks::jetpack_register_block(
 			__DIR__,
 			array(

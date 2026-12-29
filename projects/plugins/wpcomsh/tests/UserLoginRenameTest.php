@@ -188,7 +188,7 @@ class UserLoginRenameTest extends WP_UnitTestCase {
 
 		add_action(
 			'wpcomsh_user_login_renamed',
-			function ( $id, $old, $new ) use ( &$fired ) {
+			function ( $id, $old, $new ) use ( &$fired ): void {
 				$fired[] = array( $id, $old, $new );
 			},
 			10,

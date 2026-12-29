@@ -1286,7 +1286,7 @@ class Connection_Health_Tests_Test extends TestCase {
 		$fired = false;
 		add_action(
 			'jetpack_connection_tests_loaded',
-			function () use ( &$fired ) {
+			function () use ( &$fired ): void {
 				$fired = true;
 			}
 		);

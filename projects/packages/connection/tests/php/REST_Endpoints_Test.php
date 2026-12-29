@@ -360,7 +360,7 @@ class REST_Endpoints_Test extends TestCase {
 
 		array_walk(
 			$plugins,
-			function ( $plugin ) {
+			function ( $plugin ): void {
 				( new Connection_Plugin( $plugin['slug'] ) )->add( $plugin['name'] );
 			}
 		);
@@ -704,7 +704,7 @@ class REST_Endpoints_Test extends TestCase {
 
 		$users            = array();
 		$site_disconnects = 0;
-		$record_unlink    = static function ( $user_id ) use ( &$users ) {
+		$record_unlink    = static function ( $user_id ) use ( &$users ): void {
 			$users[] = $user_id;
 		};
 		$record_site      = static function ( $check ) use ( &$site_disconnects ) {
@@ -948,7 +948,7 @@ class REST_Endpoints_Test extends TestCase {
 
 		$action_hook_id    = null;
 		$action_hook_token = null;
-		$action_hook       = function ( $user_id, $user_token ) use ( &$action_hook_id, &$action_hook_token ) {
+		$action_hook       = function ( $user_id, $user_token ) use ( &$action_hook_id, &$action_hook_token ): void {
 			$action_hook_id    = $user_id;
 			$action_hook_token = $user_token;
 		};
@@ -2773,7 +2773,7 @@ class REST_Endpoints_Test extends TestCase {
 		// Remove all default health tests so pass() returns true deterministically.
 		add_action(
 			'jetpack_connection_tests_loaded',
-			function ( $cxntests ) {
+			function ( $cxntests ): void {
 				$reflection = new \ReflectionClass( $cxntests );
 				$prop       = $reflection->getProperty( 'tests' );
 				// @todo Remove this call once we no longer need to support PHP <8.1.

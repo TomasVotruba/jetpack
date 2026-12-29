@@ -77,7 +77,7 @@ add_filter(
  */
 add_action(
 	'init',
-	function () {
+	function (): void {
 		if ( ! ( new Modules() )->is_active( 'publicize' ) ) {
 			add_post_type_support( 'post', 'publicize' );
 		}

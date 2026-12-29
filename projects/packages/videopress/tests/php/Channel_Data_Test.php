@@ -268,7 +268,7 @@ class Channel_Data_Test extends BaseTestCase {
 
 	public function test_members_and_visitors_do_not_share_cached_search_results() {
 		$visitor = Channel_Data::cache_key( 'videos', 'acquisition' );
-		$user    = function ( $login, $role ) {
+		$user    = function ( $login, $role ): void {
 			wp_set_current_user(
 				wp_insert_user(
 					array(

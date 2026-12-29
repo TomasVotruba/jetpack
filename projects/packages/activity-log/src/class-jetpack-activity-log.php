@@ -444,7 +444,7 @@ class Jetpack_Activity_Log {
 			WP_Build_Screen_Id::load_with_alias(
 				array( __CLASS__, 'alias_screen_id_for_wp_build' ),
 				array( __CLASS__, 'restore_screen_id_after_wp_build' ),
-				function () {
+				function (): void {
 					self::load_wp_build();
 				}
 			);

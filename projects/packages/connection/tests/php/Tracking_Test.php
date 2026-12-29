@@ -427,7 +427,7 @@ class Tracking_Test extends TestCase {
 			}
 		);
 		Monkey\Functions\when( 'update_user_meta' )->alias(
-			function ( $user_id, $key, $value ) use ( &$saved ) {
+			function ( $user_id, $key, $value ) use ( &$saved ): void {
 				$saved = $value;
 			}
 		);

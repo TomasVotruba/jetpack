@@ -335,7 +335,7 @@ class Social_Admin_Page {
 			\Automattic\Jetpack\WP_Build_Polyfills\WP_Build_Screen_Id::load_with_alias(
 				array( __CLASS__, 'alias_screen_id_for_wp_build' ),
 				array( __CLASS__, 'restore_screen_id_after_wp_build' ),
-				function () {
+				function (): void {
 					self::load_wp_build();
 				}
 			);

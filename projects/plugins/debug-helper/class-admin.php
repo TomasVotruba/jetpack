@@ -100,7 +100,7 @@ class Admin {
 
 add_action(
 	'plugins_loaded',
-	function () {
+	function (): void {
 		new Admin();
 	}
 );

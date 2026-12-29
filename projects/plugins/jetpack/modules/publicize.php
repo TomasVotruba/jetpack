@@ -49,7 +49,7 @@ class Jetpack_Publicize {
 			 */
 			add_action(
 				'save_post',
-				function () {
+				function (): void {
 					$publicize_options = get_option( 'jetpack_publicize_options', array() );
 
 					/**

@@ -36,7 +36,7 @@ class Environment_Change_Detector_Test extends BaseTestCase {
 
 		add_action(
 			'jetpack_boost_environment_changed',
-			function ( $is_major_change, $change_type ) {
+			function ( $is_major_change, $change_type ): void {
 				$this->change_type = $change_type;
 			},
 			10,

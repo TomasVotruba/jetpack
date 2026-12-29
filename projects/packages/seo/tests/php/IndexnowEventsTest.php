@@ -71,7 +71,7 @@ class IndexnowEventsTest extends SeoTestCase {
 			add_post_meta( $id, '_wp_page_template', 'default' );
 		}
 		$filter = 'pre_option_' . Indexnow_Client::ENABLED_OPTION;
-		$fail   = function () {
+		$fail   = function (): void {
 			$this->fail( 'Unrelated metadata must not read IndexNow settings.' );
 		};
 		add_filter( $filter, $fail );
@@ -91,10 +91,10 @@ class IndexnowEventsTest extends SeoTestCase {
 	public function test_unsupported_content_does_not_read_settings_or_cancel_work() {
 		register_post_type( 'seo_ignored', array( 'public' => true ) );
 		$cancelled = array();
-		$capture   = static function ( $id ) use ( &$cancelled ) {
+		$capture   = static function ( $id ) use ( &$cancelled ): void {
 			$cancelled[] = $id;
 		};
-		$fail      = function () {
+		$fail      = function (): void {
 			$this->fail( 'Unsupported content must not read IndexNow settings.' );
 		};
 		add_action( 'jetpack_seo_indexnow_post_restricted', $capture );
@@ -524,7 +524,7 @@ class IndexnowEventsTest extends SeoTestCase {
 		}
 		$last      = end( $ids );
 		$cancelled = array();
-		$capture   = static function ( $id ) use ( &$cancelled ) {
+		$capture   = static function ( $id ) use ( &$cancelled ): void {
 			$cancelled[] = $id;
 		};
 		add_action( 'jetpack_seo_indexnow_post_restricted', $capture );
@@ -580,7 +580,7 @@ class IndexnowEventsTest extends SeoTestCase {
 		);
 		$this->candidates = array();
 		$cancelled        = array();
-		$capture          = static function ( $post_id ) use ( &$cancelled ) {
+		$capture          = static function ( $post_id ) use ( &$cancelled ): void {
 			$cancelled[] = $post_id;
 		};
 		add_action( 'jetpack_seo_indexnow_post_restricted', $capture );
@@ -646,7 +646,7 @@ class IndexnowEventsTest extends SeoTestCase {
 			)
 		);
 		$cancelled = array();
-		$capture   = static function ( $post_id ) use ( &$cancelled ) {
+		$capture   = static function ( $post_id ) use ( &$cancelled ): void {
 			$cancelled[] = $post_id;
 		};
 		add_action( 'jetpack_seo_indexnow_post_restricted', $capture );

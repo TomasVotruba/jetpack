@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Wrap in a function to avoid leaking all the variables we create to subsequent runs.
-( function ( $plugin ) {
+( function ( $plugin ): void {
 	$updates = Utils::plugins_needing_update( true );
 	if ( $plugin ) {
 		$updates = array_intersect_key(

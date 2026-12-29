@@ -103,7 +103,7 @@ class ScriptDataTest extends TestCase {
 
 		$add_inline_args = array( null, '', null );
 		Functions\when( 'wp_add_inline_script' )->alias(
-			function ( $handle, $data, $position ) use ( &$add_inline_args ) {
+			function ( $handle, $data, $position ) use ( &$add_inline_args ): void {
 				$add_inline_args = array( $handle, $data, $position );
 			}
 		);
@@ -139,7 +139,7 @@ class ScriptDataTest extends TestCase {
 
 		$add_inline_args = array( null, '', null );
 		Functions\when( 'wp_add_inline_script' )->alias(
-			function ( $handle, $data, $position ) use ( &$add_inline_args ) {
+			function ( $handle, $data, $position ) use ( &$add_inline_args ): void {
 				$add_inline_args = array( $handle, $data, $position );
 			}
 		);
@@ -175,7 +175,7 @@ class ScriptDataTest extends TestCase {
 
 		$add_inline_args = array( null, '', null );
 		Functions\when( 'wp_add_inline_script' )->alias(
-			function ( $handle, $data, $position ) use ( &$add_inline_args ) {
+			function ( $handle, $data, $position ) use ( &$add_inline_args ): void {
 				$add_inline_args = array( $handle, $data, $position );
 			}
 		);
@@ -230,7 +230,7 @@ class ScriptDataTest extends TestCase {
 
 		$add_inline_args = array( null, '', null );
 		Functions\when( 'wp_add_inline_script' )->alias(
-			function ( $handle, $data, $position ) use ( &$add_inline_args ) {
+			function ( $handle, $data, $position ) use ( &$add_inline_args ): void {
 				$add_inline_args = array( $handle, $data, $position );
 			}
 		);
@@ -280,7 +280,7 @@ class ScriptDataTest extends TestCase {
 
 		$add_inline_args = array( null, '', null );
 		Functions\when( 'wp_add_inline_script' )->alias(
-			function ( $handle, $data, $position ) use ( &$add_inline_args ) {
+			function ( $handle, $data, $position ) use ( &$add_inline_args ): void {
 				$add_inline_args = array( $handle, $data, $position );
 			}
 		);
@@ -314,7 +314,7 @@ class ScriptDataTest extends TestCase {
 
 		$add_inline_args = array( null, '', null );
 		Functions\when( 'wp_add_inline_script' )->alias(
-			function ( $handle, $data, $position ) use ( &$add_inline_args ) {
+			function ( $handle, $data, $position ) use ( &$add_inline_args ): void {
 				$add_inline_args = array( $handle, $data, $position );
 			}
 		);

@@ -79,7 +79,7 @@ function load_assets( $attr, $content ) {
  */
 add_action(
 	'jetpack_register_gutenberg_extensions',
-	function () {
+	function (): void {
 		if ( \Jetpack_AI_Settings::is_ai_enabled() ) {
 			// The usage meter reports on every AI feature, so it follows the
 			// master switch alone.
@@ -125,7 +125,7 @@ add_action(
  */
 add_action(
 	'jetpack_register_gutenberg_extensions',
-	function () {
+	function (): void {
 		if ( \Jetpack_AI_Settings::is_ai_enabled() &&
 			apply_filters( 'list_to_table_transform_enabled', false )
 		) {
@@ -139,7 +139,7 @@ add_action(
  */
 add_action(
 	'jetpack_register_gutenberg_extensions',
-	function () {
+	function (): void {
 		if ( \Jetpack_AI_Settings::is_ai_enabled() &&
 			apply_filters( 'ai_response_feedback_enabled', true )
 		) {

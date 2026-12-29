@@ -309,7 +309,7 @@ class LCP_Storage_Test extends BaseTestCase {
 				? array( (object) array( 'option_value' => maybe_serialize( $database ) ) )
 				: $results;
 		};
-		$overlap  = static function () use ( $change, &$database ) {
+		$overlap  = static function () use ( $change, &$database ): void {
 			$database = $change( $database );
 		};
 		$options  = \WorDBless\Options::init();

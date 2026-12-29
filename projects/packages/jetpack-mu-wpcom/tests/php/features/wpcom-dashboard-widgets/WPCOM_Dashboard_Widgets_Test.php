@@ -63,7 +63,7 @@ class WPCOM_Dashboard_Widgets_Test extends \WorDBless\BaseTestCase {
 	public function test_a_launched_site_without_a_custom_domain_gets_the_upsell_without_any_remote_request() {
 		add_filter(
 			'pre_http_request',
-			function ( $preempt, $args, $url ) {
+			function ( $preempt, $args, $url ): void {
 				$this->fail( "Unexpected HTTP request to $url" );
 			},
 			10,

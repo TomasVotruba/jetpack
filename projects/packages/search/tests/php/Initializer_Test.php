@@ -34,7 +34,7 @@ class Initializer_Test extends Search_TestCase {
 		$abort_reasons = array();
 		add_action(
 			'jetpack_search_abort',
-			function ( $reason ) use ( &$abort_reasons ) {
+			function ( $reason ) use ( &$abort_reasons ): void {
 				$abort_reasons[] = $reason;
 			}
 		);
@@ -54,7 +54,7 @@ class Initializer_Test extends Search_TestCase {
 		$reasons = array();
 		add_action(
 			'jetpack_search_abort',
-			function ( $reason ) use ( &$reasons ) {
+			function ( $reason ) use ( &$reasons ): void {
 				$reasons[] = $reason;
 			}
 		);

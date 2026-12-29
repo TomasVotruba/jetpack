@@ -25,7 +25,7 @@ add_filter( 'jetpack_sync_sender_should_load', '__return_false' );
 
 register_activation_hook(
 	__FILE__,
-	function () {
+	function (): void {
 		$admins = get_users(
 			array(
 				'role'    => 'administrator',
@@ -48,7 +48,7 @@ register_activation_hook(
 
 register_deactivation_hook(
 	__FILE__,
-	function () {
+	function (): void {
 		Jetpack_Options::delete_option( array( 'id', 'blog_token', 'user_tokens', 'master_user' ) );
 		delete_option( 'e2e_admin_shell_off' );
 	}
@@ -83,7 +83,7 @@ const E2E_ADMIN_SHELL_GUEST_WRITES = 'e2e_admin_shell_guest_writes_';
 // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Compared only; the shell checks the nonce.
 if ( wp_doing_ajax() && isset( $_GET['action'] ) && 'jetpack_admin_shell_guest' === wp_unslash( $_GET['action'] ) ) {
 	$e2e_admin_shell_writes = array();
-	$e2e_admin_shell_log    = static function ( $key ) use ( &$e2e_admin_shell_writes ) {
+	$e2e_admin_shell_log    = static function ( $key ) use ( &$e2e_admin_shell_writes ): void {
 		// Transients are caches that expire on their own; `cron` is rescheduled by whichever request spawns cron.
 		if ( ! preg_match( '/^option:(_site)?_transient_/', $key ) && 'option:cron' !== $key ) {
 			$e2e_admin_shell_writes[] = $key;
@@ -92,7 +92,7 @@ if ( wp_doing_ajax() && isset( $_GET['action'] ) && 'jetpack_admin_shell_guest' 
 	foreach ( array( 'added_option', 'updated_option', 'deleted_option' ) as $e2e_admin_shell_hook ) {
 		add_action(
 			$e2e_admin_shell_hook,
-			static function ( $option ) use ( $e2e_admin_shell_log ) {
+			static function ( $option ) use ( $e2e_admin_shell_log ): void {
 				$e2e_admin_shell_log( "option:$option" );
 			}
 		);
@@ -100,7 +100,7 @@ if ( wp_doing_ajax() && isset( $_GET['action'] ) && 'jetpack_admin_shell_guest' 
 	foreach ( array( 'added_user_meta', 'updated_user_meta', 'deleted_user_meta' ) as $e2e_admin_shell_hook ) {
 		add_action(
 			$e2e_admin_shell_hook,
-			static function ( $meta_id, $user_id, $meta_key ) use ( $e2e_admin_shell_log ) {
+			static function ( $meta_id, $user_id, $meta_key ) use ( $e2e_admin_shell_log ): void {
 				$e2e_admin_shell_log( "user_meta:$meta_key" );
 			},
 			10,
@@ -109,7 +109,7 @@ if ( wp_doing_ajax() && isset( $_GET['action'] ) && 'jetpack_admin_shell_guest' 
 	}
 	add_action(
 		'shutdown',
-		static function () use ( &$e2e_admin_shell_writes ) {
+		static function () use ( &$e2e_admin_shell_writes ): void {
 			if ( ! $e2e_admin_shell_writes ) {
 				return;
 			}
@@ -135,7 +135,7 @@ if ( wp_doing_ajax() && isset( $_GET['action'] ) && 'jetpack_admin_shell_guest' 
  */
 add_action(
 	'wp_ajax_e2e_admin_shell_guest_writes',
-	static function () {
+	static function (): void {
 		global $wpdb;
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( null, 403, JSON_UNESCAPED_SLASHES );

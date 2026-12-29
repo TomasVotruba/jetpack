@@ -207,7 +207,7 @@ add_filter( 'pre_option_wpcom_admin_interface', 'wpcom_admin_interface_pre_get_o
 
 add_action(
 	'admin_menu',
-	function () {
+	function (): void {
 		remove_filter( 'pre_option_wpcom_admin_interface', 'wpcom_admin_interface_pre_get_option' );
 	},
 	PHP_INT_MIN
@@ -215,7 +215,7 @@ add_action(
 
 add_action(
 	'admin_menu',
-	function () {
+	function (): void {
 		add_filter( 'pre_option_wpcom_admin_interface', 'wpcom_admin_interface_pre_get_option', 10 );
 	},
 	PHP_INT_MAX

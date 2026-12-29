@@ -106,7 +106,7 @@ class Initializer_Wp_Build_Test extends BaseTestCase {
 		$id_before = null;
 		add_action(
 			'admin_enqueue_scripts',
-			static function () use ( &$id_before ) {
+			static function () use ( &$id_before ): void {
 				$id_before = get_current_screen()->id;
 			}
 		);
@@ -116,7 +116,7 @@ class Initializer_Wp_Build_Test extends BaseTestCase {
 		$id_after = null;
 		add_action(
 			'admin_enqueue_scripts',
-			static function () use ( &$id_after ) {
+			static function () use ( &$id_after ): void {
 				$id_after = get_current_screen()->id;
 			}
 		);

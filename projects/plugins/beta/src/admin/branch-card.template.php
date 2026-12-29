@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Wrap in a function to avoid leaking all the variables we create to subsequent runs.
-( function ( $plugin, $branch, $active_branch ) {
+( function ( $plugin, $branch, $active_branch ): void {
 	$slug      = 'dev' === $branch->which ? $plugin->dev_plugin_slug() : $plugin->plugin_slug();
 	$classes   = array( 'dops-foldable-card', 'has-expanded-summary', 'dops-card', 'branch-card' );
 	$data_attr = '';

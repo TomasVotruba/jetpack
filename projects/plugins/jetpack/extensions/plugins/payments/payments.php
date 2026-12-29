@@ -33,7 +33,7 @@ add_filter(
 // Set the feature availability, depending on the site plan.
 add_action(
 	'jetpack_register_gutenberg_extensions',
-	function () {
+	function (): void {
 		Jetpack_Gutenberg::set_availability_for_plan( FEATURE_NAME );
 	}
 );

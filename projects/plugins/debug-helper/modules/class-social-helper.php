@@ -715,7 +715,7 @@ class Social_Helper {
 
 add_action(
 	'plugins_loaded',
-	function () {
+	function (): void {
 		new Social_Helper();
 	},
 	1000

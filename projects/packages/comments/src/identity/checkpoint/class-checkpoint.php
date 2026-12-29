@@ -286,7 +286,7 @@ class Checkpoint {
 			// Core fires this only once the submitted comment saves, so the passport lapses after LIFETIME without one.
 			add_action(
 				'set_comment_cookies',
-				static function ( $comment ) use ( $identity ) {
+				static function ( $comment ) use ( $identity ): void {
 					if ( $comment instanceof \WP_Comment && ! in_array( $comment->comment_approved, array( 'spam', 'trash' ), true ) ) {
 						Passport::issue( $identity );
 					}

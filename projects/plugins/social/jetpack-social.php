@@ -70,7 +70,7 @@ if ( is_readable( $jetpack_autoloader ) ) {
 
 	add_action(
 		'admin_notices',
-		function () {
+		function (): void {
 			if ( get_current_screen()->id !== 'plugins' ) {
 				return;
 			}

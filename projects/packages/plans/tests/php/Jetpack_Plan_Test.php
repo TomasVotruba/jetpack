@@ -400,7 +400,7 @@ class Jetpack_Plan_Test extends TestCase {
 		$deleted = array();
 		add_action(
 			'delete_option',
-			function ( $option ) use ( &$deleted ) {
+			function ( $option ) use ( &$deleted ): void {
 				$deleted[] = $option;
 			}
 		);

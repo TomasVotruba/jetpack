@@ -325,13 +325,13 @@ class Stats_Abilities_Test extends StatsBaseTestCase {
 	public function test_register_abilities_registers_every_slug_with_auto_injected_category(): void {
 		$this->with_simulated_action(
 			'wp_abilities_api_categories_init',
-			static function () {
+			static function (): void {
 				Stats_Abilities::register_category();
 			}
 		);
 		$this->with_simulated_action(
 			'wp_abilities_api_init',
-			static function () {
+			static function (): void {
 				Stats_Abilities::register_abilities();
 			}
 		);
@@ -357,13 +357,13 @@ class Stats_Abilities_Test extends StatsBaseTestCase {
 
 		$this->with_simulated_action(
 			'wp_abilities_api_categories_init',
-			static function () {
+			static function (): void {
 				Stats_Abilities::register_category();
 			}
 		);
 		$this->with_simulated_action(
 			'wp_abilities_api_init',
-			static function () {
+			static function (): void {
 				Stats_Abilities::register_abilities();
 			}
 		);

@@ -114,7 +114,7 @@ class Widget_Type_Registry_Test extends BaseTestCase {
 		add_filter( 'doing_it_wrong_trigger_error', '__return_false' );
 		add_action(
 			'doing_it_wrong_run',
-			function ( $function_name ) {
+			function ( $function_name ): void {
 				$this->doing_it_wrong[] = $function_name;
 			}
 		);
@@ -153,7 +153,7 @@ class Widget_Type_Registry_Test extends BaseTestCase {
 		$calls = array();
 
 		$this->on_registry_hydration(
-			static function ( $registry ) use ( &$calls ) {
+			static function ( $registry ) use ( &$calls ): void {
 				$calls[] = $registry;
 				$registry->get_all_registered();
 				register_widget_type( 'plugin/widget', array( 'render_module' => 'plugin/render' ) );
@@ -173,7 +173,7 @@ class Widget_Type_Registry_Test extends BaseTestCase {
 	 */
 	public function test_widget_type_registered_on_the_action_reaches_both_readers() {
 		$this->on_registry_hydration(
-			static function () {
+			static function (): void {
 				register_widget_type(
 					'plugin/widget',
 					array(

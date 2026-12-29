@@ -92,7 +92,7 @@ class Dashboard_Wp_Build_Test extends Search_TestCase {
 		$id_before = null;
 		add_action(
 			'admin_enqueue_scripts',
-			static function () use ( &$id_before ) {
+			static function () use ( &$id_before ): void {
 				$id_before = get_current_screen()->id;
 			}
 		);
@@ -102,7 +102,7 @@ class Dashboard_Wp_Build_Test extends Search_TestCase {
 		$id_after = null;
 		add_action(
 			'admin_enqueue_scripts',
-			static function () use ( &$id_after ) {
+			static function () use ( &$id_after ): void {
 				$id_after = get_current_screen()->id;
 			}
 		);

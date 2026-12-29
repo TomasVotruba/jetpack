@@ -203,7 +203,7 @@ class Akismet_Admin_Chrome_Test extends WP_UnitTestCase {
 	 */
 	private function render_wrap_ui() {
 		return $this->render(
-			static function () {
+			static function (): void {
 				Jetpack_Admin_Page::wrap_ui( '__return_empty_string' );
 			}
 		);
@@ -254,7 +254,7 @@ class Akismet_Admin_Chrome_Test extends WP_UnitTestCase {
 
 		$render_footer = function () {
 			$markup = $this->render(
-				static function () {
+				static function (): void {
 					Jetpack_Admin_Page::wrap_ui( '__return_empty_string' );
 				}
 			);
@@ -281,7 +281,7 @@ class Akismet_Admin_Chrome_Test extends WP_UnitTestCase {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => $role ) ) );
 
 		$markup = $this->render(
-			static function () {
+			static function (): void {
 				Jetpack_Admin_Page::wrap_ui( '__return_empty_string' );
 			}
 		);
@@ -309,7 +309,7 @@ class Akismet_Admin_Chrome_Test extends WP_UnitTestCase {
 		$_GET['page']    = 'jetpack_modules';
 		$render_masthead = function () {
 			$markup = $this->render(
-				static function () {
+				static function (): void {
 					Jetpack_Admin_Page::wrap_ui( '__return_empty_string' );
 				}
 			);

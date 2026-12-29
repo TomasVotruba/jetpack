@@ -48,7 +48,7 @@ class AI_Assistant_Banner_Visibility_Test extends \WorDBless\BaseTestCase {
 		delete_option( 'jetpack_active_plan' );
 		$reset_plan_cache = Closure::bind(
 			/** @phan-closure-scope \Automattic\Jetpack\Current_Plan */
-			static function () {
+			static function (): void {
 				// An empty array is a cache miss for Current_Plan::get().
 				self::$active_plan_cache = array();
 			},

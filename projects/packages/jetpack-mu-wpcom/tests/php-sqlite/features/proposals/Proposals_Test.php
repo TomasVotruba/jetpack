@@ -836,7 +836,7 @@ class Proposals_Test extends Proposals_TestCase {
 			)
 		);
 		$nested  = null;
-		$race    = static function ( $post_id ) use ( $page_id, $second, &$nested ) {
+		$race    = static function ( $post_id ) use ( $page_id, $second, &$nested ): void {
 			if ( $page_id === (int) $post_id && null === $nested ) {
 				$nested = Proposals::apply( $second['id'], $second['hash'] );
 			}
@@ -1044,7 +1044,7 @@ class Proposals_Test extends Proposals_TestCase {
 			)
 		);
 		// As if the worker died while writing the second post.
-		$die = static function ( $post_id ) use ( $second_id ) {
+		$die = static function ( $post_id ) use ( $second_id ): void {
 			if ( (int) $post_id === $second_id ) {
 				throw new RuntimeException( 'died' );
 			}

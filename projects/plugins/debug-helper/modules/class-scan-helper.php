@@ -967,7 +967,7 @@ class Scan_Helper {
 
 add_action(
 	'plugins_loaded',
-	function () {
+	function (): void {
 		new Scan_Helper();
 	},
 	1000

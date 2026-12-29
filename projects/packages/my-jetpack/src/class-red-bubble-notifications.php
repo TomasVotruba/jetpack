@@ -501,7 +501,7 @@ class Red_Bubble_Notifications {
 
 		// A failed request (purchases, scan status) leaves alerts out, so those results are rechecked sooner.
 		$has_failed_request = false;
-		$watch_requests     = function ( $response ) use ( &$has_failed_request ) {
+		$watch_requests     = function ( $response ) use ( &$has_failed_request ): void {
 			if ( is_wp_error( $response ) || wp_remote_retrieve_response_code( $response ) >= 400 ) {
 				$has_failed_request = true;
 			}

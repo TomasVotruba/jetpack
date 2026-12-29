@@ -83,7 +83,7 @@ add_filter( 'load_textdomain_mofile', 'wpcomsh_wporg_to_wpcom_locale_mo_file', 9
 // Load translations for wpcomsh itself via MO file.
 add_action(
 	'after_setup_theme',
-	function () {
+	function (): void {
 		load_theme_textdomain( 'wpcomsh', WP_LANG_DIR . '/mu-plugins' );
 		load_theme_textdomain( 'jetpack-mu-wpcom', WP_LANG_DIR . '/mu-plugins' );
 	}

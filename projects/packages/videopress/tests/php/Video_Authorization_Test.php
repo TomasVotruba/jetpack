@@ -620,7 +620,7 @@ class Video_Authorization_Test extends BaseTestCase {
 		remove_all_actions( 'template_redirect' );
 		add_action(
 			'template_redirect',
-			function () use ( $post_id, $guid ) {
+			function () use ( $post_id, $guid ): void {
 				Access_Control::ensure_post_guids_cached( $post_id, $guid );
 			}
 		);
