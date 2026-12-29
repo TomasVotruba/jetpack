@@ -317,7 +317,7 @@ class Survicate_Test extends \WorDBless\BaseTestCase {
 			define( 'IS_WPCOM', true );
 		}
 
-		add_filter( 'stylesheet', static fn () => 'pub/p2-2020' );
+		add_filter( 'stylesheet', static fn (): string => 'pub/p2-2020' );
 
 		$this->set_admin_context();
 		$this->create_and_login_user();
@@ -686,7 +686,7 @@ class Survicate_Test extends \WorDBless\BaseTestCase {
 	 * Tests that nothing is enqueued when the asset manifest cannot be read.
 	 */
 	public function test_enqueue_scripts_does_not_enqueue_when_asset_json_is_unavailable() {
-		add_filter( 'pre_http_request', static fn () => new \WP_Error( 'offline' ) );
+		add_filter( 'pre_http_request', static fn (): \WP_Error => new \WP_Error( 'offline' ) );
 
 		$this->enqueue_survicate_scripts();
 
@@ -699,7 +699,7 @@ class Survicate_Test extends \WorDBless\BaseTestCase {
 	public function test_enqueue_scripts_caches_the_asset_json() {
 		add_filter(
 			'pre_http_request',
-			static fn () => array(
+			static fn (): array => array(
 				'response' => array( 'code' => 200 ),
 				'body'     => wp_json_encode(
 					array(
@@ -746,7 +746,7 @@ class Survicate_Test extends \WorDBless\BaseTestCase {
 	public function test_enqueue_scripts_does_not_enqueue_on_non_200_response() {
 		add_filter(
 			'pre_http_request',
-			static fn () => array(
+			static fn (): array => array(
 				'response' => array( 'code' => 404 ),
 				'body'     => '',
 			)
@@ -763,7 +763,7 @@ class Survicate_Test extends \WorDBless\BaseTestCase {
 	public function test_enqueue_scripts_does_not_enqueue_when_manifest_has_no_version() {
 		add_filter(
 			'pre_http_request',
-			static fn () => array(
+			static fn (): array => array(
 				'response' => array( 'code' => 200 ),
 				'body'     => wp_json_encode( array( 'dependencies' => array( 'wp-data' ) ), JSON_UNESCAPED_SLASHES ),
 			)

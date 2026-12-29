@@ -26,8 +26,8 @@ class Marketplace_Command_Helper {
 		 * We first try to symlink it, if it fails, it reverts to installing the plugin.
 		 */
 		$dependency_command_template = '--skip-themes --skip-plugins atomic %2$s use-managed %1$s --remove-existing --activate || --skip-themes --skip-plugins %2$s install %1$s --activate --force';
-		$plugin_dependency_commands  = \array_map( fn( $plugin ) => \sprintf( $dependency_command_template, $plugin, 'plugin' ), $plugin_dependencies );
-		$theme_dependency_commands   = \array_map( fn( $theme ) => \sprintf( $dependency_command_template, $theme, 'theme' ), $theme_dependencies );
+		$plugin_dependency_commands  = \array_map( fn( $plugin ): string => \sprintf( $dependency_command_template, $plugin, 'plugin' ), $plugin_dependencies );
+		$theme_dependency_commands   = \array_map( fn( $theme ): string => \sprintf( $dependency_command_template, $theme, 'theme' ), $theme_dependencies );
 
 		return array_merge( $plugin_dependency_commands, $theme_dependency_commands );
 	}
@@ -87,7 +87,7 @@ class Marketplace_Command_Helper {
 
 		return array(
 			...array_map(
-				fn( $command ) => sprintf( $skip_plugins_parameter . $skip_themes_parameter . $command, $software_slug_or_url ),
+				fn( $command ): string => sprintf( $skip_plugins_parameter . $skip_themes_parameter . $command, $software_slug_or_url ),
 				array_values( $plugin_install_commands )
 			),
 		);
@@ -142,12 +142,12 @@ class Marketplace_Command_Helper {
 		}
 
 		$plugin_commands = \array_map(
-			fn( $plugin_slug ) => '--skip-themes --skip-plugins plugin get ' . $plugin_slug . ' --field=status',
+			fn( $plugin_slug ): string => '--skip-themes --skip-plugins plugin get ' . $plugin_slug . ' --field=status',
 			$expected_plugins
 		);
 
 		$theme_commands = \array_map(
-			fn( $theme_slug ) => '--skip-themes --skip-plugins theme get ' . $theme_slug . ' --field=status',
+			fn( $theme_slug ): string => '--skip-themes --skip-plugins theme get ' . $theme_slug . ' --field=status',
 			$expected_themes
 		);
 

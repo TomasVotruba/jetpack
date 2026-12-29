@@ -948,7 +948,7 @@ class Playground_DB_Importer {
 				$parts[] = self::get_index_part( $match[1], $types[ $match[1] ] ?? '', isset( $match[2] ) ? (int) $match[2] : null, $mb );
 			}
 
-			$shrinkable = array_filter( $parts, fn( $part ) => null !== $part['chars'] );
+			$shrinkable = array_filter( $parts, fn( $part ): bool => null !== $part['chars'] );
 
 			if ( array_sum( array_column( $parts, 'bytes' ) ) <= self::MAX_INDEX_SIZE || ! $shrinkable ) {
 				continue;
@@ -958,7 +958,7 @@ class Playground_DB_Importer {
 			$left   = count( $shrinkable );
 
 			// Shortest first, so a column shorter than its share passes the rest on to the longer ones.
-			uasort( $shrinkable, fn( $a, $b ) => $a['bytes'] <=> $b['bytes'] );
+			uasort( $shrinkable, fn( $a, $b ): int => $a['bytes'] <=> $b['bytes'] );
 
 			foreach ( $shrinkable as $j => $part ) {
 				$chars = min( $part['chars'], intdiv( intdiv( $budget, $left ), $part['mb'] ) );
@@ -976,7 +976,7 @@ class Playground_DB_Importer {
 				--$left;
 			}
 
-			$columns = array_map( fn( $part ) => '`' . $part['name'] . '`' . ( null !== $part['prefix'] ? '(' . $part['prefix'] . ')' : '' ), $parts );
+			$columns = array_map( fn( $part ): string => '`' . $part['name'] . '`' . ( null !== $part['prefix'] ? '(' . $part['prefix'] . ')' : '' ), $parts );
 
 			$map[ $i ]['columns'] = '(' . implode( ', ', $columns ) . ')';
 		}

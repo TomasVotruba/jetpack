@@ -451,7 +451,7 @@ class WPCOM_JSON_API_Get_Post_v1_1_Endpoint_Test extends WP_UnitTestCase { // ph
 	public static function provide_publicize_results_formats() {
 		return array(
 			'array'             => array( static fn( $results ) => $results ),
-			'serialized string' => array( static fn( $results ) => serialize( $results ) ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- building test input.
+			'serialized string' => array( static fn( $results ): string => serialize( $results ) ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_serialize -- building test input.
 			'JSON string'       => array( static fn( $results ) => wp_json_encode( $results, JSON_UNESCAPED_SLASHES ) ),
 		);
 	}

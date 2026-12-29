@@ -555,7 +555,7 @@ abstract class Product {
 			$term['available'] = $valid_product && $on_sale && ( $term['product_term'] ?? '' ) === $expected_term;
 			$terms[]           = $term;
 		}
-		$available = array_values( array_filter( $terms, fn( $term ) => true === $term['available'] ) );
+		$available = array_values( array_filter( $terms, fn( $term ): bool => true === $term['available'] ) );
 		return array_merge( $available[0] ?? $terms[0], array( 'terms' => $terms ) );
 	}
 

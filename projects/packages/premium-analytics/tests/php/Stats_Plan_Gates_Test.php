@@ -262,8 +262,8 @@ class Stats_Plan_Gates_Test extends BaseTestCase {
 	 * @return array
 	 */
 	public static function provide_jetpack_purchases() {
-		$products = static fn( $slug ) => array( array( 'product_slug' => $slug ) );
-		$plan     = static fn( $slug ) => array_merge( self::FREE_PLAN, array( 'product_slug' => $slug ) );
+		$products = static fn( $slug ): array => array( array( 'product_slug' => $slug ) );
+		$plan     = static fn( $slug ): array => array_merge( self::FREE_PLAN, array( 'product_slug' => $slug ) );
 
 		return array(
 			'empty cache is unknown'   => array( array(), array(), STATS_TIER_UNKNOWN ),
@@ -383,7 +383,7 @@ class Stats_Plan_Gates_Test extends BaseTestCase {
 	 * @return array
 	 */
 	public static function provide_stats_products() {
-		$products = static fn( $slug ) => array( array( 'product_slug' => $slug ) );
+		$products = static fn( $slug ): array => array( array( 'product_slug' => $slug ) );
 
 		return array(
 			'no products'          => array( self::FREE_PLAN, array(), false ),
@@ -402,7 +402,7 @@ class Stats_Plan_Gates_Test extends BaseTestCase {
 
 	public function test_an_unrecognized_filtered_tier_keeps_the_computed_one() {
 		$this->set_wpcom_platform( 'simple' );
-		add_filter( STATS_PLAN_TIER_FILTER, static fn() => 'Paid' );
+		add_filter( STATS_PLAN_TIER_FILTER, static fn(): string => 'Paid' );
 		add_filter( 'doing_it_wrong_trigger_error', '__return_false' );
 
 		$this->assertSame( STATS_TIER_FREE, get_stats_plan_tier() );
@@ -449,7 +449,7 @@ class Stats_Plan_Gates_Test extends BaseTestCase {
 	public function test_a_date_limited_tier_locks_the_author_and_video_reports() {
 		$date_limited = array_filter(
 			STATS_TIERS,
-			static fn( $tier ) => (bool) array_intersect( array( 'recent-7-days', 'long-date-presets' ), get_locked_stats_features( $tier ) )
+			static fn( $tier ): bool => (bool) array_intersect( array( 'recent-7-days', 'long-date-presets' ), get_locked_stats_features( $tier ) )
 		);
 		$this->assertNotEmpty( $date_limited );
 
@@ -571,7 +571,7 @@ class Stats_Plan_Gates_Test extends BaseTestCase {
 	 */
 	#[DataProvider( 'provide_locked_feature_copy' )]
 	public function test_locked_features_carry_their_copy( $feature, $description, $support_url ) {
-		add_filter( STATS_PLAN_TIER_FILTER, static fn() => STATS_TIER_FREE );
+		add_filter( STATS_PLAN_TIER_FILTER, static fn(): string => STATS_TIER_FREE );
 		$locked = get_stats_plan_gates()['locked_features'][ $feature ];
 
 		$this->assertSame( $description, $locked['description'] );
@@ -597,8 +597,8 @@ class Stats_Plan_Gates_Test extends BaseTestCase {
 	 * The gates link the user's language to a WordPress.com page.
 	 */
 	public function test_locked_features_link_wpcom_support_in_the_user_language() {
-		add_filter( STATS_PLAN_TIER_FILTER, static fn() => STATS_TIER_FREE );
-		add_filter( 'locale', static fn() => 'zh_TW' );
+		add_filter( STATS_PLAN_TIER_FILTER, static fn(): string => STATS_TIER_FREE );
+		add_filter( 'locale', static fn(): string => 'zh_TW' );
 
 		$this->assertSame(
 			'https://wordpress.com/zh-tw/support/stats/analyze-content-performance/#track-file-downloads',
@@ -641,7 +641,7 @@ class Stats_Plan_Gates_Test extends BaseTestCase {
 	 */
 	public function test_locked_sections_carry_v1_copy() {
 		$this->set_wpcom_platform( 'simple' );
-		add_filter( STATS_PLAN_TIER_FILTER, static fn() => STATS_TIER_FREE );
+		add_filter( STATS_PLAN_TIER_FILTER, static fn(): string => STATS_TIER_FREE );
 		$sections = get_stats_plan_gates()['locked_sections'];
 
 		$this->assertSame( array( 'traffic', 'insights' ), array_keys( $sections ) );
@@ -720,7 +720,7 @@ class Stats_Plan_Gates_Test extends BaseTestCase {
 	#[DataProvider( 'provide_personal_plan_prices' )]
 	public function test_locked_sections_carry_the_personal_plan_price( $personal, $expected ) {
 		$this->answer_plan_list_with( $personal );
-		add_filter( STATS_PLAN_TIER_FILTER, static fn() => STATS_TIER_FREE );
+		add_filter( STATS_PLAN_TIER_FILTER, static fn(): string => STATS_TIER_FREE );
 
 		for ( $load = 1; $load <= 2; $load++ ) {
 			foreach ( get_stats_plan_gates()['locked_sections'] as $section ) {
@@ -771,7 +771,7 @@ class Stats_Plan_Gates_Test extends BaseTestCase {
 				'currency_code'     => 'USD',
 			)
 		);
-		add_filter( STATS_PLAN_TIER_FILTER, static fn() => STATS_TIER_PAID );
+		add_filter( STATS_PLAN_TIER_FILTER, static fn(): string => STATS_TIER_PAID );
 		get_stats_plan_gates();
 		$this->assertSame( 0, $this->plan_list_requests );
 	}
@@ -814,7 +814,7 @@ class Stats_Plan_Gates_Test extends BaseTestCase {
 	 * The gates ride along with the rest of the script data, as objects even when empty.
 	 */
 	public function test_script_data_carries_the_gates_without_clobbering_siblings() {
-		add_filter( STATS_PLAN_TIER_FILTER, static fn() => STATS_TIER_COMMERCIAL );
+		add_filter( STATS_PLAN_TIER_FILTER, static fn(): string => STATS_TIER_COMMERCIAL );
 		$_GET['page'] = Analytics::MENU_PAGE_SLUG;
 		set_current_screen( 'toplevel_page_' . Analytics::MENU_PAGE_SLUG );
 
@@ -831,7 +831,7 @@ class Stats_Plan_Gates_Test extends BaseTestCase {
 	 * The offer carries the upgrade page URL, credited to the banner, and whether the site has a Stats product for its title.
 	 */
 	public function test_script_data_offers_the_free_site_upgrade_with_its_upgrade_url() {
-		add_filter( STATS_PLAN_TIER_FILTER, static fn() => STATS_TIER_JETPACK_FREE );
+		add_filter( STATS_PLAN_TIER_FILTER, static fn(): string => STATS_TIER_JETPACK_FREE );
 		update_option( DASHBOARD_FIRST_VISIT_OPTION, time() - 31 * DAY_IN_SECONDS );
 		update_option( 'jetpack_site_products', array( array( 'product_slug' => 'jetpack_stats_free_yearly' ) ) );
 		$_GET['page'] = Analytics::MENU_PAGE_SLUG;

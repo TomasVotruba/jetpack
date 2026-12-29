@@ -134,7 +134,7 @@ class Jetpack_JSON_API_Plugins_Modify_Endpoint_Test extends WP_UnitTestCase {
 		if ( $grant_caps ) {
 			add_filter(
 				'user_has_cap',
-				fn( $allcaps ) => array_merge(
+				fn( $allcaps ): array => array_merge(
 					$allcaps,
 					array(
 						'manage_network_plugins' => true,
@@ -262,7 +262,7 @@ class Jetpack_JSON_API_Plugins_Modify_Endpoint_Test extends WP_UnitTestCase {
 		if ( $grant_caps ) {
 			add_filter(
 				'user_has_cap',
-				fn( $allcaps ) => array_merge(
+				fn( $allcaps ): array => array_merge(
 					$allcaps,
 					array_fill_keys( array( 'install_plugins', 'update_plugins', 'delete_plugins', 'activate_plugins', 'manage_network_plugins', 'manage_network' ), true )
 				)
@@ -385,7 +385,7 @@ class Jetpack_JSON_API_Plugins_Modify_Endpoint_Test extends WP_UnitTestCase {
 		$admin = self::factory()->user->create();
 		grant_super_admin( $admin );
 		wp_set_current_user( $admin );
-		add_filter( 'filesystem_method', fn() => 'direct' );
+		add_filter( 'filesystem_method', fn(): string => 'direct' );
 
 		$result = $this->dispatch( $endpoint_class, 'POST', $path, $body, $plugin );
 

@@ -104,7 +104,7 @@ class Red_Bubble_Notifications {
 			// Match by substring, as get_paid_plan_purchase_for_product() does, so prefixed slugs still count as standalone.
 			$is_standalone = array_filter(
 				$product_class::get_paid_plan_product_slugs(),
-				fn( $plan ) => false !== strpos( $purchase->product_slug, $plan )
+				fn( $plan ): bool => false !== strpos( $purchase->product_slug, $plan )
 			);
 			if ( isset( $plugin_requirements[ $purchase->product_slug ] ) && ! $is_standalone ) {
 				$plugin_requirements[ $purchase->product_slug ]['is_silent'] = true;

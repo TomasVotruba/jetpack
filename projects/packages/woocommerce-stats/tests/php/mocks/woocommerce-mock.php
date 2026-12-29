@@ -70,7 +70,7 @@ if ( ! function_exists( 'wc_get_orders' ) ) {
 	function wc_get_orders( $args = array() ) {
 		$orders = $GLOBALS['woocommerce_stats_mock_orders'] ?? array();
 		if ( isset( $args['status'] ) ) {
-			$orders = array_filter( $orders, static fn( $status ) => in_array( 'wc-' . $status, $args['status'], true ) );
+			$orders = array_filter( $orders, static fn( $status ): bool => in_array( 'wc-' . $status, $args['status'], true ) );
 		}
 		$ids = array_keys( $orders );
 

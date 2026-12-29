@@ -384,8 +384,8 @@ class Initial_State_Test extends TestCase {
 		\Jetpack_Options::update_option( 'blog_token', 'test.secret' );
 		\Jetpack_Options::update_option( 'id', 12345 );
 		// WorDBless can't serve the raw URLs Urls reads.
-		add_filter( 'jetpack_sync_home_url', fn () => 'https://www.Local.example' );
-		add_filter( 'jetpack_sync_site_url', fn () => 'https://www.Local.example/wp' );
+		add_filter( 'jetpack_sync_home_url', fn (): string => 'https://www.Local.example' );
+		add_filter( 'jetpack_sync_site_url', fn (): string => 'https://www.Local.example/wp' );
 		if ( $response ) {
 			\Jetpack_Options::update_option( 'sync_error_idc', Identity_Crisis::get_sync_error_idc_option( $response ) );
 		}

@@ -1280,7 +1280,7 @@ class Feedback_Data_Integrity_Test extends BaseTestCase {
 	 */
 	public function test_anonymous_submission_stores_brackets_inert_and_round_trips_them() {
 		$this->set_up_anonymous_submitter();
-		add_shortcode( 'forms_test_probe', fn() => 'PROBE_RAN' );
+		add_shortcode( 'forms_test_probe', fn(): string => 'PROBE_RAN' );
 		$original_user_agent        = $_SERVER['HTTP_USER_AGENT'] ?? null;
 		$_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 [forms_test_probe]';
 		$post_id                    = 0;

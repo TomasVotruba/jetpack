@@ -615,7 +615,7 @@ class Reprint_Exporter_Test extends WP_UnitTestCase {
 
 		$this->assertTrue( $stub->served );
 
-		$served = array_values( array_filter( $this->recorded_events, fn( $e ) => 'export_served' === $e[0] ) );
+		$served = array_values( array_filter( $this->recorded_events, fn( $e ): bool => 'export_served' === $e[0] ) );
 		$this->assertCount( 1, $served );
 		$this->assertSame( 'sql_chunk', $served[0][1]['endpoint'] );
 	}
@@ -631,7 +631,7 @@ class Reprint_Exporter_Test extends WP_UnitTestCase {
 		Reprint_Exporter::store_secret( 'a-secret' );
 		$this->run_handler( $stub, $this->make_wp( '' ) );
 
-		$served = array_values( array_filter( $this->recorded_events, fn( $e ) => 'export_served' === $e[0] ) );
+		$served = array_values( array_filter( $this->recorded_events, fn( $e ): bool => 'export_served' === $e[0] ) );
 		$this->assertSame( 'unknown', $served[0][1]['endpoint'] );
 	}
 
@@ -649,7 +649,7 @@ class Reprint_Exporter_Test extends WP_UnitTestCase {
 		Reprint_Exporter::store_secret( 'a-secret' );
 		$this->run_handler( $stub, $this->make_wp( '' ) );
 
-		$refusals = array_values( array_filter( $this->recorded_events, fn( $e ) => 'export_refused' === $e[0] ) );
+		$refusals = array_values( array_filter( $this->recorded_events, fn( $e ): bool => 'export_refused' === $e[0] ) );
 		$this->assertCount( 1, $refusals );
 		$this->assertSame( 403, $refusals[0][1]['code'] );
 		$this->assertSame( 'signature_mismatch', $refusals[0][1]['reason'] );
@@ -703,7 +703,7 @@ class Reprint_Exporter_Test extends WP_UnitTestCase {
 		Reprint_Exporter::store_secret( 'a-secret' );
 		Reprint_Exporter::discard_credentials();
 
-		$discards = array_values( array_filter( $this->recorded_events, fn( $e ) => 'credentials_discarded' === $e[0] ) );
+		$discards = array_values( array_filter( $this->recorded_events, fn( $e ): bool => 'credentials_discarded' === $e[0] ) );
 		$this->assertCount( 1, $discards );
 		$this->assertArrayHasKey( 'boundary', $discards[0][1] );
 	}
@@ -1334,7 +1334,7 @@ class Reprint_Exporter_Test extends WP_UnitTestCase {
 		$this->assertFalse( $stub->served );
 
 		// Event consumers must not receive the attacker-controlled key id.
-		$refused = array_values( array_filter( $this->recorded_events, fn( $e ) => 'export_refused' === $e[0] ) );
+		$refused = array_values( array_filter( $this->recorded_events, fn( $e ): bool => 'export_refused' === $e[0] ) );
 		$this->assertCount( 1, $refused );
 		$this->assertSame( RequestAuthenticator::REASON_UNKNOWN_KEY, $refused[0][1]['reason_code'] );
 		$this->assertStringNotContainsString( $_SERVER['HTTP_X_AUTH_KEY_ID'], wp_json_encode( $refused[0][1], JSON_UNESCAPED_SLASHES ) );
@@ -1610,7 +1610,7 @@ class Reprint_Exporter_Test extends WP_UnitTestCase {
 		$this->assertSame( 400, $stub->error_code );
 		$this->assertStringContainsString( '"code":400', $body );
 		$this->assertStringContainsString( 'endpoint parameter is required.', $body );
-		$refused = array_values( array_filter( $this->recorded_events, fn( $e ) => 'export_refused' === $e[0] ) );
+		$refused = array_values( array_filter( $this->recorded_events, fn( $e ): bool => 'export_refused' === $e[0] ) );
 		$this->assertSame( 'invalid_request', $refused[0][1]['reason'] );
 		$this->assertStringNotContainsString( 'endpoint parameter', wp_json_encode( $refused[0][1], JSON_UNESCAPED_SLASHES ) );
 		$this->assertTrue( $stub->served );

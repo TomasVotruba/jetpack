@@ -1950,7 +1950,7 @@ class Agents_Manager_Test extends \WorDBless\BaseTestCase {
 		$ids = array_values(
 			array_filter(
 				array_keys( $wp_admin_bar->get_nodes() ?? array() ),
-				static fn( $id ) => str_starts_with( (string) $id, 'agents-manager' )
+				static fn( $id ): bool => str_starts_with( (string) $id, 'agents-manager' )
 			)
 		);
 		sort( $ids );

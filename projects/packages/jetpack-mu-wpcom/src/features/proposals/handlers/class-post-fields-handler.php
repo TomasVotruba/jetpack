@@ -83,7 +83,7 @@ class Post_Fields_Handler implements Proposal_Handler {
 			return new WP_Error( 'proposal_invalid_media', sprintf( 'The featured_media for post %d must be an attachment ID, or 0 to remove the image.', $post_id ) );
 		}
 		foreach ( array_keys( self::TAXONOMIES ) as $input_key ) {
-			if ( isset( $request[ $input_key ] ) && ( ! is_array( $request[ $input_key ] ) || array_filter( $request[ $input_key ], static fn( $id ) => ! self::is_id( $id ) ) ) ) {
+			if ( isset( $request[ $input_key ] ) && ( ! is_array( $request[ $input_key ] ) || array_filter( $request[ $input_key ], static fn( $id ): bool => ! self::is_id( $id ) ) ) ) {
 				return new WP_Error( 'proposal_invalid_terms', sprintf( 'The %s for post %d must be a list of term IDs.', $input_key, $post_id ) );
 			}
 		}
@@ -256,7 +256,7 @@ class Post_Fields_Handler implements Proposal_Handler {
 			return false;
 		}
 		foreach ( (array) ( $change['terms'] ?? array() ) as $taxonomy => $term_change ) {
-			if ( ! in_array( $taxonomy, self::TAXONOMIES, true ) || ! is_array( $term_change['from'] ?? null ) || ! is_array( $term_change['to'] ?? null ) || array_filter( $term_change['to'], static fn( $id ) => ! is_int( $id ) ) ) {
+			if ( ! in_array( $taxonomy, self::TAXONOMIES, true ) || ! is_array( $term_change['from'] ?? null ) || ! is_array( $term_change['to'] ?? null ) || array_filter( $term_change['to'], static fn( $id ): bool => ! is_int( $id ) ) ) {
 				return false;
 			}
 		}
@@ -772,7 +772,7 @@ class Post_Fields_Handler implements Proposal_Handler {
 	 * @return int[]
 	 */
 	private static function normalize_ids( array $ids ): array {
-		$ids = array_values( array_unique( array_filter( array_map( 'intval', $ids ), static fn( $id ) => $id > 0 ) ) );
+		$ids = array_values( array_unique( array_filter( array_map( 'intval', $ids ), static fn( $id ): bool => $id > 0 ) ) );
 		sort( $ids, SORT_NUMERIC );
 		return $ids;
 	}
@@ -828,7 +828,7 @@ class Post_Fields_Handler implements Proposal_Handler {
 		if ( ! class_exists( 'Text_Diff', false ) ) {
 			require_once ABSPATH . WPINC . '/wp-diff.php';
 		}
-		$split = static fn( string $text ) => explode( "\n", str_replace( array( "\r\n", "\r" ), "\n", $text ) );
+		$split = static fn( string $text ): array => explode( "\n", str_replace( array( "\r\n", "\r" ), "\n", $text ) );
 		$diff  = new \Text_Diff( 'auto', array( $split( $from ), $split( $to ) ) );
 
 		$lines = array();

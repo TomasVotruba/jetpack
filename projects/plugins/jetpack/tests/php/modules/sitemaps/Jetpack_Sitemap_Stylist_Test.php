@@ -151,7 +151,7 @@ class Jetpack_Sitemap_Stylist_Test extends WP_UnitTestCase {
 	}
 
 	public function test_stylesheet_filter_controls_the_xml_instructions() {
-		$filter = static fn () => array(
+		$filter = static fn (): array => array(
 			'https://assets.example.test/sitemap.css?v=one&lang=en',
 			'https://example.test/blog/?jetpack-sitemap=sitemap-labels.css',
 		);

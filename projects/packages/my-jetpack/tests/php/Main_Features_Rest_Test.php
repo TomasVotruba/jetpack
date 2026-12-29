@@ -850,7 +850,7 @@ class Main_Features_Rest_Test extends TestCase {
 				$modules[] = 'protect-dashboard';
 			}
 		}
-		$offer = fn( $available ) => array_values( array_unique( array_merge( $available, $modules ) ) );
+		$offer = fn( $available ): array => array_values( array_unique( array_merge( $available, $modules ) ) );
 		add_filter( 'jetpack_get_available_standalone_modules', $offer );
 		if ( $can_manage ) {
 			add_filter( 'user_has_cap', array( $this, 'grant_manage_modules' ) );
@@ -861,7 +861,7 @@ class Main_Features_Rest_Test extends TestCase {
 		}
 		Jetpack_Options::update_option( 'active_modules', $initial_modules );
 		if ( $force_dashboard ) {
-			add_filter( 'jetpack_active_modules', fn( $active_modules ) => array_values( array_unique( array_merge( $active_modules, array( 'protect-dashboard' ) ) ) ) );
+			add_filter( 'jetpack_active_modules', fn( $active_modules ): array => array_values( array_unique( array_merge( $active_modules, array( 'protect-dashboard' ) ) ) ) );
 		}
 		if ( $dashboard ) {
 			do_action( 'jetpack_protect_dashboard_initialized' );
@@ -979,7 +979,7 @@ class Main_Features_Rest_Test extends TestCase {
 		$this->offer_stats_module();
 		add_filter( 'user_has_cap', array( $this, 'grant_manage_modules' ) );
 		Jetpack_Options::update_option( 'active_modules', array( 'stats' ) );
-		$force = fn( $modules ) => array_values( array_unique( array_merge( $modules, array( 'stats' ) ) ) );
+		$force = fn( $modules ): array => array_values( array_unique( array_merge( $modules, array( 'stats' ) ) ) );
 		add_filter( 'jetpack_active_modules', $force );
 
 		$response = $this->send_bulk(

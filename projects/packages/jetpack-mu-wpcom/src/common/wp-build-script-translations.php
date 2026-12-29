@@ -26,7 +26,7 @@ if ( ! function_exists( 'wpcom_wp_build_script_translations' ) ) {
 		$manifest = json_decode( (string) file_get_contents( $manifest_file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local build artifact.
 		$bundles  = is_array( $manifest ) && isset( $manifest['bundles'] ) && is_array( $manifest['bundles'] ) ? $manifest['bundles'] : array();
 
-		$pattern = implode( '|', array_map( static fn( $name ) => preg_quote( $name, '#' ), (array) $routes ) );
+		$pattern = implode( '|', array_map( static fn( $name ): string => preg_quote( $name, '#' ), (array) $routes ) );
 		$scripts = array();
 		foreach ( $bundles as $index => $bundle ) {
 			// The manifest lists paths under the build directory's own name, e.g. `build/routes/x/content.js`.

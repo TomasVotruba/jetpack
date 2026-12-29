@@ -23,7 +23,7 @@ function parsely_signup_url() {
 			'publisher_name' => trim( wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
 			'site_domain'    => wp_parse_url( home_url(), PHP_URL_HOST ),
 		),
-		static fn( $value ) => is_string( $value ) && '' !== $value
+		static fn( $value ): bool => is_string( $value ) && '' !== $value
 	);
 
 	return PARSELY_SIGNUP_URL . '?' . http_build_query( $args, '', '&', PHP_QUERY_RFC3986 );

@@ -574,7 +574,7 @@ class Parsely_Prompts_Test extends BaseTestCase {
 
 	public function test_the_filter_overrides_the_computed_answer() {
 		remove_all_filters( STATS_PLAN_TIER_FILTER );
-		add_filter( STATS_PLAN_TIER_FILTER, static fn() => STATS_TIER_FREE );
+		add_filter( STATS_PLAN_TIER_FILTER, static fn(): string => STATS_TIER_FREE );
 		add_filter( OFFERS_PARSELY_PROMPTS_FILTER, '__return_true' );
 
 		$this->assertTrue( offers_parsely_prompts() );
@@ -607,7 +607,7 @@ class Parsely_Prompts_Test extends BaseTestCase {
 	public function test_an_unqualified_site_carries_false() {
 		$this->enter_dashboard();
 		remove_all_filters( STATS_PLAN_TIER_FILTER );
-		add_filter( STATS_PLAN_TIER_FILTER, static fn() => STATS_TIER_FREE );
+		add_filter( STATS_PLAN_TIER_FILTER, static fn(): string => STATS_TIER_FREE );
 
 		$data = inject_parsely_prompts_script_data( array() );
 

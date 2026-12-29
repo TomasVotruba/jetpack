@@ -44,10 +44,10 @@ class Forced_Module_Switch_Test extends BaseTestCase {
 	private function host( array $saved, array $forced_on = array(), array $forced_off = array() ) {
 		$all = array( 'stats', 'activity-log', 'monitor', 'contact-form' );
 		// Through the filter, not the option: the filter runs after Modules::get_available()'s memo.
-		add_filter( 'jetpack_get_available_modules', fn( $m ) => array_merge( $m, array_fill_keys( $all, '1.0' ) ) );
-		add_filter( 'jetpack_get_available_standalone_modules', fn( $m ) => array_merge( $m, $all ) );
+		add_filter( 'jetpack_get_available_modules', fn( $m ): array => array_merge( $m, array_fill_keys( $all, '1.0' ) ) );
+		add_filter( 'jetpack_get_available_standalone_modules', fn( $m ): array => array_merge( $m, $all ) );
 		Jetpack_Options::update_option( 'active_modules', $saved );
-		add_filter( 'jetpack_active_modules', fn( $a ) => array_values( array_diff( array_unique( array_merge( $a, $forced_on ) ), $forced_off ) ) );
+		add_filter( 'jetpack_active_modules', fn( $a ): array => array_values( array_diff( array_unique( array_merge( $a, $forced_on ) ), $forced_off ) ) );
 		add_action( 'jetpack_activate_module', array( __CLASS__, 'record_activation' ) );
 	}
 

@@ -87,7 +87,7 @@ class Threat_Model_Test extends BaseTestCase {
 	public function test_generated_threat_fixed_version( array $fixed_versions, $expected ) {
 		$extension       = new Extension_Model( array( 'type' => 'plugins' ) );
 		$vulnerabilities = array_map(
-			static fn ( $fixed_in ) => new Vulnerability_Model( array( 'fixed_in' => $fixed_in ) ),
+			static fn ( $fixed_in ): Vulnerability_Model => new Vulnerability_Model( array( 'fixed_in' => $fixed_in ) ),
 			$fixed_versions
 		);
 

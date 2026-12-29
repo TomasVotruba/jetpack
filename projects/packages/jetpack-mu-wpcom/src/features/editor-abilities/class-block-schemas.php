@@ -128,7 +128,7 @@ FORMAT;
 	 */
 	public static function compact_schemas_for( array $block_names, array $client_schemas = array() ): array {
 		return array_map(
-			static fn( array $schema ) => self::compact_schema( $schema ),
+			static fn( array $schema ): array => self::compact_schema( $schema ),
 			self::get_block_schemas( $block_names, $client_schemas )
 		);
 	}
@@ -218,7 +218,7 @@ FORMAT;
 		$compact = is_string( $type ) && '' !== $type ? $type : 'any';
 
 		if ( ! empty( $attribute['enum'] ) && is_array( $attribute['enum'] ) ) {
-			$values = array_filter( $attribute['enum'], static fn( $value ) => is_scalar( $value ) );
+			$values = array_filter( $attribute['enum'], static fn( $value ): bool => is_scalar( $value ) );
 			if ( ! empty( $values ) ) {
 				$compact .= '(' . implode( '|', array_map( array( self::class, 'scalar_to_string' ), $values ) ) . ')';
 			}
@@ -247,7 +247,7 @@ FORMAT;
 		return array_values(
 			array_filter(
 				self::STYLE_GROUPS,
-				static fn( $group ) => isset( $properties[ $group ] )
+				static fn( $group ): bool => isset( $properties[ $group ] )
 			)
 		);
 	}

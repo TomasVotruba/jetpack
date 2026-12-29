@@ -235,12 +235,12 @@ class VideoPress_Abilities_Test extends BaseTestCase {
 				$post = get_post( $id );
 				return in_array( $post->post_type, $types, true )
 					&& in_array( $post->post_status, $statuses, true )
-					&& array_filter( $likes, static fn( $like ) => false !== strpos( $post->{$like[1]}, $like[2] ) );
+					&& array_filter( $likes, static fn( $like ): bool => false !== strpos( $post->{$like[1]}, $like[2] ) );
 			}
 		);
 
 		// The database returns every value as a string.
-		return array_map( static fn( $id ) => (object) array( 'ID' => (string) $id ), array_slice( $found, 0, (int) $query[3] ) );
+		return array_map( static fn( $id ): \stdClass => (object) array( 'ID' => (string) $id ), array_slice( $found, 0, (int) $query[3] ) );
 	}
 
 	/**

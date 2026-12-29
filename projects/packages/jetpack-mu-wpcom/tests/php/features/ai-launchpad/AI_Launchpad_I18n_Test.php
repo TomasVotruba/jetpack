@@ -53,7 +53,7 @@ class AI_Launchpad_I18n_Test extends \WorDBless\BaseTestCase {
 	 * @param string $user_locale The language the request is translated into.
 	 */
 	private function set_site_and_user_locales( $site_locale, $user_locale ) {
-		add_filter( 'get_available_languages', fn( $languages ) => array_merge( $languages, array( $site_locale ) ) );
+		add_filter( 'get_available_languages', fn( $languages ): array => array_merge( $languages, array( $site_locale ) ) );
 		// The switcher lists the available languages once, when WordPress boots.
 		$this->original_switcher       = $GLOBALS['wp_locale_switcher'];
 		$GLOBALS['wp_locale_switcher'] = new WP_Locale_Switcher();
@@ -65,13 +65,13 @@ class AI_Launchpad_I18n_Test extends \WorDBless\BaseTestCase {
 
 	public function test_site_locale_is_the_blog_language_not_the_readers_on_simple() {
 		$GLOBALS['wpcom_ai_launchpad_test_blog_lang'] = 'fr';
-		add_filter( 'locale', fn() => 'it', 9 );
+		add_filter( 'locale', fn(): string => 'it', 9 );
 
 		$this->assertSame( 'fr', wpcom_ai_launchpad_site_locale() );
 	}
 
 	public function test_site_locale_falls_back_to_the_request_locale_off_simple() {
-		add_filter( 'locale', fn() => 'it_IT', 9 );
+		add_filter( 'locale', fn(): string => 'it_IT', 9 );
 
 		$this->assertSame( 'it_IT', wpcom_ai_launchpad_site_locale() );
 	}
@@ -98,8 +98,8 @@ class AI_Launchpad_I18n_Test extends \WorDBless\BaseTestCase {
 
 	public function test_in_site_language_falls_back_to_english_when_the_site_language_will_not_load() {
 		// Not the reader's language: every admin must get the same page.
-		add_filter( 'locale', fn() => 'xx_XX', 9 );
-		add_filter( 'determine_locale', fn() => 'it_IT', 9 );
+		add_filter( 'locale', fn(): string => 'xx_XX', 9 );
+		add_filter( 'determine_locale', fn(): string => 'it_IT', 9 );
 
 		$seen = wpcom_ai_launchpad_in_site_language( static fn() => determine_locale() );
 

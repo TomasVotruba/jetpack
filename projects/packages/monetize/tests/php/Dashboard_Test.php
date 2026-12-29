@@ -155,7 +155,7 @@ class Dashboard_Test extends BaseTestCase {
 
 		Dashboard::add_wp_admin_submenu();
 
-		$item = array_values( array_filter( $submenu['jetpack'], fn( $entry ) => Dashboard::MENU_SLUG === $entry[2] ) );
+		$item = array_values( array_filter( $submenu['jetpack'], fn( $entry ): bool => Dashboard::MENU_SLUG === $entry[2] ) );
 		$this->assertCount( 1, $item );
 		$this->assertSame( 'manage_options', $item[0][1] );
 		$this->assertNotFalse( has_action( get_plugin_page_hookname( Dashboard::MENU_SLUG, 'jetpack' ), array( Dashboard::class, 'render' ) ) );

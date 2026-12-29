@@ -201,7 +201,7 @@ function wpcom_get_site_purchases( $blog_id = 0 ) {
 		$entries = array_filter( (array) json_decode( $persistent_data->WPCOM_PURCHASES ), 'is_object' ); // phpcs:ignore WordPress.NamingConventions
 
 		$purchases = array_map(
-			static fn ( $entry ) => WPCOM_Site_Purchase::from_synced_payload( $entry, $blog_id ),
+			static fn ( $entry ): WPCOM_Site_Purchase => WPCOM_Site_Purchase::from_synced_payload( $entry, $blog_id ),
 			array_values( $entries )
 		);
 
@@ -218,7 +218,7 @@ function wpcom_get_site_purchases( $blog_id = 0 ) {
 		}
 
 		$purchases = array_map(
-			static fn ( $row ) => WPCOM_Site_Purchase::from_store_row( $row, $purchase_blog_id ),
+			static fn ( $row ): WPCOM_Site_Purchase => WPCOM_Site_Purchase::from_store_row( $row, $purchase_blog_id ),
 			$rows
 		);
 	}

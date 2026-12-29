@@ -200,8 +200,8 @@ class Channel_Blocks_Test extends BaseTestCase {
 	 * Inline and list layouts, skipping items whose value is unknown.
 	 */
 	public function test_channel_details() {
-		add_filter( 'videopress_channel_handle', fn() => '@jtf' );
-		add_filter( 'videopress_channel_subscriber_count', fn() => 48210 );
+		add_filter( 'videopress_channel_handle', fn(): string => '@jtf' );
+		add_filter( 'videopress_channel_subscriber_count', fn(): int => 48210 );
 
 		$inline = Channel_Blocks::render_channel_details( array() );
 		$this->assertStringContainsString( 'videopress-channel-details is-layout-inline"', $inline );

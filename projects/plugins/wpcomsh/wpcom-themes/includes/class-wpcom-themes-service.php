@@ -105,7 +105,7 @@ class WPCom_Themes_Service {
 		return array_values(
 			array_filter(
 				$wpcom_themes,
-				fn( $theme ) => ! isset( $wporg[ $theme->id ?? '' ] )
+				fn( $theme ): bool => ! isset( $wporg[ $theme->id ?? '' ] )
 			)
 		);
 	}
@@ -207,7 +207,7 @@ class WPCom_Themes_Service {
 
 		$wpcom_themes = array_filter(
 			$wpcom_themes,
-			fn( $theme ) => (bool) array_intersect( $tags, $theme->tags )
+			fn( $theme ): bool => (bool) array_intersect( $tags, $theme->tags )
 		);
 
 		return $this->merger->merge_by_wpcom_first( $wporg_theme_api_response, $wpcom_themes );

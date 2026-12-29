@@ -661,7 +661,7 @@ class WPCOM_Admin_Menu_Test extends \WorDBless\BaseTestCase {
 			Constants::set_constant( 'JETPACK__VERSION', $version );
 		}
 		if ( $available ) {
-			add_filter( 'jetpack_get_available_standalone_modules', fn( $modules ) => array_merge( $modules, array( 'monetize' ) ) );
+			add_filter( 'jetpack_get_available_standalone_modules', fn( $modules ): array => array_merge( $modules, array( 'monetize' ) ) );
 		}
 		if ( $loaded ) {
 			Monetize_Dashboard::init();
@@ -669,7 +669,7 @@ class WPCOM_Admin_Menu_Test extends \WorDBless\BaseTestCase {
 
 		wpcom_add_jetpack_submenu();
 
-		$monetize = array_values( array_filter( $submenu['jetpack'], fn( $item ) => 'Monetize' === $item[0] ) );
+		$monetize = array_values( array_filter( $submenu['jetpack'], fn( $item ): bool => 'Monetize' === $item[0] ) );
 		$this->assertSame( null === $expected ? array() : array( str_replace( '%domain%', self::$domain, $expected ) ), array_column( $monetize, 2 ) );
 	}
 

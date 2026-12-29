@@ -77,7 +77,7 @@ class Jetpack_Security_Menu_Matrix_Test extends WP_UnitTestCase {
 		);
 
 		// Atomic sites are never multisite. Leaving those rows out saves a process each, which would only skip.
-		return is_multisite() ? array_filter( $sites, static fn( $site ) => ! $site[2] ) : $sites;
+		return is_multisite() ? array_filter( $sites, static fn( $site ): bool => ! $site[2] ) : $sites;
 	}
 
 	/**

@@ -67,7 +67,7 @@ class Jetpack_Subscriptions_Access_Level_Meta_Test extends WP_UnitTestCase {
 
 		wp_set_current_user( $user );
 		$service = $this->createStub( Jetpack_Token_Subscription_Service::class );
-		$service->method( 'visitor_can_view_content' )->willReturnCallback( static fn() => get_current_blog_id() === $public );
+		$service->method( 'visitor_can_view_content' )->willReturnCallback( static fn(): bool => get_current_blog_id() === $public );
 		$service->method( 'visitor_has_subscription_access' )->willReturn( false );
 		add_filter( 'earn_premium_content_subscription_service', static fn() => $service, 20 );
 

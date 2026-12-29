@@ -50,7 +50,7 @@ class Proposals_Test extends Proposals_TestCase {
 
 	public function test_content_changed_by_filtering_returns_a_warning_naming_its_item_and_target(): void {
 		$page_id = $this->create_post();
-		$warn    = static fn() => array( 'stripped' => 'iframe' );
+		$warn    = static fn(): array => array( 'stripped' => 'iframe' );
 		add_filter( 'jetpack_proposals_content_warnings', $warn );
 
 		try {
@@ -129,7 +129,7 @@ class Proposals_Test extends Proposals_TestCase {
 		return array(
 			'matches the live post'          => array(
 				'proposal_no_changes',
-				static fn( int $page_id ) => array(
+				static fn( int $page_id ): array => array(
 					array(
 						'post_id' => $page_id,
 						'title'   => 'Pricing',
@@ -138,7 +138,7 @@ class Proposals_Test extends Proposals_TestCase {
 			),
 			'unpublished post'               => array(
 				'proposal_invalid_post',
-				static fn( int $page_id, int $draft_id ) => array(
+				static fn( int $page_id, int $draft_id ): array => array(
 					array(
 						'post_id' => $draft_id,
 						'title'   => 'New',
@@ -147,7 +147,7 @@ class Proposals_Test extends Proposals_TestCase {
 			),
 			'meta outside the list'          => array(
 				'proposal_invalid_meta',
-				static fn( int $page_id ) => array(
+				static fn( int $page_id ): array => array(
 					array(
 						'post_id' => $page_id,
 						'meta'    => array( '_edit_lock' => '1' ),
@@ -156,7 +156,7 @@ class Proposals_Test extends Proposals_TestCase {
 			),
 			'the same post twice'            => array(
 				'proposal_duplicate_item',
-				static fn( int $page_id ) => array(
+				static fn( int $page_id ): array => array(
 					array(
 						'post_id' => $page_id,
 						'title'   => 'One',
@@ -169,7 +169,7 @@ class Proposals_Test extends Proposals_TestCase {
 			),
 			'an image URL as featured_media' => array(
 				'proposal_invalid_media',
-				static fn( int $page_id ) => array(
+				static fn( int $page_id ): array => array(
 					array(
 						'post_id'        => $page_id,
 						'featured_media' => 'https://example.com/x.jpg',
@@ -178,7 +178,7 @@ class Proposals_Test extends Proposals_TestCase {
 			),
 			'nested term IDs'                => array(
 				'proposal_invalid_terms',
-				static fn() => array(
+				static fn(): array => array(
 					array(
 						'post_id'    => wp_insert_post( array( 'post_status' => 'publish', 'post_title' => 'Post' ) ), // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
 						'categories' => array( array( 9 ) ),
@@ -187,7 +187,7 @@ class Proposals_Test extends Proposals_TestCase {
 			),
 			'a title that is not text'       => array(
 				'proposal_invalid_item',
-				static fn( int $page_id ) => array(
+				static fn( int $page_id ): array => array(
 					array(
 						'post_id' => $page_id,
 						'title'   => array( 'Pricing' ),
@@ -1459,7 +1459,7 @@ class Proposals_Test extends Proposals_TestCase {
 	}
 
 	public function test_long_content_diffs_are_cut(): void {
-		$lines    = array_map( static fn( $n ) => "<!-- wp:paragraph --><p>Line $n of the new copy</p><!-- /wp:paragraph -->", range( 1, 400 ) );
+		$lines    = array_map( static fn( $n ): string => "<!-- wp:paragraph --><p>Line $n of the new copy</p><!-- /wp:paragraph -->", range( 1, 400 ) );
 		$proposal = $this->create_proposal(
 			array(
 				array(

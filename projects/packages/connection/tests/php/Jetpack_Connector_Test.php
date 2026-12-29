@@ -979,7 +979,7 @@ class Jetpack_Connector_Test extends TestCase {
 		Plugin_Storage::configure();
 		Plugin_Storage::upsert( 'automattic-for-agencies-client', array( 'name' => 'Automattic for Agencies' ) );
 		Plugin_Storage::upsert( 'custom-plugin', array( 'name' => 'Custom Plugin' ) );
-		add_filter( 'jetpack_connection_plugin_logos', fn () => array( 'custom-plugin' => 'https://example.com/logo.svg' ) );
+		add_filter( 'jetpack_connection_plugin_logos', fn (): array => array( 'custom-plugin' => 'https://example.com/logo.svg' ) );
 
 		$logos = Jetpack_Connector::get_connected_plugin_logos();
 

@@ -57,7 +57,7 @@ class Jetpack_Memberships_Paywall_Rules {
 					$data['newsletter']['paywallRules'] = array(
 						'canEdit' => self::plan_allows_editing(),
 						'tiers'   => array_map(
-							static fn( $id ) => array(
+							static fn( $id ): array => array(
 								'id'   => $id,
 								'name' => get_the_title( $id ),
 							),
@@ -166,7 +166,7 @@ class Jetpack_Memberships_Paywall_Rules {
 		$rules = self::get();
 		return is_wp_error( $rules ) || array_any(
 			$rules,
-			static fn( $rule ) => null === $key || ! empty( $rule[ $key ]['terms'] )
+			static fn( $rule ): bool => null === $key || ! empty( $rule[ $key ]['terms'] )
 		);
 	}
 
@@ -410,7 +410,7 @@ class Jetpack_Memberships_Paywall_Rules {
 				}
 				$terms = $list['terms'] ?? null;
 				if ( ! is_array( $terms ) || ! $terms || ! array_is_list( $terms )
-					|| ! array_all( $terms, fn( $term ) => self::is_integer_id( $term ) && $term > 0 ) ) {
+					|| ! array_all( $terms, fn( $term ): bool => self::is_integer_id( $term ) && $term > 0 ) ) {
 					/* translators: %s: "categories" or "tags", in English. */
 					return self::invalid( $index, sprintf( __( '%s.terms must list at least one term ID.', 'jetpack' ), $key ) );
 				}
@@ -537,7 +537,7 @@ class Jetpack_Memberships_Paywall_Rules {
 		}
 
 		$key    = array_search( $taxonomy, self::LISTS, true );
-		$rules  = array_filter( $rules, static fn( $rule ) => ! empty( $rule[ $key ]['terms'] ) );
+		$rules  = array_filter( $rules, static fn( $rule ): bool => ! empty( $rule[ $key ]['terms'] ) );
 		$listed = array_merge( array(), ...array_column( array_column( $rules, $key ), 'terms' ) );
 		if ( ! $listed ) {
 			return array();
@@ -556,7 +556,7 @@ class Jetpack_Memberships_Paywall_Rules {
 		$is_tag   = 'post_tag' === $taxonomy;
 		$warnings = array();
 		// Browsers can cut off a long dialog, so list rules that may be removed before lost exceptions.
-		usort( $rules, static fn( $a, $b ) => strcmp( $b[ $key ]['mode'], $a[ $key ]['mode'] ) );
+		usort( $rules, static fn( $a, $b ): int => strcmp( $b[ $key ]['mode'], $a[ $key ]['mode'] ) );
 		foreach ( $rules as $rule ) {
 			$terms = array_values( array_intersect( $rule[ $key ]['terms'], $existing ) );
 			if ( ! $terms ) {
@@ -595,7 +595,7 @@ class Jetpack_Memberships_Paywall_Rules {
 			$name       = html_entity_decode( $rule['name'], ENT_QUOTES, 'UTF-8' );
 			$warnings[] = array(
 				'terms'   => array_map(
-					static fn( $term ) => array(
+					static fn( $term ): array => array(
 						'id'     => $term,
 						'covers' => array_keys( self::with_descendants( array( $term ), $children ) ),
 					),

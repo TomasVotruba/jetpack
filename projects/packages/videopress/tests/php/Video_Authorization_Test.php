@@ -707,7 +707,7 @@ class Video_Authorization_Test extends BaseTestCase {
 			)
 		);
 		// WorDBless stores no terms and has no theme, so supply both.
-		add_filter( 'stylesheet', fn () => 'active-theme' );
+		add_filter( 'stylesheet', fn (): string => 'active-theme' );
 		add_filter(
 			'get_the_terms',
 			fn ( $terms, $post_id, $taxonomy ) => 'wp_theme' === $taxonomy && $template_id === $post_id ? array( (object) array( 'name' => $theme ) ) : $terms,

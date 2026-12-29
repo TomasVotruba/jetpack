@@ -59,7 +59,7 @@ class WPCom_Themes_Store {
 	public function products(): array {
 		return $this->cache->run_cached(
 			'wpcom-themes-store-products',
-			fn() => $this->fetch_products()
+			fn(): ?array => $this->fetch_products()
 		) ?? array();
 	}
 

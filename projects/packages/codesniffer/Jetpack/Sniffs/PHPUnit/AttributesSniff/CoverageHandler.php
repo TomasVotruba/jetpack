@@ -294,12 +294,12 @@ class CoverageHandler extends Handler {
 		foreach ( $skip as $which ) {
 			$attributes  = array_filter(
 				$attributes,
-				fn ( $k ) => json_decode( $k )->which !== $which,
+				fn ( $k ): bool => json_decode( $k )->which !== $which,
 				ARRAY_FILTER_USE_KEY
 			);
 			$annotations = array_filter(
 				$annotations,
-				fn ( $k ) => json_decode( $k )->which !== $which,
+				fn ( $k ): bool => json_decode( $k )->which !== $which,
 				ARRAY_FILTER_USE_KEY
 			);
 		}

@@ -1807,12 +1807,12 @@ class Initializer {
 
 		$hooks = array_filter(
 			array_keys( $_registered_pages ?? array() ),
-			static fn( $hook ) => false !== strpos( $hook, '_page_' ) && false === strpos( $hook, '?' )
+			static fn( $hook ): bool => false !== strpos( $hook, '_page_' ) && false === strpos( $hook, '?' )
 		);
 
 		return array_values(
 			array_unique(
-				array_map( static fn( $hook ) => substr( $hook, strpos( $hook, '_page_' ) + 6 ), $hooks )
+				array_map( static fn( $hook ): string => substr( $hook, strpos( $hook, '_page_' ) + 6 ), $hooks )
 			)
 		);
 	}

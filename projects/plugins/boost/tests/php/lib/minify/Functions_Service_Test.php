@@ -505,7 +505,7 @@ class Functions_Service_Test extends Base_TestCase {
 		foreach ( array( 'one.css', 'two.css', 'one.js', 'two.js' ) as $file ) {
 			$this->write_fixture( $file, 'a' );
 		}
-		$id_with_shared_buster = fn( $paths ) => substr( md5( implode( ',', $paths ) . '_' . max( array_map( fn( $path ) => filemtime( $this->fixtures[ $path ] ), $paths ) ) . '_2' ), 0, 10 );
+		$id_with_shared_buster = fn( $paths ): string => substr( md5( implode( ',', $paths ) . '_' . max( array_map( fn( $path ) => filemtime( $this->fixtures[ $path ] ), $paths ) ) . '_2' ), 0, 10 );
 
 		$this->assertSame( $id_with_shared_buster( array( '/one.css', '/two.css' ) ), $this->store_list( array( '/one.css', '/two.css' ) ) );
 		$this->assertNotSame( $id_with_shared_buster( array( '/one.js', '/two.js' ) ), $this->store_list( array( '/one.js', '/two.js' ) ) );
@@ -791,7 +791,7 @@ class Functions_Service_Test extends Base_TestCase {
 			}
 		};
 
-		$handles = array_map( fn( $path ) => 'handle-' . $path, $paths );
+		$handles = array_map( fn( $path ): string => 'handle-' . $path, $paths );
 
 		return jetpack_boost_page_optimize_generate_concat_path( array_combine( $handles, $paths ), $mapping );
 	}

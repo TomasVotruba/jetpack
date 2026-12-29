@@ -132,7 +132,7 @@ class Firewall_Abilities_Test extends BaseTestCase {
 	public function test_lists_are_reported_as_stored() {
 		update_option( Waf_Rules_Manager::IP_BLOCK_LIST_OPTION_NAME, "198.51.100.1, 198.51.100.0/24;\n bad" );
 		update_option( Waf_Rules_Manager::IP_BLOCK_LIST_ENABLED_OPTION_NAME, '1' );
-		update_option( Waf_Rules_Manager::IP_ALLOW_LIST_OPTION_NAME, implode( ' ', array_map( fn( $i ) => "192.0.2.$i", range( 1, 201 ) ) ) );
+		update_option( Waf_Rules_Manager::IP_ALLOW_LIST_OPTION_NAME, implode( ' ', array_map( fn( $i ): string => "192.0.2.$i", range( 1, 201 ) ) ) );
 		Jetpack_Options::update_option( 'active_modules', array( 'waf' ) );
 
 		$result = self::call_ability( 'get-firewall' );

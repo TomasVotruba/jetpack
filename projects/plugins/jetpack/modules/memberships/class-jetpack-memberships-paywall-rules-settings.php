@@ -109,7 +109,7 @@ class Jetpack_Memberships_Paywall_Rules_Settings {
 			return $rules;
 		}
 
-		$kept = array_filter( $stored, fn( $rule ) => in_array( $rule, $rules, true ) );
+		$kept = array_filter( $stored, fn( $rule ): bool => in_array( $rule, $rules, true ) );
 		if ( array_values( $kept ) !== $rules && ! Jetpack_Memberships_Paywall_Rules::plan_allows_editing() ) {
 			return new WP_Error(
 				'paywall_rules_plan_required',
@@ -118,7 +118,7 @@ class Jetpack_Memberships_Paywall_Rules_Settings {
 			);
 		}
 
-		$without_name = static fn( $rule ) => array_diff_key( $rule, array( 'name' => true ) );
+		$without_name = static fn( $rule ): array => array_diff_key( $rule, array( 'name' => true ) );
 		$unchanged    = array_map( $without_name, $stored );
 		$conflicts    = Jetpack_Memberships_Paywall_Rules::conflicts( $rules );
 		foreach ( $conflicts as list( $a, $b ) ) {

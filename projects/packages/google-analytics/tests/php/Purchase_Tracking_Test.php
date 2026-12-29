@@ -161,7 +161,7 @@ class Purchase_Tracking_Test extends BaseTestCase {
 			wp_set_current_user( $users[ $viewer ] );
 		}
 		if ( 'woocommerce_thankyou_order_key' === $filter ) {
-			add_filter( $filter, fn() => self::ORDER_KEY );
+			add_filter( $filter, fn(): string => self::ORDER_KEY );
 		} elseif ( null !== $filter ) {
 			add_filter( $filter, '__return_false' );
 		}

@@ -661,7 +661,7 @@ class SchemaBuilderTest extends TestCase {
 		);
 		$doc = $this->emit_document( $this->make_post( array( 'post_author' => $user->ID ) ) );
 		$this->assertCount( 2, $this->node_of_type( $doc, 'Article' )['author'] );
-		$this->assertCount( 2, array_filter( $doc['@graph'], static fn( $node ) => 'Person' === ( $node['@type'] ?? '' ) ) );
+		$this->assertCount( 2, array_filter( $doc['@graph'], static fn( $node ): bool => 'Person' === ( $node['@type'] ?? '' ) ) );
 
 		remove_all_filters( 'jetpack_seo_schema_article_authors' );
 		$guest['@id'] = '123';
@@ -674,7 +674,7 @@ class SchemaBuilderTest extends TestCase {
 		$doc = $this->emit_document( $this->make_post( array( 'post_author' => $user->ID ) ) );
 		$this->assertSame( array( '@id' => $guest['@id'] ), $this->node_of_type( $doc, 'Article' )['author'] );
 		$this->assertContains( $guest, $doc['@graph'] );
-		$this->assertCount( 1, array_filter( $doc['@graph'], static fn( $node ) => 'Person' === ( $node['@type'] ?? '' ) ) );
+		$this->assertCount( 1, array_filter( $doc['@graph'], static fn( $node ): bool => 'Person' === ( $node['@type'] ?? '' ) ) );
 	}
 
 	/**
@@ -688,7 +688,7 @@ class SchemaBuilderTest extends TestCase {
 	 */
 	#[DataProvider( 'provide_site_person_identifiers' )]
 	public function test_article_authors_filter_does_not_duplicate_site_person( $previous_identifier, $identifier, $expected_id ) {
-		add_filter( 'home_url', static fn() => 'https://example.test/' );
+		add_filter( 'home_url', static fn(): string => 'https://example.test/' );
 		Schema_Settings::update( array( 'person' => array( 'identifier' => $previous_identifier ) ) );
 		Schema_Settings::update(
 			array(
@@ -718,7 +718,7 @@ class SchemaBuilderTest extends TestCase {
 		$this->assertSame( array( '@id' => $expected_id ), $article['author'] );
 		$this->assertSame( array( '@id' => $expected_id ), $article['publisher'] );
 		$this->assertSame( $expected_id, $this->node_of_type( $doc, 'Person' )['@id'] );
-		$this->assertCount( 1, array_filter( $doc['@graph'], static fn( $node ) => 'Person' === ( $node['@type'] ?? '' ) ) );
+		$this->assertCount( 1, array_filter( $doc['@graph'], static fn( $node ): bool => 'Person' === ( $node['@type'] ?? '' ) ) );
 	}
 
 	/**

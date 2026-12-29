@@ -5070,7 +5070,7 @@ class Contact_Form_Test extends BaseTestCase {
 	 */
 	#[DataProvider( 'data_provider_summary_modes' )]
 	public function test_submission_summary_does_not_run_submitted_shortcodes( $ajax ) {
-		add_shortcode( 'lab_marker', fn() => 'LAB_MARKER_RAN' );
+		add_shortcode( 'lab_marker', fn(): string => 'LAB_MARKER_RAN' );
 		add_filter( 'jetpack_forms_enable_ajax_submission', $ajax ? '__return_true' : '__return_false' );
 
 		$content = "[contact-field label='Name' type='name'/][contact-field label='Message' type='textarea'/][contact-field label='Website' type='url'/]";
@@ -5107,7 +5107,7 @@ class Contact_Form_Test extends BaseTestCase {
 	 * A form re-rendered with the posted values (e.g. after a validation error) must not run their shortcodes either.
 	 */
 	public function test_rerendered_fields_do_not_run_submitted_shortcodes() {
-		add_shortcode( 'lab_marker', fn() => 'LAB_MARKER_RAN' );
+		add_shortcode( 'lab_marker', fn(): string => 'LAB_MARKER_RAN' );
 		// do_shortcode() runs shortcodes in an attribute only when post HTML allows the element, as some themes do for <input>.
 		add_filter( 'wp_kses_allowed_html', fn( $tags, $context ) => 'post' === $context ? $tags + array( 'input' => array( 'value' => true ) ) : $tags, 10, 2 );
 		$this->add_field_values(

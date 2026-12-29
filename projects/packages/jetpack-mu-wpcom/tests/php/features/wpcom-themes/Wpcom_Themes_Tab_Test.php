@@ -989,7 +989,7 @@ class Wpcom_Themes_Tab_Test extends \WorDBless\BaseTestCase {
 		}
 		$this->answer_with_themes( $themes );
 		$listed = array( 'theme-2', 'theme-101' );
-		$count  = $this->answer_wporg( fn( $slug ) => in_array( $slug, $listed, true ) );
+		$count  = $this->answer_wporg( fn( $slug ): bool => in_array( $slug, $listed, true ) );
 
 		$this->assertSame( $listed, wpcom_themes_tab_api()->fetch_wporg_slugs( array_column( $themes, 'id' ) ) );
 		$this->assertSame( 2, $count->n );
@@ -1034,7 +1034,7 @@ class Wpcom_Themes_Tab_Test extends \WorDBless\BaseTestCase {
 	 * @return void
 	 */
 	private function answer_portfolio_search() {
-		$partner = fn( $id, $name ) => array_merge(
+		$partner = fn( $id, $name ): array => array_merge(
 			self::THEME,
 			array(
 				'id'         => $id,
@@ -1042,11 +1042,11 @@ class Wpcom_Themes_Tab_Test extends \WorDBless\BaseTestCase {
 				'theme_tier' => array( 'slug' => 'partner' ),
 			)
 		);
-		$sold    = fn( $id ) => array(
+		$sold    = fn( $id ): array => array(
 			'id'              => $id,
 			'product_details' => array( array( 'product_slug' => "theme_{$id}_yearly" ) ),
 		);
-		$product = fn( $id ) => array(
+		$product = fn( $id ): array => array(
 			'product_type'         => 'marketplace_theme',
 			'product_term'         => 'year',
 			'billing_product_slug' => "theme-{$id}",

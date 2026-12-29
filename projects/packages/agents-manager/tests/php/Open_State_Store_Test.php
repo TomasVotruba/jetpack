@@ -146,7 +146,7 @@ class Open_State_Store_Test extends \WorDBless\BaseTestCase {
 		$this->connect_user( $this->user_id );
 		add_filter(
 			'pre_http_request',
-			fn() => array(
+			fn(): array => array(
 				'response' => array( 'code' => 200 ),
 				'body'     => $body,
 			)

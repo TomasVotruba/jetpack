@@ -212,7 +212,7 @@ class PostSchemaNodeTest extends TestCase {
 	 */
 	public function test_faq_answer_excludes_the_question() {
 		$this->set_faq_schema_type();
-		add_filter( 'jetpack_seo_default_schema_type', static fn() => 'article' );
+		add_filter( 'jetpack_seo_default_schema_type', static fn(): string => 'article' );
 
 		$content  = '<!-- wp:details -->';
 		$content .= '<details class="wp-block-details"><summary>What is <strong>SEO</strong> &amp; AEO?</summary>';

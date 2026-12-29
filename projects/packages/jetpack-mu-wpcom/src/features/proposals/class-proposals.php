@@ -140,7 +140,7 @@ class Proposals {
 			'created_gmt' => $proposal['created_gmt'],
 			'author'      => $proposal['author'],
 			'items'       => array_map(
-				static fn( $item ) => array(
+				static fn( $item ): array => array(
 					'id'     => $item['id'],
 					'type'   => $item['type'],
 					'target' => $item['target'],

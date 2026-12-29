@@ -2452,7 +2452,7 @@ class Paypal_Payment_Buttons_Test extends TestCase {
 	}
 
 	public function test_sandbox_partner_attribution_filter_is_ignored_in_production() {
-		add_filter( PayPal_Payment_Buttons::SANDBOX_PARTNER_ATTRIBUTION_FILTER, fn() => 'Sandbox_BN' );
+		add_filter( PayPal_Payment_Buttons::SANDBOX_PARTNER_ATTRIBUTION_FILTER, fn(): string => 'Sandbox_BN' );
 
 		$this->assertSame(
 			PayPal_Payment_Buttons::PAYPAL_PARTNER_ATTRIBUTION_ID,
@@ -2462,7 +2462,7 @@ class Paypal_Payment_Buttons_Test extends TestCase {
 
 	public function test_sandbox_partner_attribution_filter_overrides_the_code_in_sandbox() {
 		PayPal_OAuth::set_environment( 'sandbox' );
-		add_filter( PayPal_Payment_Buttons::SANDBOX_PARTNER_ATTRIBUTION_FILTER, fn() => 'Sandbox_BN' );
+		add_filter( PayPal_Payment_Buttons::SANDBOX_PARTNER_ATTRIBUTION_FILTER, fn(): string => 'Sandbox_BN' );
 
 		$this->assertSame( 'Sandbox_BN', PayPal_Payment_Buttons::get_partner_attribution_id() );
 		$this->assertStringContainsString(
@@ -2505,7 +2505,7 @@ class Paypal_Payment_Buttons_Test extends TestCase {
 
 	public function test_sandbox_partner_attribution_filter_strips_unsafe_characters() {
 		PayPal_OAuth::set_environment( 'sandbox' );
-		add_filter( PayPal_Payment_Buttons::SANDBOX_PARTNER_ATTRIBUTION_FILTER, fn() => 'Sand"box <BN>&' );
+		add_filter( PayPal_Payment_Buttons::SANDBOX_PARTNER_ATTRIBUTION_FILTER, fn(): string => 'Sand"box <BN>&' );
 
 		$this->assertSame( 'SandboxBN', PayPal_Payment_Buttons::get_partner_attribution_id() );
 	}

@@ -55,7 +55,7 @@ class WpcomThemesSearchTest extends WP_UnitTestCase {
 				unset( $search );
 
 				return array_map(
-					fn( $slug ) => (object) array(
+					fn( $slug ): stdClass => (object) array(
 						'id'          => $slug,
 						'name'        => $slug,
 						'author'      => 'Automattic',

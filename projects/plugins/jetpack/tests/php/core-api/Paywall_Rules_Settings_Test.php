@@ -139,7 +139,7 @@ class Paywall_Rules_Settings_Test extends Jetpack_REST_TestCase {
 	 */
 	#[DataProvider( 'apis' )]
 	public function test_unreadable_rules_leave_other_settings_available( $api ) {
-		add_filter( 'pre_option_' . self::OPTION, static fn() => new WP_Error( 'paywall_rules_unavailable' ) );
+		add_filter( 'pre_option_' . self::OPTION, static fn(): WP_Error => new WP_Error( 'paywall_rules_unavailable' ) );
 		$settings = $this->request( $api );
 		$this->assertArrayNotHasKey( self::OPTION, $settings );
 		$this->assertArrayHasKey( 'jetpack_subscribe_overlay_enabled', $settings );

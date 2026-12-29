@@ -119,7 +119,7 @@ class Plan {
 
 		return array() !== array_filter(
 			$products,
-			fn( $slug ) => 0 === strpos( (string) preg_replace( '/^a4a_/', '', (string) $slug ), self::SCAN_PRODUCT_PREFIX )
+			fn( $slug ): bool => 0 === strpos( (string) preg_replace( '/^a4a_/', '', (string) $slug ), self::SCAN_PRODUCT_PREFIX )
 		);
 	}
 }

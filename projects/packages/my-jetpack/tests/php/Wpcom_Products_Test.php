@@ -286,7 +286,7 @@ class Wpcom_Products_Test extends TestCase {
 				$products->$slug->available = $availability;
 			}
 		}
-		$filter = static fn() => array(
+		$filter = static fn(): array => array(
 			'response' => array( 'code' => 200 ),
 			'body'     => wp_json_encode( $products, JSON_UNESCAPED_SLASHES ),
 		);
@@ -335,7 +335,7 @@ class Wpcom_Products_Test extends TestCase {
 				'product_term'  => 'jetpack_pro_yearly' === $slug ? 'year' : ( 'jetpack_pro_bi_yearly' === $slug ? 'two years' : 'month' ),
 			);
 		}
-		$filter = static fn() => array(
+		$filter = static fn(): array => array(
 			'response' => array( 'code' => 200 ),
 			'body'     => wp_json_encode( $products, JSON_UNESCAPED_SLASHES ),
 		);
@@ -401,7 +401,7 @@ class Wpcom_Products_Test extends TestCase {
 				'product_term'  => 'year',
 			);
 		}
-		$filter = static fn() => array(
+		$filter = static fn(): array => array(
 			'response' => array( 'code' => 200 ),
 			'body'     => wp_json_encode( $catalog, JSON_UNESCAPED_SLASHES ),
 		);
@@ -534,7 +534,7 @@ class Wpcom_Products_Test extends TestCase {
 	 * @return array
 	 */
 	public static function pro_subscriptions() {
-		return array_map( static fn( $slug ) => array( $slug ), Pro::get_paid_plan_product_slugs() );
+		return array_map( static fn( $slug ): array => array( $slug ), Pro::get_paid_plan_product_slugs() );
 	}
 
 	/**
@@ -560,7 +560,7 @@ class Wpcom_Products_Test extends TestCase {
 			HOUR_IN_SECONDS
 		);
 
-		$filter = static fn() => array(
+		$filter = static fn(): array => array(
 			'response' => array( 'code' => 200 ),
 			'body'     => wp_json_encode(
 				(object) array(
@@ -613,7 +613,7 @@ class Wpcom_Products_Test extends TestCase {
 	 */
 	public static function support_assisted_changes() {
 		return array_merge(
-			array_map( static fn( $slug ) => array( $slug ), array( 'jetpack_complete', 'jetpack_complete_bi_yearly', 'jetpack_complete_monthly', 'jetpack_search', 'jetpack_stats_yearly', 'jetpack_backup_t2_yearly', 'jetpack_backup_realtime', 'jetpack_security_t2_yearly', 'jetpack_security_realtime', 'jetpack_monitor_yearly' ) ),
+			array_map( static fn( $slug ): array => array( $slug ), array( 'jetpack_complete', 'jetpack_complete_bi_yearly', 'jetpack_complete_monthly', 'jetpack_search', 'jetpack_stats_yearly', 'jetpack_backup_t2_yearly', 'jetpack_backup_realtime', 'jetpack_security_t2_yearly', 'jetpack_security_realtime', 'jetpack_monitor_yearly' ) ),
 			array(
 				'pwyw without renewal' => array( 'jetpack_stats_pwyw_yearly', false, true ),
 				'pwyw renewing'        => array( 'jetpack_stats_pwyw_yearly', true, false ),

@@ -285,7 +285,7 @@ class Block_Editor {
 			if ( 'core/quote' === $block['blockName'] ) {
 				// The marker WordPress.com's own comment emails use, so a quote still reads as one.
 				$lines   = explode( "\n", self::blocks_to_text( $block['innerBlocks'], $depth ) );
-				$parts[] = implode( "\n", array_map( fn( $line ) => rtrim( '> ' . $line ), $lines ) );
+				$parts[] = implode( "\n", array_map( fn( $line ): string => rtrim( '> ' . $line ), $lines ) );
 				continue;
 			}
 

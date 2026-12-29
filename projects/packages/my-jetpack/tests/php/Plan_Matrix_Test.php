@@ -536,7 +536,7 @@ class Plan_Matrix_Test extends TestCase {
 					'product_slug' => 'jetpack_free',
 					'features'     => array( 'active' => $features ),
 				),
-				'products' => array_map( fn( $slug ) => array( 'product_slug' => $slug ), $products ),
+				'products' => array_map( fn( $slug ): array => array( 'product_slug' => $slug ), $products ),
 			)
 		);
 	}

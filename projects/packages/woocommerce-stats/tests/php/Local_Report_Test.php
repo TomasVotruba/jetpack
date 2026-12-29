@@ -521,7 +521,7 @@ class Local_Report_Test extends BaseTestCase {
 				array( '2026-11-01 02', '2', '1', '3' ),
 			),
 			array_map(
-				static fn( $row ) => array( $row['time_interval'], $row['new_customers'], $row['returning_customers'], $row['total_customers'] ),
+				static fn( $row ): array => array( $row['time_interval'], $row['new_customers'], $row['returning_customers'], $row['total_customers'] ),
 				$data['data']
 			)
 		);
@@ -804,7 +804,7 @@ class Local_Report_Test extends BaseTestCase {
 	 */
 	private function get_report( array $params, $route = 'orders/by-date' ) {
 		$request = new WP_REST_Request( 'GET', '/' . Api_Proxy_Controller::REST_NAMESPACE . '/proxy/v2/analytics/reports/' . $route );
-		$request->set_query_params( array_filter( $params, static fn( $value ) => null !== $value ) );
+		$request->set_query_params( array_filter( $params, static fn( $value ): bool => null !== $value ) );
 
 		return rest_get_server()->dispatch( $request );
 	}

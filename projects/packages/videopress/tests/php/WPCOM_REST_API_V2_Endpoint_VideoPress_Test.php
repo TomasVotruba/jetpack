@@ -1753,7 +1753,7 @@ class WPCOM_REST_API_V2_Endpoint_VideoPress_Test extends BaseTestCase {
 				),
 			),
 			array(
-				'sent' => array_map( static fn( $request ) => array( $request[0], strtok( $request[1], '?' ) ), $sent ),
+				'sent' => array_map( static fn( $request ): array => array( $request[0], strtok( $request[1], '?' ) ), $sent ),
 				'seen' => $seen,
 			)
 		);

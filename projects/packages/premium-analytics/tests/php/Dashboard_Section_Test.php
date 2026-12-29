@@ -933,7 +933,7 @@ class Dashboard_Section_Test extends BaseTestCase {
 	public static function provide_notices() {
 		return array(
 			'a string'                => array( 'No orders yet.', 'No orders yet.' ),
-			'a callback'              => array( static fn() => 'No orders yet.', 'No orders yet.' ),
+			'a callback'              => array( static fn(): string => 'No orders yet.', 'No orders yet.' ),
 			'a callback with nothing' => array( static fn() => null, null ),
 			'an empty string'         => array( '', null ),
 			'a non-string'            => array( 42, null ),

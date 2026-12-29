@@ -70,7 +70,7 @@ class Editor_Abilities extends Registrar {
 				),
 				'output_schema'       => array( 'type' => 'object' ),
 				// The array schema also accepts a comma-separated string, and validation doesn't convert the input.
-				'execute_callback'    => static fn( array $input ) => Block_Schemas::compact_schemas_for( rest_sanitize_array( $input['block_names'] ) ),
+				'execute_callback'    => static fn( array $input ): array => Block_Schemas::compact_schemas_for( rest_sanitize_array( $input['block_names'] ) ),
 				'permission_callback' => array( __CLASS__, 'can_edit_posts' ),
 				'meta'                => array(
 					'instructions' => Block_Schemas::FORMAT_INSTRUCTIONS,
@@ -97,7 +97,7 @@ class Editor_Abilities extends Registrar {
 					'required'   => array( 'category' ),
 				),
 				'output_schema'       => array( 'type' => array( 'string', 'null' ) ),
-				'execute_callback'    => static fn( array $input ) => Content_Guidelines::get( $input['category'], $input['block_type'] ?? '' ),
+				'execute_callback'    => static fn( array $input ): ?string => Content_Guidelines::get( $input['category'], $input['block_type'] ?? '' ),
 				'permission_callback' => array( __CLASS__, 'can_edit_posts' ),
 				'meta'                => array(
 					'instructions' => Content_Guidelines::INSTRUCTIONS,

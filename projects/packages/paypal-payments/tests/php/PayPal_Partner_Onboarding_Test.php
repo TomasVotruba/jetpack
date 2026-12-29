@@ -428,7 +428,7 @@ class PayPal_Partner_Onboarding_Test extends TestCase {
 		$this->set_up_connected_site();
 		$requests = array();
 		$this->mock_wpcom_signup_link( $this->signup_link_success(), $requests );
-		add_filter( PayPal_Payment_Buttons::SANDBOX_PARTNER_ATTRIBUTION_FILTER, fn() => 'My_Sandbox_BN' );
+		add_filter( PayPal_Payment_Buttons::SANDBOX_PARTNER_ATTRIBUTION_FILTER, fn(): string => 'My_Sandbox_BN' );
 
 		PayPal_Partner_Onboarding::generate_signup_link( 'https://example.com/return', 'sandbox' );
 

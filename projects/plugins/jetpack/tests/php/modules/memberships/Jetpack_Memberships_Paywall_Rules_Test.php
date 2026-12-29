@@ -651,7 +651,7 @@ class Jetpack_Memberships_Paywall_Rules_Test extends WP_UnitTestCase {
 		$other  = $this->create_post();
 		$editor = self::factory()->user->create( array( 'role' => 'editor' ) );
 		$this->set_rules( array( array() ) );
-		add_filter( 'earn_premium_content_subscription_service', static fn() => new Jetpack_Token_Subscription_Service() );
+		add_filter( 'earn_premium_content_subscription_service', static fn(): Jetpack_Token_Subscription_Service => new Jetpack_Token_Subscription_Service() );
 
 		if ( ! function_exists( 'batcache_cancel' ) ) {
 			// phpcs:ignore Squiz.PHP.InnerFunctions.NotAllowed -- Isolated optional-plugin stub.
@@ -698,7 +698,7 @@ class Jetpack_Memberships_Paywall_Rules_Test extends WP_UnitTestCase {
 		$post = $this->create_post();
 		$this->set_term_rule( 'tags', 'hot' );
 		$stored = Jetpack_Memberships_Paywall_Rules::get();
-		$fail   = static fn() => new WP_Error( 'paywall_rules_unavailable' );
+		$fail   = static fn(): WP_Error => new WP_Error( 'paywall_rules_unavailable' );
 		$filter = 'pre_option_' . Jetpack_Memberships_Paywall_Rules::OPTION;
 		add_filter( $filter, $fail );
 		$events = did_action( 'jetpack_paywall_access_changed' );
@@ -713,7 +713,7 @@ class Jetpack_Memberships_Paywall_Rules_Test extends WP_UnitTestCase {
 		$option = Jetpack_Memberships_Paywall_Rules::OPTION;
 		add_option( $option, array(), '', false );
 		$rules = array( array( 'id' => 'from-host' ) );
-		add_filter( 'option_' . $option, static fn() => $rules );
+		add_filter( 'option_' . $option, static fn(): array => $rules );
 		$using = (bool) wp_using_ext_object_cache( true );
 		Constants::set_constant( 'IS_WPCOM', true );
 		try {
@@ -814,7 +814,7 @@ class Jetpack_Memberships_Paywall_Rules_Test extends WP_UnitTestCase {
 		$post_id = self::factory()->post->create( array( 'post_status' => $status ) );
 		$this->assert_access( $post_id, Service::POST_ACCESS_LEVEL_EVERYBODY );
 		$events = did_action( 'jetpack_paywall_access_changed' );
-		add_filter( 'pre_insert_term', static fn() => new WP_Error( 'blocked' ) );
+		add_filter( 'pre_insert_term', static fn(): WP_Error => new WP_Error( 'blocked' ) );
 		$result = wp_add_object_terms( $post_id, array( $this->terms['local'], 'Blocked' ), 'category' );
 		$this->assertWPError( $result );
 		$this->assert_access( $post_id, Service::POST_ACCESS_LEVEL_SUBSCRIBERS );
@@ -1099,7 +1099,7 @@ class Jetpack_Memberships_Paywall_Rules_Test extends WP_UnitTestCase {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
 		$this->set_rules(
 			array_map(
-				static fn( $mode ) => array(
+				static fn( $mode ): array => array(
 					'name' => $mode,
 					'tags' => array(
 						'mode'  => $mode,
@@ -1142,7 +1142,7 @@ class Jetpack_Memberships_Paywall_Rules_Test extends WP_UnitTestCase {
 		$this->assertSame( array( $this->terms['hot'] ), array_column( $rule['terms'], 'id' ) );
 		$this->assertStringContainsString( 'will no longer match any posts', $rule['emptied'] );
 
-		$fail = static fn() => new WP_Error( 'paywall_rules_unavailable' );
+		$fail = static fn(): WP_Error => new WP_Error( 'paywall_rules_unavailable' );
 		add_filter( 'pre_option_' . Jetpack_Memberships_Paywall_Rules::OPTION, $fail );
 		$this->assertNull( $this->get_delete_warning_data( 'post_tag' )['rules'] );
 		remove_filter( 'pre_option_' . Jetpack_Memberships_Paywall_Rules::OPTION, $fail );

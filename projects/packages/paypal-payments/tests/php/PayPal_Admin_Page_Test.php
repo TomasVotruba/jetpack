@@ -1127,7 +1127,7 @@ class PayPal_Admin_Page_Test extends TestCase {
 		// The delete warning still counts published posts only.
 		$this->assertStringContainsString( 'embedded in 1 published post', $output );
 
-		$location_queries = array_values( array_filter( $queries, fn( $vars ) => '"resourceId":"PLB-ABC123"' === $vars['s'] ) );
+		$location_queries = array_values( array_filter( $queries, fn( $vars ): bool => '"resourceId":"PLB-ABC123"' === $vars['s'] ) );
 		$this->assertCount( 1, $location_queries );
 		$this->assertContains( 'draft', $location_queries[0]['post_status'] );
 		$this->assertSame( PayPal_Admin_Page::LOCATIONS_PER_PAGE + 1, $location_queries[0]['posts_per_page'] );

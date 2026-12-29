@@ -49,7 +49,7 @@ class Main_Features_Test extends TestCase {
 		try {
 			$state    = Main_Features::get_state( true );
 			$features = array_column( $state['features'], null, 'slug' );
-			$offered  = array_filter( Main_Features::get_feature_definitions(), fn( $definition ) => $definition['delivery']['jetpack'] || '' !== $definition['delivery']['plugin'] );
+			$offered  = array_filter( Main_Features::get_feature_definitions(), fn( $definition ): bool => $definition['delivery']['jetpack'] || '' !== $definition['delivery']['plugin'] );
 			$this->assertSame( array_keys( $offered ), array_keys( array_intersect_key( $offered, $features ) ) );
 			$this->assertSame( Main_Features::PLUGIN_INACTIVE, $features['boost']['plugin_status'] );
 			$this->assertSame( 'jetpack-boost-dev/jetpack-boost.php', Main_Features::get_plugin_file( 'jetpack-boost', Products\Boost::class ) );
@@ -113,7 +113,7 @@ class Main_Features_Test extends TestCase {
 				'product_term'  => str_ends_with( $slug, '_monthly' ) ? 'month' : ( str_ends_with( $slug, '_bi_yearly' ) ? 'two years' : 'year' ),
 			);
 		}
-		$filter = static fn() => array(
+		$filter = static fn(): array => array(
 			'response' => array( 'code' => 200 ),
 			'body'     => wp_json_encode( $products, JSON_UNESCAPED_SLASHES ),
 		);
@@ -178,7 +178,7 @@ class Main_Features_Test extends TestCase {
 		$unswitchable = array_keys(
 			array_filter(
 				Main_Features::get_feature_definitions(),
-				fn( $feature ) => empty( $feature['product'] ) && empty( $feature['module'] )
+				fn( $feature ): bool => empty( $feature['product'] ) && empty( $feature['module'] )
 			)
 		);
 
@@ -228,9 +228,9 @@ class Main_Features_Test extends TestCase {
 	 */
 	#[DataProvider( 'provide_seo_card_cases' )]
 	public function test_seo_card_replaces_its_module_rows_only_where_it_shows( $offered, $host_hides ) {
-		$standalone = static fn( $modules ) => array_merge( (array) $modules, array( Main_Features::SEO_MODULE ) );
-		$versioned  = static fn( $modules ) => array_merge( (array) $modules, array( Main_Features::SEO_MODULE => '1.0' ) );
-		$visibility = static fn( $states ) => array_merge( (array) $states, array( 'seo' => 'hidden' ) );
+		$standalone = static fn( $modules ): array => array_merge( (array) $modules, array( Main_Features::SEO_MODULE ) );
+		$versioned  = static fn( $modules ): array => array_merge( (array) $modules, array( Main_Features::SEO_MODULE => '1.0' ) );
+		$visibility = static fn( $states ): array => array_merge( (array) $states, array( 'seo' => 'hidden' ) );
 		if ( $offered ) {
 			add_filter( 'jetpack_get_available_standalone_modules', $standalone );
 			add_filter( 'jetpack_get_available_modules', $versioned );
@@ -273,7 +273,7 @@ class Main_Features_Test extends TestCase {
 	 */
 	public function test_essential_features_are_the_expected_four() {
 		$essential = array_keys(
-			array_filter( Main_Features::get_feature_definitions(), fn( $feature ) => ! empty( $feature['essential'] ) )
+			array_filter( Main_Features::get_feature_definitions(), fn( $feature ): bool => ! empty( $feature['essential'] ) )
 		);
 		sort( $essential );
 
@@ -466,7 +466,7 @@ class Main_Features_Test extends TestCase {
 	 */
 	public function test_only_backup_and_blaze_cannot_be_used_without_paying() {
 		$paid_only = array_keys(
-			array_filter( Main_Features::get_feature_definitions(), fn( $feature ) => ! $feature['delivery']['free'] )
+			array_filter( Main_Features::get_feature_definitions(), fn( $feature ): bool => ! $feature['delivery']['free'] )
 		);
 		sort( $paid_only );
 
@@ -718,7 +718,7 @@ class Main_Features_Test extends TestCase {
 	 */
 	private function own( array $product_slugs, $expiry_status = 'active' ) {
 		$purchases = array_map(
-			fn( $slug ) => (object) array(
+			fn( $slug ): \stdClass => (object) array(
 				'product_slug'  => $slug,
 				'expiry_status' => $expiry_status,
 				'expiry_date'   => gmdate( 'Y-m-d H:i:s', strtotime( '+1 year' ) ),
@@ -1052,14 +1052,14 @@ class Main_Features_Test extends TestCase {
 	 */
 	public static function provide_ignored_host_changes() {
 		return array(
-			'an object, not an array'     => array( static fn( $d ) => (object) $d ),
-			'an entry that is an object'  => array( static fn( $d ) => array_replace( $d, array( 'newsletter' => (object) $d['newsletter'] ) ) ),
-			'a dropped feature'           => array( static fn( $d ) => array_diff_key( $d, array( 'newsletter' => true ) ) ),
-			'an added feature'            => array( static fn( $d ) => $d + array( 'example' => $d['newsletter'] ) ),
-			'a field hosts cannot change' => array( static fn( $d ) => array_replace_recursive( $d, array( 'boost' => array( 'delivery' => array( 'plugin' => 'hello-dolly' ) ) ) ) ),
-			'a removed or mistyped field' => array( static fn( $d ) => array_replace( $d, array( 'newsletter' => array( 'paid_highlights' => 'One line' ) + array_diff_key( $d['newsletter'], array( 'description' => true ) ) ) ) ),
-			'a string field given a bool' => array( static fn( $d ) => array_replace_recursive( $d, array( 'newsletter' => array( 'paid_feature' => true ) ) ) ),
-			'a line that is not a string' => array( static fn( $d ) => array_replace_recursive( $d, array( 'newsletter' => array( 'paid_highlights' => array( array( 'text' => 'One line' ) ) ) ) ) ),
+			'an object, not an array'     => array( static fn( $d ): \stdClass => (object) $d ),
+			'an entry that is an object'  => array( static fn( $d ): array => array_replace( $d, array( 'newsletter' => (object) $d['newsletter'] ) ) ),
+			'a dropped feature'           => array( static fn( $d ): array => array_diff_key( $d, array( 'newsletter' => true ) ) ),
+			'an added feature'            => array( static fn( $d ): array => $d + array( 'example' => $d['newsletter'] ) ),
+			'a field hosts cannot change' => array( static fn( $d ): array => array_replace_recursive( $d, array( 'boost' => array( 'delivery' => array( 'plugin' => 'hello-dolly' ) ) ) ) ),
+			'a removed or mistyped field' => array( static fn( $d ): array => array_replace( $d, array( 'newsletter' => array( 'paid_highlights' => 'One line' ) + array_diff_key( $d['newsletter'], array( 'description' => true ) ) ) ) ),
+			'a string field given a bool' => array( static fn( $d ): array => array_replace_recursive( $d, array( 'newsletter' => array( 'paid_feature' => true ) ) ) ),
+			'a line that is not a string' => array( static fn( $d ): array => array_replace_recursive( $d, array( 'newsletter' => array( 'paid_highlights' => array( array( 'text' => 'One line' ) ) ) ) ) ),
 		);
 	}
 
@@ -1352,9 +1352,9 @@ class Main_Features_Test extends TestCase {
 	 */
 	public function test_monetize_is_included_with_creator() {
 		$this->own( array( 'jetpack_creator_yearly' ) );
-		$offer         = static fn( $modules ) => array_merge( (array) $modules, array( 'monetize' ) );
-		$jetpack_offer = static fn( $modules ) => array_merge( (array) $modules, array( 'monetize' => '1.0' ) );
-		$locale        = static fn() => 'monetize_creator';
+		$offer         = static fn( $modules ): array => array_merge( (array) $modules, array( 'monetize' ) );
+		$jetpack_offer = static fn( $modules ): array => array_merge( (array) $modules, array( 'monetize' => '1.0' ) );
+		$locale        = static fn(): string => 'monetize_creator';
 		add_filter( 'jetpack_get_available_standalone_modules', $offer );
 		add_filter( 'jetpack_get_available_modules', $jetpack_offer, PHP_INT_MAX );
 		add_filter( 'locale', $locale );

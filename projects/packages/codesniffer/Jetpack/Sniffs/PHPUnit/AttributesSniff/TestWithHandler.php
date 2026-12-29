@@ -319,7 +319,7 @@ class TestWithHandler extends Handler {
 			$ops[] = array(
 				'op'      => self::OP_ANN_ADD,
 				'tag'     => '@testWith',
-				'content' => "\n" . implode( "\n", array_map( fn ( $v ) => json_encode( $v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR ), $attdata ) ),
+				'content' => "\n" . implode( "\n", array_map( fn ( $v ): string => json_encode( $v, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR ), $attdata ) ),
 			);
 		}
 

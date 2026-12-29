@@ -446,10 +446,10 @@ class WPCOM_REST_API_V2_Endpoint_Memberships_Paywall_Rules_Test extends Jetpack_
 
 	public static function provide_invalid_terms() {
 		return array(
-			'fractional ID'   => array( 'categories', static fn( $id ) => array( $id . '.00000000000000001' ) ),
-			'ID with a NUL'   => array( 'tags', static fn( $id ) => array( $id . "\0" ) ),
-			'category object' => array( 'categories', static fn( $id ) => (object) array( $id ) ),
-			'tag object'      => array( 'tags', static fn( $id ) => (object) array( $id ) ),
+			'fractional ID'   => array( 'categories', static fn( $id ): array => array( $id . '.00000000000000001' ) ),
+			'ID with a NUL'   => array( 'tags', static fn( $id ): array => array( $id . "\0" ) ),
+			'category object' => array( 'categories', static fn( $id ): stdClass => (object) array( $id ) ),
+			'tag object'      => array( 'tags', static fn( $id ): stdClass => (object) array( $id ) ),
 		);
 	}
 

@@ -77,12 +77,12 @@ class WPCom_Themes_Merger {
 
 		$themes = array_filter(
 			$themes,
-			fn( $theme ) => strtotime( $theme->creation_time ) >= $last_theme_date && strtotime( $theme->creation_time ) <= $first_theme_date
+			fn( $theme ): bool => strtotime( $theme->creation_time ) >= $last_theme_date && strtotime( $theme->creation_time ) <= $first_theme_date
 		);
 
 		usort(
 			$themes,
-			fn( $a, $b ) => strtotime( $b->creation_time ) - strtotime( $a->creation_time )
+			fn( $a, $b ): int => strtotime( $b->creation_time ) - strtotime( $a->creation_time )
 		);
 
 		// Remove the wporg themes count.

@@ -68,7 +68,7 @@ class Plan_Test extends BaseTestCase {
 				'features'     => array( 'active' => array( 'scan' ) ),
 			)
 		);
-		update_option( 'jetpack_site_products', array_map( fn( $slug ) => array( 'product_slug' => $slug ), $products ) );
+		update_option( 'jetpack_site_products', array_map( fn( $slug ): array => array( 'product_slug' => $slug ), $products ) );
 
 		$this->assertSame( $expected, Plan::has_required_plan() );
 	}

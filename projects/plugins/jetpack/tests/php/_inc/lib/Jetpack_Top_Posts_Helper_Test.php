@@ -281,7 +281,7 @@ class Jetpack_Top_Posts_Helper_Test extends WP_UnitTestCase {
 		foreach ( array_slice( self::$post_pool, 10 ) as $post_id ) {
 			wp_set_object_terms( $post_id, $sponsored, 'category' );
 		}
-		add_filter( 'jetpack_top_posts_excluded_categories', fn() => array( 'sponsored' ) );
+		add_filter( 'jetpack_top_posts_excluded_categories', fn(): array => array( 'sponsored' ) );
 
 		$top_posts = Jetpack_Top_Posts_Helper::get_top_posts( '7', 10, 'post' );
 

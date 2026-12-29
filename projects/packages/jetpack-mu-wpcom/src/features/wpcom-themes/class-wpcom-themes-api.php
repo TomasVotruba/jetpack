@@ -116,7 +116,7 @@ class WPCom_Themes_Api {
 
 		$theme = $this->cache->run_cached(
 			'wpcom-themes-' . $slug,
-			fn() => $this->handle_request( $url )
+			fn(): ?stdClass => $this->handle_request( $url )
 		);
 
 		if ( ! $theme || isset( $theme->error ) ) {
@@ -179,7 +179,7 @@ class WPCom_Themes_Api {
 
 		$listed = $this->cache->run_cached(
 			'wpcom-themes-wporg-slugs',
-			fn() => $this->fetch_wporg_listed( $catalog )
+			fn(): ?array => $this->fetch_wporg_listed( $catalog )
 		);
 
 		$outside = array_values( array_diff( array_filter( $slugs, 'is_string' ), $catalog ) );
@@ -187,7 +187,7 @@ class WPCom_Themes_Api {
 			sort( $outside );
 			$also   = $this->cache->run_cached(
 				'wpcom-themes-wporg-slugs-' . md5( implode( ',', $outside ) ),
-				fn() => $this->fetch_wporg_listed( $outside )
+				fn(): ?array => $this->fetch_wporg_listed( $outside )
 			);
 			$listed = null === $also ? null : array_merge( $listed, $also );
 		}

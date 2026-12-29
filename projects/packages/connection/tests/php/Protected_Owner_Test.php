@@ -490,7 +490,7 @@ class Protected_Owner_Test extends TestCase {
 		return array(
 			'no capability'             => array(
 				static function () {
-					add_filter( 'jetpack_disconnect_cap', fn() => array( 'do_not_allow' ) );
+					add_filter( 'jetpack_disconnect_cap', fn(): array => array( 'do_not_allow' ) );
 				},
 			),
 			'offline mode'              => array(

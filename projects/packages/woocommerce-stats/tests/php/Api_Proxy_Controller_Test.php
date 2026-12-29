@@ -315,7 +315,7 @@ class Api_Proxy_Controller_Test extends BaseTestCase {
 			'taxes/breakdown',
 		);
 
-		return array_combine( $routes, array_map( fn( $route ) => array( $route ), $routes ) );
+		return array_combine( $routes, array_map( fn( $route ): array => array( $route ), $routes ) );
 	}
 
 	public function test_answers_unknown_report_for_a_route_without_a_definition() {

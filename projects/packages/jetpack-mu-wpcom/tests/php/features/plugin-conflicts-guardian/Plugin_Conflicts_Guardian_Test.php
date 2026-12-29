@@ -1034,7 +1034,7 @@ class Plugin_Conflicts_Guardian_Test extends \WorDBless\BaseTestCase {
 	 */
 	public function test_update_guard_check_ignores_non_plugin_types() {
 		add_filter( 'pcg_guard_updates', '__return_true' );
-		add_filter( 'pcg_rollout_percentage', static fn() => 100 );
+		add_filter( 'pcg_rollout_percentage', static fn(): int => 100 );
 
 		$dir = $this->make_tmp_dir();
 		file_put_contents( $dir . '/bad.php', "<?php function ( {\n" );
@@ -1057,7 +1057,7 @@ class Plugin_Conflicts_Guardian_Test extends \WorDBless\BaseTestCase {
 	 */
 	public function test_update_guard_check_ignores_unrelated_actions() {
 		add_filter( 'pcg_guard_updates', '__return_true' );
-		add_filter( 'pcg_rollout_percentage', static fn() => 100 );
+		add_filter( 'pcg_rollout_percentage', static fn(): int => 100 );
 
 		$dir = $this->make_tmp_dir();
 		file_put_contents( $dir . '/bad.php', "<?php function ( {\n" );
@@ -1080,7 +1080,7 @@ class Plugin_Conflicts_Guardian_Test extends \WorDBless\BaseTestCase {
 	 */
 	public function test_update_guard_check_allows_clean_plugin_package() {
 		add_filter( 'pcg_guard_updates', '__return_true' );
-		add_filter( 'pcg_rollout_percentage', static fn() => 100 );
+		add_filter( 'pcg_rollout_percentage', static fn(): int => 100 );
 
 		$dir = $this->make_tmp_dir();
 		file_put_contents( $dir . '/plugin.php', "<?php\n// Plugin Name: PCG Ok\n" );
@@ -1103,7 +1103,7 @@ class Plugin_Conflicts_Guardian_Test extends \WorDBless\BaseTestCase {
 	 */
 	public function test_update_guard_check_blocks_plugin_with_parse_error() {
 		add_filter( 'pcg_guard_updates', '__return_true' );
-		add_filter( 'pcg_rollout_percentage', static fn() => 100 );
+		add_filter( 'pcg_rollout_percentage', static fn(): int => 100 );
 
 		$dir = $this->make_tmp_dir();
 		file_put_contents( $dir . '/plugin.php', "<?php function ( {\n" );
@@ -1230,7 +1230,7 @@ class Plugin_Conflicts_Guardian_Test extends \WorDBless\BaseTestCase {
 	 * 100% includes every positive blog ID.
 	 */
 	public function test_rollout_full_includes_every_blog() {
-		add_filter( 'pcg_rollout_percentage', static fn() => 100 );
+		add_filter( 'pcg_rollout_percentage', static fn(): int => 100 );
 		$this->assertTrue( PCG_Rollout::is_enabled_for_blog( 1 ) );
 		$this->assertTrue( PCG_Rollout::is_enabled_for_blog( 240190614 ) );
 	}
@@ -1240,7 +1240,7 @@ class Plugin_Conflicts_Guardian_Test extends \WorDBless\BaseTestCase {
 	 * rollout. `get_wpcom_blog_id()` returns false off WP.com.
 	 */
 	public function test_rollout_rejects_non_positive_blog_ids() {
-		add_filter( 'pcg_rollout_percentage', static fn() => 50 );
+		add_filter( 'pcg_rollout_percentage', static fn(): int => 50 );
 		$this->assertFalse( PCG_Rollout::is_enabled_for_blog( 0 ) );
 		$this->assertFalse( PCG_Rollout::is_enabled_for_blog( -1 ) );
 		$this->assertFalse( PCG_Rollout::is_enabled_for_blog( (int) false ) );
@@ -1286,7 +1286,7 @@ class Plugin_Conflicts_Guardian_Test extends \WorDBless\BaseTestCase {
 		$this->assertFalse( apply_filters( 'pcg_guard_updates', true ) );
 
 		// At 100% the gate passes through.
-		add_filter( 'pcg_rollout_percentage', static fn() => 100 );
+		add_filter( 'pcg_rollout_percentage', static fn(): int => 100 );
 		$this->assertTrue( apply_filters( 'pcg_guard_activation', true ) );
 		$this->assertTrue( apply_filters( 'pcg_guard_updates', true ) );
 	}
@@ -1296,7 +1296,7 @@ class Plugin_Conflicts_Guardian_Test extends \WorDBless\BaseTestCase {
 	 * gate must not flip it back to true.
 	 */
 	public function test_rollout_gate_only_narrows() {
-		add_filter( 'pcg_rollout_percentage', static fn() => 100 );
+		add_filter( 'pcg_rollout_percentage', static fn(): int => 100 );
 		add_filter( 'pcg_guard_activation', static fn() => false, 1 );
 		$this->assertFalse( apply_filters( 'pcg_guard_activation', true ) );
 	}
@@ -1307,7 +1307,7 @@ class Plugin_Conflicts_Guardian_Test extends \WorDBless\BaseTestCase {
 	 * all-or-nothing across the fleet.
 	 */
 	public function test_rollout_partial_percentage_spreads_across_wpcom_blog_ids() {
-		add_filter( 'pcg_rollout_percentage', static fn() => 20 );
+		add_filter( 'pcg_rollout_percentage', static fn(): int => 20 );
 
 		$blog_ids = range( 200000000, 200000199 );
 		$in       = 0;
@@ -1327,7 +1327,7 @@ class Plugin_Conflicts_Guardian_Test extends \WorDBless\BaseTestCase {
 	 */
 	public function test_rollout_gate_excludes_simple_sites() {
 		Constants::clear_single_constant( 'IS_ATOMIC' );
-		add_filter( 'pcg_rollout_percentage', static fn() => 100 );
+		add_filter( 'pcg_rollout_percentage', static fn(): int => 100 );
 
 		$this->assertFalse( apply_filters( 'pcg_guard_activation', true ) );
 		$this->assertFalse( apply_filters( 'pcg_guard_updates', true ) );
@@ -1337,7 +1337,7 @@ class Plugin_Conflicts_Guardian_Test extends \WorDBless\BaseTestCase {
 	 * 100% means every site, including one we can't identify.
 	 */
 	public function test_rollout_full_includes_unresolvable_blog_ids() {
-		add_filter( 'pcg_rollout_percentage', static fn() => 100 );
+		add_filter( 'pcg_rollout_percentage', static fn(): int => 100 );
 		$this->assertTrue( PCG_Rollout::is_enabled_for_blog( 0 ) );
 		$this->assertTrue( PCG_Rollout::is_enabled_for_blog( (int) false ) );
 	}

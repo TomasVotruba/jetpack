@@ -151,7 +151,7 @@ class WPCOM_JSON_API_Option_Endpoint_Test extends WP_UnitTestCase {
 	public static function provide_allowed_requests() {
 		return array_filter(
 			self::provide_requests_by_caller(),
-			fn( $row ) => ! $row[0] || ! is_multisite()
+			fn( $row ): bool => ! $row[0] || ! is_multisite()
 		);
 	}
 

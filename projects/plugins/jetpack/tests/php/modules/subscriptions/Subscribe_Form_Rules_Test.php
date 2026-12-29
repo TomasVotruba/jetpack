@@ -79,8 +79,8 @@ class Subscribe_Form_Rules_Test extends WP_UnitTestCase {
 	}
 
 	public function test_the_pop_up_filters_from_before_the_rules_still_set_its_defaults_but_not_saved_rules() {
-		add_filter( 'jetpack_subscribe_modal_load_time', fn() => 10500 );
-		add_filter( 'jetpack_subscribe_modal_scroll_threshold', fn() => 150 );
+		add_filter( 'jetpack_subscribe_modal_load_time', fn(): int => 10500 );
+		add_filter( 'jetpack_subscribe_modal_scroll_threshold', fn(): int => 150 );
 
 		$this->assertSame(
 			array(
@@ -148,7 +148,7 @@ class Subscribe_Form_Rules_Test extends WP_UnitTestCase {
 	#[DataProvider( 'provide_pop_up_waits' )]
 	public function test_the_pop_up_interval_filter_sets_the_length_of_its_day_wait( $wait, $expected ) {
 		update_option( 'jetpack_subscribe_modal_rules', array( 'dismiss_wait' => $wait ) );
-		add_filter( 'jetpack_subscribe_modal_interval', fn() => 2 );
+		add_filter( 'jetpack_subscribe_modal_interval', fn(): int => 2 );
 		wp_register_script( 'subscribe-modal-js', 'https://example.com/modal.js', array(), '1', true );
 
 		Subscribe_Form_Rules::enqueue_script_data( 'modal', 'subscribe-modal-js', 'JetpackSubscribeModal' );
@@ -544,7 +544,7 @@ class Subscribe_Form_Rules_Test extends WP_UnitTestCase {
 	}
 
 	public static function provide_invalid_where_changes() {
-		$rule = fn( $change ) => array(
+		$rule = fn( $change ): array => array(
 			'terms' => array(
 				array_merge(
 					array(

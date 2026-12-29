@@ -71,8 +71,8 @@ function pcg_confirm_validate_request( array $request ) {
 	}
 	return is_array( $payload['plugins'] ?? null ) ? array_values(
 		array_filter(
-			array_map( static fn( $p ) => (string) $p, $payload['plugins'] ),
-			static fn( $p ) => '' !== $p
+			array_map( static fn( $p ): string => (string) $p, $payload['plugins'] ),
+			static fn( $p ): bool => '' !== $p
 		)
 	) : array();
 }

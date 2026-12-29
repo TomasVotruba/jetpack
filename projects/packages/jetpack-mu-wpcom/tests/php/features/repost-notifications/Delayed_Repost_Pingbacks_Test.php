@@ -47,7 +47,7 @@ class Delayed_Repost_Pingbacks_Test extends \WorDBless\BaseTestCase {
 		$capture = function ( $post_links ) use ( &$sent ) {
 			$sent = $post_links;
 		};
-		$offline = static fn() => new WP_Error( 'offline' );
+		$offline = static fn(): WP_Error => new WP_Error( 'offline' );
 		add_action( 'pre_ping', 'wpcom_delay_repost_pingbacks', 10, 3 );
 		add_action( 'pre_ping', $capture, 20 );
 		add_filter( 'pre_http_request', $offline );

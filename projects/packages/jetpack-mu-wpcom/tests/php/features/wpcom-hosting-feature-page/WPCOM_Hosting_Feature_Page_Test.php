@@ -306,7 +306,7 @@ class WPCOM_Hosting_Feature_Page_Test extends \WorDBless\BaseTestCase {
 		add_filter( 'jetpack_feature_flag_enabled_' . WPCOM_MY_JETPACK_ALL_ATOMIC_PLANS_FLAG, '__return_true' );
 		$GLOBALS['current_screen'] = \WP_Screen::get( 'dashboard' );
 		if ( $available ) {
-			add_filter( 'jetpack_get_available_standalone_modules', fn( $modules ) => array_merge( $modules, array( 'protect-dashboard' ) ) );
+			add_filter( 'jetpack_get_available_standalone_modules', fn( $modules ): array => array_merge( $modules, array( 'protect-dashboard' ) ) );
 		}
 		\Jetpack_Options::update_option( 'active_modules', $active ? array( 'protect-dashboard' ) : array() );
 		$this->set_connected( true );
@@ -541,7 +541,7 @@ class WPCOM_Hosting_Feature_Page_Test extends \WorDBless\BaseTestCase {
 			update_option( WPCOM_Scan::DASHBOARD_MODULE_ACTIVATED_OPTION, true );
 		}
 		if ( $site['available'] ) {
-			add_filter( 'jetpack_get_available_standalone_modules', fn( $modules ) => array_merge( $modules, array( 'protect-dashboard' ) ) );
+			add_filter( 'jetpack_get_available_standalone_modules', fn( $modules ): array => array_merge( $modules, array( 'protect-dashboard' ) ) );
 		}
 		\Jetpack_Options::update_option( 'active_modules', $site['active'] ? array( 'protect-dashboard' ) : array() );
 		if ( ! $site['activates'] ) {
@@ -820,7 +820,7 @@ class WPCOM_Hosting_Feature_Page_Test extends \WorDBless\BaseTestCase {
 				return $url;
 			}
 		);
-		add_filter( 'pre_http_request', static fn() => new \WP_Error( 'http_request_blocked' ) );
+		add_filter( 'pre_http_request', static fn(): \WP_Error => new \WP_Error( 'http_request_blocked' ) );
 
 		WPCOM_Backup::init();
 		$response = rest_do_request( new \WP_REST_Request( 'GET', '/wpcom/v2' . WPCOM_Backup::get_rest_route() ) );
@@ -1017,7 +1017,7 @@ class WPCOM_Hosting_Feature_Page_Test extends \WorDBless\BaseTestCase {
 		$slugs = array_column( $submenu['jetpack'], 2 );
 		$this->assertSame(
 			array( WPCOM_Backup::MENU_SLUG ),
-			array_values( array_filter( $slugs, static fn ( $slug ) => WPCOM_Backup::MENU_SLUG === $slug ) ),
+			array_values( array_filter( $slugs, static fn ( $slug ): bool => WPCOM_Backup::MENU_SLUG === $slug ) ),
 			'The existing entry should be left exactly as it was found.'
 		);
 		$this->assertArrayNotHasKey( 4, $submenu['jetpack'][0], 'The existing entry should stay visible.' );

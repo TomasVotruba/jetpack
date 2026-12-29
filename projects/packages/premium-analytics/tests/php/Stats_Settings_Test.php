@@ -385,7 +385,7 @@ class Stats_Settings_Test extends BaseTestCase {
 
 	public function test_script_data_sees_a_banner_that_declares_its_consent_type_before_wp_consent_api_is_active() {
 		$this->log_in_as( 'administrator' );
-		add_filter( 'wp_get_consent_type', fn() => 'optin' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		add_filter( 'wp_get_consent_type', fn(): string => 'optin' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 
 		$consent = Stats_Settings::add_script_data( array() )['premium_analytics']['stats_settings']['consent'];
 
@@ -429,7 +429,7 @@ class Stats_Settings_Test extends BaseTestCase {
 		require_once __DIR__ . '/mocks/wp-consent-api-mock.php';
 		$this->log_in_as( 'administrator' );
 		$without_banner = Stats_Settings::add_script_data( array() )['premium_analytics']['stats_settings']['consent'];
-		add_filter( 'wp_get_consent_type', fn() => 'optin' );
+		add_filter( 'wp_get_consent_type', fn(): string => 'optin' );
 
 		$consent = Stats_Settings::add_script_data( array() )['premium_analytics']['stats_settings']['consent'];
 

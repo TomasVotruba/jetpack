@@ -216,7 +216,7 @@ class Stats_Product_Test extends TestCase {
 	 * @return array Pro subscription terms.
 	 */
 	public static function provide_pro_subscriptions() {
-		return array_map( static fn( $slug ) => array( $slug ), Pro::get_paid_plan_product_slugs() );
+		return array_map( static fn( $slug ): array => array( $slug ), Pro::get_paid_plan_product_slugs() );
 	}
 
 	/**
